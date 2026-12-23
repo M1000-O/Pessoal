@@ -1,0 +1,431 @@
+# O que sai do tradutor com jeito de Portugal e como se diz no Brasil.
+#
+# de | para | gênero novo | só se o inglês tiver
+#
+# singular/plural     {verbo} qualquer forma do verbo
+# gênero novo: f ou m quando a palavra troca de gênero; os artigos e adjetivos acompanham
+# só se o inglês tiver: uma destas palavras; * no fim vale qualquer final; ! na frente proíbe
+#
+# Casa e dia a dia
+telemóvel/telemóveis | celular/celulares
+autocarro/autocarros | ônibus/ônibus
+paragem de autocarro/paragens de autocarro | ponto de ônibus/pontos de ônibus | m
+paragem/paragens | parada/paradas
+comboio/comboios | trem/trens | | train* subway
+estação de comboios/estações de comboios | estação de trem/estações de trem
+estação de comboio/estações de comboio | estação de trem/estações de trem
+camião/camiões | caminhão/caminhões
+camionista/camionistas | caminhoneiro/caminhoneiros
+camioneta/camionetas | caminhonete/caminhonetes
+carrinha/carrinhas | van/vans
+mota/motas | moto/motos
+elétrico/elétricos | bonde/bondes | | tram trams streetcar streetcars trolley
+metro | metrô | | subway underground tube
+estação de metro/estações de metro | estação de metrô/estações de metrô
+carta de condução/cartas de condução | carteira de motorista/carteiras de motorista
+{conduzir} | {dirigir} | | drive drives driving drove driven
+condutor/condutores | motorista/motoristas | | driver drivers
+condução | direção | | driving
+portagem/portagens | pedágio/pedágios | m
+autoestrada/autoestradas | rodovia/rodovias
+auto-estrada/auto-estradas | rodovia/rodovias
+berma/bermas | acostamento/acostamentos | m
+rotunda/rotundas | rotatória/rotatórias
+passadeira/passadeiras | faixa de pedestres/faixas de pedestres | | crosswalk crosswalks crossing crossings
+passadeira/passadeiras | esteira/esteiras | | treadmill treadmills
+passadeira vermelha | tapete vermelho | m
+peão/peões | pedestre/pedestres | | pedestrian*
+passeio/passeios | calçada/calçadas | f | sidewalk* pavement* curb
+bomba de gasolina/bombas de gasolina | posto de gasolina/postos de gasolina | m | station stations
+gasolineira/gasolineiras | posto de gasolina/postos de gasolina | m
+gasóleo | diesel
+travão/travões | freio/freios
+{travar} | {frear} | | brake brakes braked braking
+embraiagem | embreagem
+porta-bagagens | porta-malas
+para-brisas | para-brisa | | windshield windscreen
+matrícula/matrículas | placa/placas | | plate plates
+boleia/boleias | carona/caronas
+casa de banho/casas de banho | banheiro/banheiros | m
+frigorífico/frigoríficos | geladeira/geladeiras | f
+autoclismo | descarga | f
+alcatifa/alcatifas | carpete/carpetes | m
+rés-do-chão | térreo
+caixote do lixo/caixotes do lixo | lixeira/lixeiras | f
+caixote de lixo/caixotes de lixo | lixeira/lixeiras | f
+lixívia | água sanitária
+esfregona/esfregonas | esfregão/esfregões | m
+loiça/loiças | louça/louças
+máquina de lavar loiça | lava-louças
+roupeiro/roupeiros | guarda-roupa/guarda-roupas
+relva | grama
+relvado/relvados | gramado/gramados
+fumo | fumaça | f | smoke fumes
+renda/rendas | aluguel/aluguéis | m | rent rents rental
+aluguer/alugueres | aluguel/aluguéis
+senhorio/senhorios | proprietário/proprietários
+canalizador/canalizadores | encanador/encanadores
+morada/moradas | endereço/endereços | m
+betão | concreto
+apelido/apelidos | sobrenome/sobrenomes | | surname surnames family last
+#
+# Comida
+pequeno-almoço/pequenos-almoços | café da manhã/cafés da manhã
+pequeno almoço/pequenos almoços | café da manhã/cafés da manhã
+sumo/sumos | suco/sucos | | juice juices
+gelado/gelados | sorvete/sorvetes | | ice-cream cream gelato popsicle*
+gelataria/gelatarias | sorveteria/sorveterias
+chávena/chávenas | xícara/xícaras
+talho/talhos | açougue/açougues
+ementa/ementas | cardápio/cardápios | m
+empregado de mesa/empregados de mesa | garçom/garçons
+empregada de mesa/empregadas de mesa | garçonete/garçonetes
+sandes | sanduíche/sanduíches | m
+fiambre | presunto
+natas | creme de leite | m | cream
+marisco/mariscos | frutos do mar | | seafood
+rebuçado/rebuçados | bala/balas | f
+pastilha elástica/pastilhas elásticas | chiclete/chicletes | m
+bolo de anos | bolo de aniversário
+ananás | abacaxi | | pineapple pineapples
+puré | purê
+pastelaria/pastelarias | confeitaria/confeitarias
+biberão/biberões | mamadeira/mamadeiras | f
+#
+# Roupa e compras
+fato/fatos | terno/ternos | | suit suits tuxedo
+fato de banho/fatos de banho | maiô/maiôs
+fato de treino/fatos de treino | agasalho/agasalhos
+camisola/camisolas | suéter/suéteres | m | sweater* jumper* pullover
+camisola/camisolas | camisa/camisas | | jersey jerseys shirt shirts kit
+camisola/camisolas | camiseta/camisetas | | t-shirt t-shirts tee
+calções | shorts | | shorts
+calções de banho | sunga | f
+sapatilhas | tênis | m | sneakers trainers shoes
+ténis | tênis
+peúga/peúgas | meia/meias
+cuecas | calcinha | | panties knickers
+blusão/blusões | jaqueta/jaquetas | f
+fecho éclair | zíper
+montra/montras | vitrine/vitrines
+saldos | liquidação | f | sale sales
+prenda/prendas | presente/presentes | m | gift* present presents
+multibanco | caixa eletrônico
+{levantar} dinheiro | {sacar} dinheiro | | withdraw* cash
+cêntimo/cêntimos | centavo/centavos
+portes de envio | frete | | shipping postage
+talão/talões | recibo/recibos | | receipt receipts
+#
+bilhete/bilhetes | ingresso/ingressos | | concert show movie movies game match theater theatre museum festival
+bilhete/bilhetes | passagem/passagens | f | plane train bus flight flights airline airport travel trip
+bilheteira/bilheteiras | bilheteria/bilheterias
+#
+# Gente
+rapariga/raparigas | garota/garotas
+miúda/miúdas | menina/meninas
+miúdo/miúdos | criança/crianças | f | child children kid kids
+miúdo/miúdos | garoto/garotos
+puto/putos | garoto/garotos
+gajo/gajos | cara/caras
+gaja/gajas | mulher/mulheres
+hospedeira/hospedeiras | comissária de bordo/comissárias de bordo | | flight stewardess* attendant*
+hospedeira de bordo/hospedeiras de bordo | comissária de bordo/comissárias de bordo
+polícia/polícias | policial/policiais | | officer officers cop cops policeman policemen !police
+esquadra/esquadras | delegacia/delegacias | | police
+arguido/arguidos | réu/réus
+reformado/reformados | aposentado/aposentados | | retired retiree* pensioner* pension
+reformada/reformadas | aposentada/aposentadas | | retired retiree* pensioner* pension
+reforma/reformas | aposentadoria/aposentadorias | | retire* pension pensions
+{reformar} | {aposentar} | | retire*
+propinas | mensalidades | | tuition fees
+infantário/infantários | creche/creches | f
+explicador/explicadores | professor particular/professores particulares | | tutor tutors
+{chumbar} | {reprovar} | | fail* flunk*
+adepto/adeptos | torcedor/torcedores | | fan fans supporter supporters
+claque/claques | torcida/torcidas
+equipa/equipas | equipe/equipes
+guarda-redes | goleiro/goleiros
+golo/golos | gol/gols
+desporto/desportos | esporte/esportes
+desportivo/desportivos | esportivo/esportivos
+desportiva/desportivas | esportiva/esportivas
+desportista/desportistas | esportista/esportistas
+andebol | handebol
+basquetebol | basquete
+râguebi | rúgbi
+plantel | elenco | | squad roster
+avançado/avançados | atacante/atacantes | | forward forwards striker strikers
+árbitro auxiliar | bandeirinha
+Pai Natal | Papai Noel
+banda desenhada/bandas desenhadas | história em quadrinhos/histórias em quadrinhos
+israelita/israelitas | israelense/israelenses | | israeli israelis
+canadiano/canadianos | canadense/canadenses
+canadiana/canadianas | canadense/canadenses
+checo/checos | tcheco/tchecos
+checa/checas | tcheca/tchecas
+#
+# Saúde
+cancro/cancros | câncer/cânceres
+sida | AIDS | | aids hiv
+constipado/constipados | resfriado/resfriados | | cold colds
+constipada/constipadas | resfriada/resfriadas | | cold colds
+constipação | resfriado | m | cold colds
+penso rápido/pensos rápidos | curativo/curativos
+ligadura/ligaduras | atadura/ataduras | | bandage*
+bata | jaleco | m | coat
+perna partida | perna quebrada
+braço partido | braço quebrado
+{partir} | {quebrar} | | break breaks breaking broke broken shatter*
+#
+# Computador e celular
+ecrã/ecrãs | tela/telas | f
+ecrã tátil | tela sensível ao toque | f
+ficheiro/ficheiros | arquivo/arquivos
+utilizador/utilizadores | usuário/usuários
+utilizadora/utilizadoras | usuária/usuárias
+palavra-passe/palavras-passe | senha/senhas
+aplicação/aplicações | aplicativo/aplicativos | m | app apps
+definições | configurações | | setting settings
+portátil/portáteis | notebook/notebooks | | laptop laptops
+rato | mouse | | cursor click button keyboard computer trackpad
+auscultadores | fones de ouvido
+auriculares | fones de ouvido
+altifalante/altifalantes | alto-falante/alto-falantes
+coluna/colunas | caixa de som/caixas de som | | speaker speakers
+sítio web | site
+sítio na web | site
+sítio/sítios | site/sites | | website websites site sites webpage
+sítio/sítios | lugar/lugares
+correio eletrónico | e-mail
+correio eletrônico | e-mail
+ligação/ligações | conexão/conexões | | connection connections connectivity
+ligação/ligações | link/links | m | link links url hyperlink
+hiperligação/hiperligações | link/links | m
+{descarregar} | {baixar} | | download*
+transferência/transferências | download/downloads | m | download*
+{transferir} | {baixar} | | download*
+{guardar} | {salvar} | | save saves saved saving !money !time !life !lives
+{eliminar} | {excluir} | | delete*
+{partilhar} | {compartilhar}
+partilha/partilhas | compartilhamento/compartilhamentos | m | share shares sharing
+iniciar sessão | fazer login
+inicie sessão | faça login
+terminar sessão | sair da conta
+termine sessão | saia da conta
+prima | pressione | | press push tap hit
+{premir} | {pressionar}
+{carregar} no botão | {apertar} o botão
+{carregar} em | {clicar} em | | click* press* tap taps tapping push
+introduza | digite | | enter type
+{subscrever} | {assinar} | | subscrib* newsletter
+autocolante/autocolantes | adesivo/adesivos
+comando | controle remoto | | remote
+#
+# Verbos e jeitos de falar
+{perceber} | {entender} | | understand* understood get got catch caught comprehend figure figured !realize !realizes !realized !realizing !perceive !perceived !notice !noticed !notices
+apanhado/apanhados | pego/pegos
+apanhada/apanhadas | pega/pegas
+{apanhar} um resfriado | {pegar} um resfriado
+{apanhar} | {pegar}
+{deitar} fora | {jogar} fora
+{aldrabar} | {enganar}
+se calhar | talvez
+de certeza | com certeza | | sure certainly definitely certain surely
+a sério | sério | | really serious seriously kidding !take !takes !took !taken !taking
+à séria | de verdade
+se faz favor | por favor
+faz favor | por favor
+até já | até logo
+há bocado | agora há pouco
+ao pé de | perto de | | near next by close
+ao pé do | perto do | | near next by close
+ao pé da | perto da | | near next by close
+fixe/fixes | legal/legais
+bué | muito
+giro/giros | bonito/bonitos | | cute pretty handsome beautiful
+gira/giras | bonita/bonitas | | cute pretty beautiful
+giro/giros | legal/legais | | fun funny nice cool neat
+parvo/parvos | bobo/bobos
+parva/parvas | boba/bobas
+mais pequeno/mais pequenos | menor/menores
+mais pequena/mais pequenas | menor/menores
+connosco | conosco
+convosco | com vocês
+contigo | com você
+nalgum/nalguns | em algum/em alguns
+nalguma/nalgumas | em alguma/em algumas
+noutro/noutros | em outro/em outros
+noutra/noutras | em outra/em outras
+doutro/doutros | de outro/de outros
+doutra/doutras | de outra/de outras
+dum/duns | de um/de uns
+duma/dumas | de uma/de umas
+{fazer} anos | {fazer} aniversário | | birthday
+imenso | muito | | lot much very really
+montes de | um monte de
+uma data de | um monte de
+bicha/bichas | fila/filas | | line lines queue queues
+#
+# Números
+dezasseis | dezesseis
+dezassete | dezessete
+dezanove | dezenove
+mil milhões | bilhões
+milhar de milhão | bilhão
+bilião/biliões | bilhão/bilhões | | billion billions bn
+bilião/biliões | trilhão/trilhões | | trillion trillions
+milhar de milhões | bilhões
+#
+# Grafia
+registo/registos | registro/registros
+{registar} | {registrar}
+contacto/contactos | contato/contatos
+{contactar} | {contatar}
+facto/factos | fato/fatos
+acto/actos | ato/atos
+actor/actores | ator/atores
+actual/actuais | atual/atuais
+actualmente | atualmente
+actualização/actualizações | atualização/atualizações
+{actualizar} | {atualizar}
+actividade/actividades | atividade/atividades
+acção/acções | ação/ações
+direcção/direcções | direção/direções
+protecção | proteção
+colecção/colecções | coleção/coleções
+selecção/selecções | seleção/seleções
+projecto/projectos | projeto/projetos
+objecto/objectos | objeto/objetos
+objectivo/objectivos | objetivo/objetivos
+directo/directos | direto/diretos
+directa/directas | direta/diretas
+directamente | diretamente
+director/directores | diretor/diretores
+correcto/correctos | correto/corretos
+correcta/correctas | correta/corretas
+exacto | exato
+exactamente | exatamente
+óptimo/óptimos | ótimo/ótimos
+óptima/óptimas | ótima/ótimas
+tecto/tectos | teto/tetos
+sector/sectores | setor/setores
+secção/secções | seção/seções
+receção/receções | recepção/recepções
+perceção/perceções | percepção/percepções
+conceção/conceções | concepção/concepções
+deceção/deceções | decepção/decepções
+deteção/deteções | detecção/detecções
+infeção/infeções | infecção/infecções
+aspeto/aspetos | aspecto/aspectos
+respetivo/respetivos | respectivo/respectivos
+respetiva/respetivas | respectiva/respectivas
+respetivamente | respectivamente
+perspetiva/perspetivas | perspectiva/perspectivas
+espetador/espetadores | espectador/espectadores
+subtil/subtis | sutil/sutis
+subtilmente | sutilmente
+húmido/húmidos | úmido/úmidos
+húmida/húmidas | úmida/úmidas
+humidade | umidade
+{baptizar} | {batizar}
+baptismo | batismo
+planeamento | planejamento
+{planear} | {planejar}
+controlo/controlos | controle/controles | | control controls controlled
+amnistia | anistia
+indemnização/indemnizações | indenização/indenizações
+{indemnizar} | {indenizar}
+casino/casinos | cassino/cassinos
+bebé/bebés | bebê/bebês
+comité/comités | comitê/comitês
+caraté | caratê
+guiché/guichés | guichê/guichês
+croché | crochê
+oiro | ouro
+vêem | veem
+lêem | leem
+crêem | creem
+dêem | deem
+idéia/idéias | ideia/ideias
+vôo/vôos | voo/voos
+enjôo/enjôos | enjoo/enjoos
+fôrma | forma
+pólo/pólos | polo/polos
+Egipto | Egito
+Moscovo | Moscou
+Vietname | Vietnã
+Irão | Irã | | iran iran's
+Médio Oriente | Oriente Médio
+Nova Iorque | Nova York
+Amesterdão | Amsterdã
+Copenhaga | Copenhague
+Bagdade | Bagdá
+Teerão | Teerã
+Islão | Islã
+Bona | Bonn | | bonn
+Zimbabué | Zimbábue
+Quénia | Quênia
+#
+# Conferidos em frases reais
+de sempre | de todos os tempos | | ever
+cão/cães | cachorro/cachorros | | dog dogs puppy
+{ter} a certeza | {ter} certeza
+{estar} cá | {estar} aqui
+{ir} ter com | {encontrar}
+{dar} boleia | {dar} carona
+concelho/concelhos | município/municípios
+{estar} à espera de | {estar} esperando
+{estar} à espera | {estar} esperando
+{ficar} à espera de | {ficar} esperando
+{ficar} à espera | {ficar} esperando
+#
+# Achados conferindo as expressões do dia a dia
+{namoriscar} | {flertar}
+ginásio/ginásios | academia/academias | f | gym gyms
+centro comercial/centros comerciais | shopping/shoppings | | mall malls
+{despedir} | {demitir} | | fired fire firing sacked sack
+que raio | que diabos
+que raios | que diabos
+o que se passa | o que está acontecendo
+o que se passou | o que aconteceu
+{despachar} | {apressar} | | hurry
+{descolar} | {decolar} | | plane flight airplane airport jet helicopter
+{habituar} | {acostumar}
+treta/tretas | besteira/besteiras | | bullshit nonsense crap bs
+treta/tretas | porcaria/porcarias
+asneira/asneiras | besteira/besteiras
+tipo/tipos | cara/caras | | guy guys dude dudes fella bloke
+só para o caso | por via das dúvidas | | just
+apenas no caso | por via das dúvidas | | just
+bateria está morta | bateria acabou
+está fora para entrega | saiu para entrega
+em grande forma | em ótima forma
+{correr} bem | {dar} certo | | work works worked working
+{correr} mal | {dar} errado
+{elevar} a fasquia | {elevar} o nível
+{ultrapassar} | {superar} | | over overcome overcame overcoming
+por texto | por mensagem | | text
+investigação/investigações | pesquisa/pesquisas | f | research study studies survey
+SIDA | AIDS
+fiável/fiáveis | confiável/confiáveis
+reparação/reparações | conserto/consertos | m | repair repairs
+{reparar} | {consertar} | | repair repairs repaired repairing fix fixes fixed fixing
+encomenda/encomendas | pedido/pedidos | m | order orders
+{encomendar} | {pedir} | | order orders ordered ordering
+um bocado | um pouco
+um bocadinho | um pouquinho
+zangado/zangados | bravo/bravos | | angry mad
+zangada/zangadas | brava/bravas | | angry mad
+estafado/estafados | exausto/exaustos
+motorista de caminhão independente | caminhoneiro autônomo
+motorista independente de caminhões | caminhoneiro autônomo
+documento de transporte | conhecimento de transporte | | transport
+doca de carregamento | doca de carga
+casa de jantar | sala de jantar
+{avariar} | {quebrar}
+avaria/avarias | defeito/defeitos | m
+{estar} à procura de | {estar} procurando
+{estar} à procura do | {estar} procurando o
+{estar} à procura da | {estar} procurando a
+{estar} à procura dos | {estar} procurando os
+{estar} à procura das | {estar} procurando as

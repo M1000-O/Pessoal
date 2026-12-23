@@ -1,0 +1,233 @@
+# Nomes de apps, marcas e jogos que não se traduzem quando aparecem sozinhos na tela.
+Adidas
+Adobe
+Airbnb
+Alexa
+AliExpress
+Amazon
+Android
+Android Auto
+Apple
+Apple Music
+Apple TV
+Asana
+Asus
+Binance
+Bing
+Bitcoin
+Bixby
+Blackboard
+Bloomberg
+Bluesky
+Booking
+Booking.com
+Brave
+Brawl Stars
+Burger King
+Call of Duty
+Candy Crush
+Canva
+CapCut
+Champions League
+ChatGPT
+Chrome
+Chromebook
+Clash of Clans
+Clash Royale
+Claude
+Coca-Cola
+Copilot
+Counter-Strike
+Coursera
+Crunchyroll
+Discord
+Disney
+Disney+
+Dota
+Dropbox
+Duolingo
+eBay
+Edge
+Epic Games
+Evernote
+Excel
+Expedia
+Facebook
+Fall Guys
+FedEx
+FIFA
+Figma
+Firefox
+Firestick
+Fitbit
+Flickr
+Forbes
+Fortnite
+Free Fire
+Galaxy
+Galaxy Store
+Galaxy Watch
+Garmin
+Gemini
+Genshin Impact
+GitHub
+Gmail
+Google
+Google Chat
+Google Chrome
+Google Drive
+Google Earth
+Google Maps
+Google Meet
+Google Pay
+Google Play
+Google Play Store
+Google TV
+Google Wallet
+Grand Theft Auto
+Grindr
+GTA
+Hangouts
+HBO
+HBO Max
+Honda
+HP
+Hulu
+iCloud
+iFood
+Imgur
+IMDb
+Indeed
+Instagram
+Intel
+iOS
+iPad
+iPhone
+iTunes
+Kindle
+KFC
+League of Legends
+Lenovo
+LG
+Lightroom
+LinkedIn
+Linux
+Mac
+MacBook
+McDonald's
+Mastodon
+Max
+Medium
+Mercado Livre
+Messenger
+Meta
+Microsoft
+Microsoft Teams
+Minecraft
+Mobile Legends
+Motorola
+Mozilla
+MSN
+Netflix
+NFL
+Nike
+Nintendo
+Nintendo Switch
+Notion
+Nubank
+NVIDIA
+Office
+OneDrive
+OneNote
+OpenAI
+Opera
+Outlook
+Pandora
+PayPal
+Pepsi
+Photoshop
+Pinterest
+Pixel
+PlayStation
+Play Store
+Pokémon
+Pokémon GO
+PowerPoint
+Prime Video
+PUBG
+Quora
+Rappi
+Reddit
+Redmi
+Roblox
+Safari
+Samsung
+Samsung Pay
+Shazam
+Shein
+Shopee
+Shopify
+Signal
+Siri
+Skype
+Slack
+Snapchat
+Sony
+SoundCloud
+Spotify
+Stack Overflow
+Starbucks
+Steam
+Stripe
+Subway Surfers
+Super Bowl
+Target
+Teams
+Telegram
+Temu
+Tesla
+The New York Times
+Threads
+TikTok
+Tinder
+Toyota
+Trello
+TripAdvisor
+Tumblr
+Twitch
+Twitter
+Uber
+Uber Eats
+Ubuntu
+Udemy
+UPS
+USPS
+Valorant
+Venmo
+Viber
+Vimeo
+Visa
+Mastercard
+Volkswagen
+Walmart
+Wattpad
+Waze
+WeChat
+WhatsApp
+WhatsApp Business
+Wi-Fi
+Wikipedia
+Windows
+Word
+WordPress
+World of Warcraft
+Xbox
+Xiaomi
+Yahoo
+Yelp
+YouTube
+YouTube Kids
+YouTube Music
+YouTube Shorts
+Zelle
+Zoom

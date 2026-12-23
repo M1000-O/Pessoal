@@ -1,0 +1,397 @@
+# Abreviações e jeito de escrever do português na internet.
+#
+# forma | por extenso
+# forma | = reação em inglês     quando fica no começo ou no fim da frase, sai dela e volta traduzida
+#
+# A forma é procurada sem ligar para maiúsculas; com ^ na frente, só em minúsculas
+# ou com a primeira letra maiúscula no começo da frase.
+#
+vc | você
+vcs | vocês
+vcê | você
+^cê | você
+^cês | vocês
+^ce | você
+^ces | vocês
+oce | você
+ocê | você
+ceis | vocês
+pq | porque
+pqe | porque
+pk | porque
+porq | porque
+hj | hoje
+hje | hoje
+amnh | amanhã
+amh | amanhã
+amanha | amanhã
+ontm | ontem
+^tb | também
+tbm | também
+tbem | também
+tmb | também
+tmbm | também
+tambem | também
+blz | tudo bem
+belê | tudo bem
+vlw | obrigado
+vlww | obrigado
+vlwss | obrigado
+flw | tchau
+tmj | estamos juntos
+tamo junto | estamos juntos
+^q | que
+^qe | que
+^ki | que
+^n | não
+^ñ | não
+^nn | não
+^naum | não
+^num sei | não sei
+^nao | não
+^td | tudo
+^tdo | tudo
+^tds | todos
+^tda | toda
+tudu | tudo
+^mt | muito
+^mto | muito
+^mta | muita
+^mtos | muitos
+^mtas | muitas
+^mts | muitos
+^mtt | muito
+^mtoo | muito
+^mó | muito
+kd | cadê
+kde | cadê
+cade | cadê
+obg | obrigado
+obgd | obrigado
+obgda | obrigada
+obgdo | obrigado
+obgg | obrigado
+brigado | obrigado
+brigada | obrigada
+brigadão | muito obrigado
+obrigadão | muito obrigado
+pfv | por favor
+pfvr | por favor
+pfvrr | por favor
+^pf | por favor
+plmdds | pelo amor de Deus
+pelamor | pelo amor de Deus
+pelamordedeus | pelo amor de Deus
+msm | mesmo
+msma | mesma
+cmg | comigo
+cntg | contigo
+ctg | com você
+cnsg | consigo
+^dps | depois
+^dpois | depois
+^agr | agora
+^agra | agora
+^agrr | agora
+^aki | aqui
+^aq | aqui
+^akela | aquela
+^akele | aquele
+^akilo | aquilo
+^eh | é
+^tô | estou
+^to | estou
+^tow | estou
+^toh | estou
+^tá | está
+^ta | está
+^tah | está
+^tava | estava
+^tavam | estavam
+^tavamos | estávamos
+^tamo | estamos
+^tamos | estamos
+^tar | estar
+^teje | esteja
+^seje | seja
+sdds | saudades
+sdd | saudade
+sddss | saudades
+vdd | verdade
+vdds | verdades
+vddd | verdade
+ngm | ninguém
+nngm | ninguém
+ninguem | ninguém
+alguem | alguém
+algm | alguém
+^qnd | quando
+^qdo | quando
+^qnt | quanto
+^qto | quanto
+^qts | quantos
+qm | quem
+^oq | o que
+^oque | o que
+^oqe | o que
+^oqq | o que
+^nd | nada
+^nda | nada
+^ndv | nada a ver
+^nada ve | nada a ver
+^fds | fim de semana
+^fmz | tudo certo
+^dboa | tranquilo
+^dbua | tranquilo
+bjs | beijos
+bjos | beijos
+bjo | beijo
+bj | beijo
+bjoo | beijo
+bjss | beijos
+^abs | abraços
+abç | abraço
+abçs | abraços
+qlqr | qualquer
+qlqer | qualquer
+qqr | qualquer
+^qq | qualquer
+qq coisa | qualquer coisa
+gnt | gente
+gent | gente
+gentee | gente
+^sla | sei lá
+^slk | caramba
+^slc | caramba
+^pdp | pode deixar
+pdc | pode crer
+^pode crer | com certeza
+tlgd | entendeu
+tlg | entendeu
+^tá ligado | entendeu
+^tendeu | entendeu
+^mn | cara
+^mlk | moleque
+^mlq | moleque
+^véi | cara
+^vei | cara
+^véio | cara
+^mano | cara
+^parça | amigo
+^parsa | amigo
+^brother | amigo
+^migo | amigo
+^miga | amiga
+^migs | amigas
+^amg | amigo
+^amgs | amigos
+^bb | bebê
+^nene | bebê
+^mozão | amor
+^mozao | amor
+^moh | amor
+rlx | relaxa
+rlxa | relaxa
+^fzd | fazendo
+^fznd | fazendo
+^fzr | fazer
+^fz | faz
+^flr | falar
+^flo | falou
+^flar | falar
+^dnd | de nada
+^dnada | de nada
+^dnv | de novo
+^dnovo | de novo
+^denovo | de novo
+^ent | então
+^entao | então
+^intao | então
+^então tá | tudo bem
+ctz | certeza
+ctza | certeza
+^crtz | certeza
+^prfv | por favor
+^axo | acho
+^acho q | acho que
+^kero | quero
+^qro | quero
+^qria | queria
+^krl | caramba
+^crl | caramba
+^karai | caramba
+^caraio | caramba
+^pqp | puta que pariu
+^fdp | filho da puta
+^vsf | vai se foder
+^vtnc | vai tomar no cu
+^tnc | vai tomar no cu
+^sqn | só que não
+^sfc | se fode
+^nois | nós
+^nóis | nós
+^noiz | nós
+^nóiz | nós
+^xau | tchau
+^tchauzinho | tchau
+^bom dia gnt | bom dia, gente
+^bdia | bom dia
+^bnoite | boa noite
+^btarde | boa tarde
+^bora | vamos
+^simbora | vamos embora
+^vamo | vamos
+^vamu | vamos
+^vambora | vamos embora
+^peraí | espera aí
+^perai | espera aí
+^péra | espera
+^pera aí | espera aí
+^peraê | espera aí
+^xô | deixa eu
+^xeu | deixa eu
+^deixa quieto | esquece isso
+^lgl | legal
+^daora | muito legal
+^dahora | muito legal
+^maneiro | legal
+^bacana | legal
+^mei | meio
+^meio q | meio que
+^mds | meu Deus
+^mdss | meu Deus
+^meudeus | meu Deus
+p/ | para
+c/ | com
+s/ | sem
+^d+ | demais
+^add | adiciona
+^adc | adiciona
+^zap | WhatsApp
+^zapzap | WhatsApp
+^whats | WhatsApp
+^wpp | WhatsApp
+^wzp | WhatsApp
+^insta | Instagram
+^feice | Facebook
+^pv | mensagem privada
+^dm | mensagem privada
+^msg | mensagem
+^msgs | mensagens
+^mens | mensagem
+^tel | telefone
+^cel | celular
+^nº | número
+^aprox | aproximadamente
+^att | atenciosamente
+^obs | observação
+^qtd | quantidade
+^qtde | quantidade
+^profa | professora
+^prô | professora
+^facul | faculdade
+^refri | refrigerante
+^churras | churrasco
+^cerva | cerveja
+^breja | cerveja
+^niver | aniversário
+^aniver | aniversário
+^feliz niver | feliz aniversário
+^trampo | trabalho
+^trampar | trabalhar
+^trampando | trabalhando
+^rango | comida
+^grana | dinheiro
+^facu | faculdade
+^busão | ônibus
+^buzão | ônibus
+^net | internet
+^compu | computador
+^compiuter | computador
+^cola aqui | vem aqui
+^cola aí | aparece aí
+^neh | né
+^ne | né
+^sepá | talvez
+^sepa | talvez
+^ss | sim
+^aham | sim
+^uhum | sim
+^mainha | mãe
+^painho | pai
+^tipo assim | tipo
+^cumé | como é
+^cumequié | como é que é
+^comé | como é
+^comofas | como faz
+^facin | fácil
+^rapidin | rapidinho
+^certin | certinho
+^tranquis | tranquilo
+^tranks | tranquilo
+^sussa | tranquilo
+^sussu | tranquilo
+^di boa | tranquilo
+^dmais | demais
+^dms | demais
+^fikdik | fica a dica
+^bugou | travou
+^printa | tira um print
+^print | captura de tela
+^stalkear | espionar
+^stalkeando | espionando
+^shippo | torço pelo casal
+^trollar | pregar uma peça
+^trolar | pregar uma peça
+^tretar | brigar
+^treta | briga
+^tretas | brigas
+^cringe | vergonhoso
+^flopou | fracassou
+^flopar | fracassar
+^hitou | fez sucesso
+^lacrou | arrasou
+^mitou | arrasou
+^divou | arrasou
+#
+# Reações
+s2 | = <3
+kkk | = haha
+kkkk | = hahaha
+kkkkk | = hahaha
+kk | = haha
+^rs | = haha
+rsrs | = haha
+rsrsrs | = haha
+rss | = haha
+huahua | = haha
+hahaha | = hahaha
+haha | = haha
+hehe | = hehe
+hihi | = hehe
+aff | = ugh
+affs | = ugh
+affe | = ugh
+afff | = ugh
+eita | = whoa
+eitaa | = whoa
+oxe | = what
+oxi | = what
+vixe | = oh no
+vish | = oh no
+vixi | = oh no
+putz | = damn
+puts | = damn
+poxa | = aww
+pô | = come on
+ué | = huh
+uai | = huh
+ownn | = aww
+own | = aww
+eba | = yay
+oba | = yay
+ufa | = phew
+hum | = hmm
+hmm | = hmm
+hum hum | = uh-huh
+xd | = lol

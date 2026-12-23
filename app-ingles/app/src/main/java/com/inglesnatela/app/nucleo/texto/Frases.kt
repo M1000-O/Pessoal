@@ -65,7 +65,7 @@ private fun ehAbreviacao(palavra: String, antesDeNumero: Boolean): Boolean {
 }
 
 private val ABREVIACOES = (
-    "mr mrs ms dr prof sr jr st rev fr hon gen col maj capt lt sgt cpl adm gov sen rep pres vs etc inc ltd co corp dept est approx " +
+    "mr mrs ms dr sens reps gens det insp supt atty messrs prof sr jr st rev fr hon gen col maj capt lt sgt cpl adm gov sen rep pres vs etc inc ltd co corp dept est approx " +
         "sra srta dra profa eng adv av al pça des exmo exma ilmo ilma sto sta cia ltda obs ex pág págs tel cel jan feb mar apr jun jul aug sep sept oct nov dec " +
         "fev abr mai ago set out dez"
     ).split(' ').toSet()

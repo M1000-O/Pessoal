@@ -14,6 +14,8 @@ O que o dono pediu:
   quero", de inglês para português e de português para inglês;
 - foco em treinar inglês, com fala: o app lê em inglês para ensinar a pronúncia;
 - traduzir **apenas uma palavra** com um toque nela;
+- foco no inglês, que é o que ele mais vai usar: ler e entender inglês vem antes
+  de escrever em inglês;
 - foco em Android;
 - só recursos gratuitos;
 - o máximo de bases gratuitas de vocabulário, tudo compactado dentro do app,

@@ -1,0 +1,464 @@
+# Frases inteiras do dia a dia, com a tradução que um brasileiro usaria.
+# inglês | português ; outras formas em português que também levam a esta frase
+# A primeira de cada lado é a resposta. Pontuação final e maiúsculas não importam.
+Hi | Oi
+Hey | Ei ; Oi
+Hello | Olá ; Alô
+Hey there | Oi
+Hi there | Oi
+Good morning | Bom dia
+Good afternoon | Boa tarde
+Good evening | Boa noite
+Good night | Boa noite
+Sweet dreams | Bons sonhos ; Sonha com os anjos
+Sleep tight | Durma bem
+Sleep well | Durma bem
+Bye | Tchau
+Bye bye | Tchau, tchau
+Goodbye | Adeus
+See you | Até mais ; Falou
+See ya | Até mais
+See you later | Até mais tarde ; Até logo
+See you soon | Até breve ; Até logo mais
+See you tomorrow | Até amanhã
+See you around | A gente se vê ; Até qualquer hora
+Talk to you later | A gente se fala depois ; Falo com você depois
+Take care | Se cuida
+Have a nice day | Tenha um bom dia
+Have a good one | Tenha um bom dia
+Have a great weekend | Ótimo fim de semana ; Bom fim de semana
+Have a safe trip | Boa viagem
+Have fun | Divirta-se
+Enjoy | Aproveite
+Enjoy your meal | Bom apetite
+How are you | Como você está ; Como vai você ; Como vai
+How are you doing | Como você está
+How have you been | Como você tem passado
+How's it going | Como vão as coisas ; Como é que tá ; Como vai a vida
+How is it going | Como vão as coisas
+How are things | Como vão as coisas
+How's everything | Como estão as coisas
+What's up | E aí ; Qual é ; Qual é a boa
+Wassup | E aí
+Sup | E aí
+Not much | Nada demais
+Nothing much | Nada demais
+I'm good | Estou bem ; Tô de boa ; Tô bem
+I'm fine | Estou bem ; Tudo bem comigo
+I'm doing well | Estou bem
+So so | Mais ou menos
+Long time no see | Quanto tempo ; Há quanto tempo
+Nice to meet you | Prazer em conhecer você ; Muito prazer ; Prazer em te conhecer
+Pleased to meet you | Prazer em conhecer você
+Nice to see you | Bom te ver ; Que bom te ver
+What's your name | Qual é o seu nome ; Como você se chama
+How old are you | Quantos anos você tem ; Qual é a sua idade
+Where are you from | De onde você é
+Where do you live | Onde você mora
+What do you do | O que você faz da vida ; Com o que você trabalha
+What do you do for a living | Com o que você trabalha
+Do you speak English | Você fala inglês
+I don't speak English | Eu não falo inglês
+I speak a little English | Eu falo um pouco de inglês
+Thank you | Obrigado ; Obrigada ; Valeu
+Thanks | Obrigado ; Valeu mesmo
+Thank you so much | Muito obrigado ; Muito obrigada
+Thank you very much | Muito obrigado
+Thanks a lot | Muito obrigado ; Valeu demais
+Many thanks | Muito obrigado
+You're welcome | De nada ; Por nada ; Disponha ; Imagina
+Don't mention it | Não há de quê ; Que isso ; Não foi nada
+No problem | Sem problema ; Sem problemas ; Tranquilo
+No worries | Sem problemas ; Relaxa ; Não esquenta
+My pleasure | O prazer é meu
+Anytime | Sempre que precisar
+Sorry | Desculpa ; Desculpe ; Perdão
+I'm sorry | Desculpa ; Sinto muito
+I'm so sorry | Sinto muito mesmo ; Mil desculpas
+I'm sorry for your loss | Meus pêsames ; Meus sentimentos
+My condolences | Meus pêsames
+My bad | Foi mal ; Falha minha ; Culpa minha
+Excuse me | Com licença ; Dá licença
+Pardon me | Perdão
+Come again | Como é que é ; Pode repetir
+Say that again | Repete isso ; Pode repetir isso
+Can you repeat that | Você pode repetir
+Bless you | Saúde
+Cheers | Saúde ; Tim-tim
+Congratulations | Parabéns
+Congrats | Parabéns
+Happy birthday | Feliz aniversário
+Merry Christmas | Feliz Natal
+Happy New Year | Feliz Ano Novo
+Happy Easter | Feliz Páscoa
+Happy holidays | Boas festas
+Good luck | Boa sorte
+Break a leg | Boa sorte ; Arrasa
+Get well soon | Melhoras ; Estimo melhoras
+Rest in peace | Descanse em paz
+Welcome | Bem-vindo ; Bem-vinda ; Seja bem-vindo
+Welcome back | Bem-vindo de volta
+Make yourself at home | Sinta-se em casa ; Fique à vontade
+Help yourself | Fique à vontade, pode se servir ; Sirva-se
+After you | Pode passar ; Você primeiro
+Here you go | Aqui está ; Toma ; Tá aqui
+Here you are | Aqui está
+There you go | Aí está ; Isso aí
+Here it is | Aqui está
+Yes | Sim
+No | Não
+Yeah | Sim ; É ; Aham
+Yep | Sim ; Uhum
+Nope | Não
+Nah | Não ; Nada
+Ok | Ok ; Beleza ; Tá bom ; Tá
+Okay | Ok ; Tudo certo
+All right | Tudo bem ; Tá certo
+Alright | Tudo bem
+Sure | Claro
+Of course | Claro ; É claro ; Lógico
+Of course not | Claro que não ; Lógico que não
+Absolutely | Com certeza
+Definitely | Com certeza ; Sem dúvida
+Absolutely not | De jeito nenhum ; Nem pensar
+Exactly | Exatamente ; Isso mesmo
+Indeed | De fato
+Certainly | Certamente
+Maybe | Talvez ; Pode ser ; Quem sabe
+Perhaps | Talvez
+Probably | Provavelmente
+I think so | Acho que sim
+I don't think so | Acho que não
+I guess so | Acho que sim ; Imagino que sim
+I hope so | Espero que sim ; Tomara
+I hope not | Espero que não ; Tomara que não
+You're right | Você tem razão ; Você está certo
+You're wrong | Você está errado
+That's right | Isso mesmo ; Está certo
+That's wrong | Isso está errado
+That's true | É verdade
+That's not true | Isso não é verdade
+Fair enough | É justo ; Faz sentido, tudo bem
+Makes sense | Faz sentido
+It makes sense | Faz sentido
+Sounds good | Por mim, ótimo ; Parece bom ; Boa ideia
+Sounds great | Ótima ideia
+Sounds like a plan | Combinado ; Fechado
+Deal | Fechado
+It's a deal | Negócio fechado ; Combinado
+Good idea | Boa ideia
+Great | Ótimo
+Awesome | Incrível ; Show de bola ; Demais
+Cool | Legal ; Maneiro ; Da hora ; Bacana
+Nice | Legal ; Que legal
+Amazing | Incrível
+Perfect | Perfeito
+Good job | Bom trabalho ; Mandou bem
+Great job | Ótimo trabalho ; Mandou muito bem
+Nice job | Bom trabalho
+Well done | Muito bem
+Nice work | Bom trabalho
+Way to go | É isso aí ; Boa
+Keep it up | Continue assim
+Keep going | Continue ; Não pare
+Good for you | Que bom para você ; Bom pra você
+I'm proud of you | Tenho orgulho de você
+Same here | Eu também ; Comigo também
+Me too | Eu também
+Me neither | Eu também não
+So do I | Eu também
+Neither do I | Eu também não
+You too | Você também ; Igualmente
+Same to you | Igualmente ; Pra você também
+I have no idea | Não faço ideia ; Não faço a menor ideia
+No idea | Não faço ideia
+I don't know | Não sei ; Sei não
+I dunno | Sei lá ; Não sei
+Beats me | Sei lá
+Who knows | Vai saber ; Quem sabe
+God knows | Só Deus sabe
+It depends | Depende
+That depends | Depende
+Whatever | Tanto faz ; Que seja
+Whatever you want | O que você quiser
+It's up to you | Você que sabe ; Você decide ; A escolha é sua
+I don't care | Não me importo ; Não ligo ; Não tô nem aí
+I couldn't care less | Não estou nem aí
+Who cares | Quem se importa ; E eu com isso
+So what | E daí
+Never mind | Deixa pra lá ; Esquece ; Deixa quieto
+Nevermind | Deixa pra lá
+Forget it | Esquece ; Esqueça
+Forget about it | Esquece isso
+It doesn't matter | Não importa
+I don't mind | Não me importo ; Por mim tudo bem
+Let it go | Deixa pra lá ; Deixa isso pra lá
+Let it be | Deixa estar
+What a shame | Que pena
+What a pity | Que pena
+Too bad | Que pena
+That's too bad | Que pena
+That sucks | Que droga ; Que saco
+It sucks | É uma droga
+Damn | Droga ; Caramba
+Damn it | Droga ; Que droga
+Oh my God | Meu Deus ; Ai meu Deus ; Nossa Senhora
+OMG | Meu Deus
+Oh my goodness | Minha nossa ; Nossa
+My goodness | Minha nossa
+Jesus | Jesus
+Holy cow | Caramba ; Caraca
+Holy crap | Caramba
+Wow | Uau ; Nossa ; Caraca, mano
+Whoa | Opa ; Eita
+Oops | Ops ; Opa
+Ouch | Ai
+Ugh | Aff
+Yay | Eba ; Oba
+Thank God | Graças a Deus
+Thank goodness | Ainda bem ; Graças a Deus, ainda bem
+God forbid | Deus me livre
+God bless you | Deus te abençoe
+Seriously | Sério ; Fala sério ; É sério
+Really | Sério mesmo ; É mesmo
+For real | De verdade ; É sério isso
+Are you serious | Você está falando sério ; Tá falando sério
+Are you kidding me | Você está de brincadeira comigo ; Tá de brincadeira
+Are you kidding | Você está brincando
+You're kidding | Você está brincando ; Tá de sacanagem
+You gotta be kidding me | Só pode ser brincadeira
+Just kidding | É brincadeira ; Brincadeira ; Tô brincando
+I'm kidding | Estou brincando ; Tô zoando
+No kidding | Não me diga ; Jura
+No way | De jeito nenhum ; Nem ferrando ; Não acredito
+I can't believe it | Não acredito
+Unbelievable | Inacreditável
+What the hell | Que diabos ; Mas que droga
+What the heck | Mas que coisa ; Que raios
+WTF | Que porra é essa
+Shut up | Cala a boca
+Leave me alone | Me deixa em paz
+Go away | Vai embora ; Sai daqui
+Get out | Sai ; Saia
+Get out of here | Sai daqui ; Cai fora ; Some daqui
+Get lost | Cai fora ; Vaza
+Back off | Se afasta ; Sai pra lá
+Stop it | Para com isso ; Pare com isso
+Knock it off | Para com isso
+Cut it out | Para com isso
+Mind your own business | Cuida da sua vida
+It's none of your business | Não é da sua conta
+None of your business | Não é da sua conta
+Get a life | Vai procurar o que fazer ; Vai arrumar o que fazer
+Get a room | Vão para um quarto
+Get a grip | Se controla
+Get over it | Supera ; Supere isso
+Deal with it | Aceita que dói menos ; Lide com isso
+Grow up | Cresce ; Vê se cresce
+Serves you right | Bem feito para você ; Bem feito
+Watch out | Cuidado ; Se liga
+Look out | Cuidado
+Be careful | Cuidado ; Tome cuidado ; Toma cuidado
+Watch your step | Cuidado onde pisa ; Cuidado com o degrau
+Hurry up | Anda logo ; Rápido ; Se apressa
+Come on | Vamos lá ; Bora ; Vamos ; Ah, vai
+C'mon | Vamos lá
+Let's go | Vamos ; Vamos nessa ; Partiu ; Bora lá
+Let's do this | Vamos nessa ; Vamos com tudo
+Bring it on | Pode vir ; Manda ver
+Go ahead | Vá em frente ; Pode falar ; Manda
+Go for it | Vai fundo ; Vai com tudo
+Hold on | Espera aí ; Peraí ; Aguenta aí
+Hang on | Espera aí
+Wait a minute | Espera um minuto ; Espera um pouco
+Wait a second | Espera um segundo
+Just a moment | Só um momento ; Só um instante
+Just a minute | Só um minuto ; Um minutinho
+One moment, please | Um momento, por favor
+Give me a second | Me dá um segundo
+Give me a break | Ah, me poupe ; Me dá um tempo
+Take your time | Sem pressa ; Fique à vontade, sem pressa
+Take it easy | Vai com calma ; Pega leve ; Relaxa aí
+Calm down | Calma ; Se acalma ; Fica calmo
+Easy | Calma aí
+Chill | Relaxa, tá de boa
+Relax | Relaxa, vai
+Hang in there | Aguente firme ; Força aí ; Aguenta firme
+Cheer up | Anime-se ; Se anima
+Don't give up | Não desista ; Não desiste
+Don't worry | Não se preocupe ; Não se preocupa ; Fica tranquilo
+Don't worry about it | Não se preocupe com isso
+Everything will be fine | Vai dar tudo certo ; Tudo vai ficar bem
+It's okay | Está tudo bem ; Tá tudo bem
+It's all right | Está tudo bem
+Are you okay | Você está bem ; Tá tudo bem com você
+Are you all right | Você está bem
+What happened | O que aconteceu ; O que houve
+What's happening | O que está acontecendo ; O que tá rolando
+What's going on | O que está acontecendo
+What's wrong | O que foi ; Qual é o problema
+What's the matter | O que foi ; O que você tem
+What's the problem | Qual é o problema
+What's new | Quais são as novidades ; O que há de novo ; Alguma novidade
+What do you mean | O que você quer dizer ; Como assim
+What are you up to | O que você anda fazendo ; Tá fazendo o quê
+What are you doing | O que você está fazendo
+How come | Como assim, por quê ; Como é que pode
+What for | Para quê ; Pra quê
+Why not | Por que não
+Since when | Desde quando
+Says who | Quem disse
+What time is it | Que horas são
+How much is it | Quanto custa ; Quanto é
+How much does it cost | Quanto custa isso
+How much | Quanto
+How many | Quantos
+Can I help you | Posso ajudar ; Posso te ajudar
+How can I help you | Como posso ajudar
+May I come in | Posso entrar ; Dá licença, posso entrar
+Come in | Pode entrar ; Entra
+Have a seat | Sente-se ; Pode sentar
+Let me know | Me avise ; Me avisa ; Me fala
+Keep me posted | Me mantenha informado ; Vai me avisando
+Let me see | Deixa eu ver
+Let me think | Deixa eu pensar
+Let me check | Deixa eu ver aqui ; Deixa eu conferir
+Let me try | Deixa eu tentar
+Got it | Entendi ; Saquei ; Tá ligado, entendi
+I got it | Entendi
+Gotcha | Entendi ; Peguei
+I see | Entendo ; Ah, tá
+I understand | Eu entendo
+I don't understand | Não entendi ; Não entendo
+I don't get it | Não entendi, não saquei ; Não saquei
+Do you understand | Você entendeu ; Entendeu
+You know | Sabe ; Tá ligado
+Know what I mean | Sabe como é
+I'm on my way | Estou a caminho ; Tô chegando ; Tô indo ; Já tô indo
+On my way | A caminho
+I'll be right back | Já volto ; Volto já
+Be right back | Já volto
+I'll be there | Eu estarei lá ; Vou estar lá
+I'm coming | Já estou indo ; Tô indo aí
+I gotta go | Tenho que ir ; Preciso ir
+I have to go | Tenho que ir
+I'm leaving | Estou indo embora ; Tô saindo
+I'm back | Voltei
+I'm here | Estou aqui ; Cheguei
+I'm late | Estou atrasado ; Tô atrasado
+I'm busy | Estou ocupado ; Tô ocupado
+I'm tired | Estou cansado ; Tô cansado
+I'm hungry | Estou com fome ; Tô com fome
+I'm starving | Estou morrendo de fome ; Tô morto de fome
+I'm thirsty | Estou com sede ; Tô com sede
+I'm sleepy | Estou com sono ; Tô com sono
+I'm cold | Estou com frio ; Tô com frio
+I'm hot | Estou com calor ; Tô com calor
+I'm in a hurry | Estou com pressa ; Tô com pressa
+I'm lost | Estou perdido ; Tô perdido
+I'm broke | Estou sem dinheiro ; Tô duro ; Tô liso
+I'm sick | Estou doente ; Tô doente
+I'm single | Sou solteiro ; Tô solteiro
+I'm married | Sou casado
+I love you | Eu te amo ; Te amo
+I love you too | Eu também te amo ; Também te amo
+I love it | Eu adoro ; Adorei
+I like it | Eu gosto ; Gostei
+I like you | Eu gosto de você ; Gosto de você
+I hate it | Eu odeio
+I miss you | Estou com saudade de você ; Tô com saudade ; Saudades ; Saudades de você
+I miss you so much | Estou morrendo de saudade de você
+Miss you | Saudade de você
+I need you | Eu preciso de você
+I need help | Preciso de ajuda
+Help | Socorro
+Help me | Me ajuda ; Me ajude
+Can you help me | Você pode me ajudar ; Pode me ajudar
+Can you do me a favor | Você pode me fazer um favor ; Você pode me quebrar um galho ; Quebra um galho pra mim
+Can you give me a hand | Você pode me dar uma mão ; Me dá uma mão
+Please | Por favor
+Will you marry me | Quer casar comigo
+Congratulations on your new job | Parabéns pelo novo emprego
+Time flies | O tempo voa
+Better late than never | Antes tarde do que nunca
+Better safe than sorry | Melhor prevenir do que remediar
+No pain, no gain | Sem esforço não há recompensa ; Quem não arrisca não petisca
+Practice makes perfect | A prática leva à perfeição
+Easier said than done | Falar é fácil, fazer é que é difícil ; Falar é fácil
+Actions speak louder than words | Atitudes valem mais do que palavras
+Don't judge a book by its cover | Não julgue um livro pela capa
+When in Rome, do as the Romans do | Em Roma, faça como os romanos ; Dance conforme a música
+The early bird catches the worm | Deus ajuda quem cedo madruga
+Haste makes waste | A pressa é inimiga da perfeição
+Where there's smoke, there's fire | Onde há fumaça, há fogo
+Money doesn't grow on trees | Dinheiro não dá em árvore
+You reap what you sow | A gente colhe o que planta ; Quem planta colhe
+A picture is worth a thousand words | Uma imagem vale mais que mil palavras
+Curiosity killed the cat | A curiosidade matou o gato
+It takes two to tango | Quando um não quer, dois não brigam
+Birds of a feather flock together | Diga-me com quem andas e te direi quem és
+The apple doesn't fall far from the tree | Filho de peixe, peixinho é
+Out of sight, out of mind | Longe dos olhos, longe do coração
+Every cloud has a silver lining | Há males que vêm para o bem
+When life gives you lemons, make lemonade | Se a vida te der limões, faça uma limonada
+Speak of the devil | Falando no diabo ; Por falar no diabo
+The grass is always greener on the other side | A grama do vizinho é sempre mais verde
+Two heads are better than one | Duas cabeças pensam melhor do que uma
+Let bygones be bygones | O que passou, passou ; Águas passadas não movem moinhos
+What goes around comes around | Aqui se faz, aqui se paga
+Easy come, easy go | O que vem fácil, vai fácil
+Rome wasn't built in a day | Roma não foi feita em um dia
+All good things must come to an end | Tudo o que é bom dura pouco
+Keep the change | Pode ficar com o troco
+The check, please | A conta, por favor
+Can I have the check, please | Pode trazer a conta, por favor ; Me vê a conta, por favor
+I'm just looking | Só estou olhando ; Estou só dando uma olhada
+Where is the bathroom | Onde fica o banheiro
+Where's the bathroom | Onde é o banheiro
+Emergency exit | Saída de emergência
+Beware of the dog | Cuidado com o cão ; Cão bravo
+Wet floor | Piso molhado
+Do not enter | Entrada proibida
+No smoking | Proibido fumar
+Out of order | Com defeito ; Fora de serviço
+Under maintenance | Em manutenção
+Under construction | Em obras ; Em construção
+Sold out | Esgotado
+On sale | Em promoção
+For sale | À venda ; Vende-se
+For rent | Aluga-se ; Para alugar
+Free shipping | Frete grátis
+Keep out of reach of children | Mantenha fora do alcance de crianças
+Watch your head | Cuidado com a cabeça
+Mind the gap | Cuidado com o vão
+K | Ok
+Kk | Ok
+Like father, like son | Tal pai, tal filho
+Count me out | Estou fora
+Check it out | Dá uma olhada
+I mean it | Estou falando sério
+If you say so | Se você está dizendo
+Fat chance | Nem em sonho
+I owe you one | Te devo uma
+What's the catch | Qual é a pegadinha
+You know what | Quer saber
+Shame on you | Que vergonha
+It serves you right | Bem feito
+Serves him right | Bem feito para ele
+Serves her right | Bem feito para ela
+Suit yourself | Você que sabe
+Same old, same old | A mesma coisa de sempre
+It's my treat | É por minha conta
+My treat | É por minha conta
+What's wrong with you | O que há de errado com você
+What's going on here | O que está acontecendo aqui
+For here or to go | Para comer aqui ou para viagem
+Is this seat taken | Este lugar está ocupado
+You've got to be kidding | Você só pode estar brincando
+You've got to be kidding me | Você só pode estar brincando
+You must be kidding | Você só pode estar brincando
+What's for dinner | O que tem para o jantar
+What's for lunch | O que tem para o almoço
+What's for breakfast | O que tem para o café da manhã
+Come on in | Pode entrar
+Come on, let's go | Anda, vamos

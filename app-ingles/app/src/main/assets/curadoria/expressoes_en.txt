@@ -1,0 +1,515 @@
+# Expressões do inglês que o tradutor erra ao pé da letra.
+#
+# padrão | jeito simples de dizer o mesmo em inglês | sentido em português | frase de exemplo
+#
+# {verbo}  qualquer forma do verbo; o jeito simples sai na mesma forma
+# <x>      de uma a quatro palavras        <de>  my, your, his, Ana's...
+# <obj>    me, you, him... tirado do <de>  (a|b) alternativas, repetidas com $1, $2
+# (a)?     palavra que pode faltar         <fim>  fim da ideia: ponto, "and", "today"...
+# =        no lugar do jeito simples: só explica, não troca nada
+#
+# Clima, humor e saúde
+{rain} cats and dogs | {rain} very hard | chover muito, chover canivete | It's raining cats and dogs.
+it {pour} (rain|down)? | it {rain} a lot | chover forte | It poured all night.
+under the weather | a little sick | meio doente, indisposto | I'm feeling a bit under the weather today.
+on cloud nine | extremely happy | nas nuvens, muito feliz | She's been on cloud nine since the wedding.
+over the moon | very happy | muito feliz, radiante | We're over the moon about the baby.
+on top of the world | extremely happy | muito feliz | I feel on top of the world today.
+{be} down in the dumps | {be} very sad | na pior, muito triste | He's been down in the dumps since he lost his job.
+{have} the blues | {be} sad | estar para baixo | I always have the blues on Sundays.
+{feel} blue | {feel} sad | estar triste | She was feeling blue yesterday.
+sick and tired of | = | de saco cheio de | I'm sick and tired of waiting.
+{be} fed up with | = | estar de saco cheio de | We're fed up with the noise.
+{lose} <de> temper | = | perder a paciência, ficar bravo | My boss lost his temper in the meeting.
+{lose} <de> cool | = | perder a calma | Don't lose your cool over this.
+{lose} <de> mind | = | perder o juízo, enlouquecer | I'm going to lose my mind if this keeps going.
+{blow} <de> top | {get} very angry | explodir de raiva | My dad blew his top when he saw the car.
+{blow} a fuse | {get} very angry | explodir de raiva | She blew a fuse when she saw the bill.
+{drive} <x> (nuts|up the wall|insane) | {drive} <x> crazy | deixar louco, tirar do sério | You're driving me nuts.
+{get} on <de> nerves | {irritate} <obj> | dar nos nervos, irritar | His voice gets on my nerves.
+{get} under <de> skin | {irritate} <obj> | tirar do sério | He really gets under my skin.
+{freak} out | {panic} | surtar, entrar em pânico | Don't freak out, it's just a spider.
+{freak} <x> out | {scare} <x> | assustar, deixar apavorado | That movie freaked me out.
+{chicken} out | {give} up out of fear | amarelar, desistir por medo | He chickened out at the last minute.
+{get} cold feet | {become} afraid and give up | amarelar na última hora | She got cold feet before the wedding.
+{keep} <de> chin up | {stay} positive | não desanimar | Keep your chin up, things will get better.
+{pull} (myself|yourself|himself|herself|themselves|ourselves) together | = | se recompor | You need to pull yourself together.
+{burn} (myself|yourself|himself|herself|themselves) out | {get} exhausted | se esgotar | If you keep working like this, you'll burn yourself out.
+(I'm|he's|she's|we're|they're|you're) burned out | $1 exhausted | estar esgotado | I'm burned out, I need a vacation.
+(I'm|he's|she's|we're|they're|you're) (so|dead)? beat <fim> | $1 exhausted | estar acabado, exausto | I'm beat.
+(I'm|he's|she's|we're|they're|you're) worn out | $1 exhausted | estar exausto | We're worn out after the trip.
+{be} in (good|great) shape | = | estar em forma | My grandfather is in great shape.
+{get} (back)? in shape | = | entrar em forma | I want to get in shape this year.
+{throw} up <fim> | {vomit} | vomitar | I think I'm going to throw up.
+{pass} out <fim> | {faint} | desmaiar | It was so hot that she passed out.
+{pass} away | = | falecer | My grandmother passed away last year.
+{kick} the bucket | {die} | bater as botas, morrer | The old man finally kicked the bucket.
+{bite} the dust | {die} | morrer, ir para o brejo | Another company bites the dust.
+{come} down with | {get} sick with | ficar doente de | I'm coming down with a cold.
+#
+# Segredo, verdade e conversa
+{let} the cat out of the bag | {reveal} the secret | contar o segredo, dar com a língua nos dentes | He let the cat out of the bag.
+{spill} the (beans|tea) | {reveal} the secret | contar o segredo, abrir o bico | Who spilled the beans about the party?
+{keep} it (on the)? down low | {keep} it a secret | manter em segredo | Keep it on the down low.
+{keep} <x> on the down low | {keep} <x> a secret | manter em segredo | They kept the news on the down low.
+{beat} around the bush | {avoid} the subject | enrolar, fazer rodeios | Stop beating around the bush.
+{cut} to the chase | {get} straight to the point | ir direto ao ponto | Let's cut to the chase.
+{get} (to the|down to) brass tacks | {talk} about what matters | falar do que importa | Let's get down to brass tacks.
+{pull} <de> leg | {joke} with <obj> | tirar sarro, brincar com | Are you pulling my leg?
+{talk} trash about | {speak} badly of | falar mal de | He's always talking trash about his ex.
+{talk} (trash|smack) | {insult} the opponent | provocar | They were talking trash before the game.
+{badmouth} <x> | {speak} badly of <x> | falar mal de | Don't badmouth your coworkers.
+{give} <x> the cold shoulder | {ignore} <x> | dar um gelo em | She gave me the cold shoulder at the party.
+{give} <x> the silent treatment | {refuse} to talk to <x> | dar um gelo em | My wife is giving me the silent treatment.
+{give} <x> a piece of <de> mind | {tell} <x> angrily what <de> opinion is | falar poucas e boas | I gave him a piece of my mind.
+{give} <x> a heads up | {warn} <x> in advance | avisar com antecedência | Give me a heads up when you arrive.
+{give} <x> the benefit of the doubt | {trust} <x> for now | dar um voto de confiança | Let's give her the benefit of the doubt.
+{put} <de> foot in <de> mouth | {say} the wrong thing | dar um fora, falar besteira | I really put my foot in my mouth last night.
+{hear} it through the grapevine | {hear} a rumor | ouvir por aí | I heard it through the grapevine.
+a little bird told me | someone told me | um passarinho me contou | A little bird told me it's your birthday.
+{bite} <de> tongue | {avoid} saying anything | engolir, segurar a língua | I had to bite my tongue during the meeting.
+cat got <de> tongue | why are you so quiet | o gato comeu sua língua | Cat got your tongue?
+{read} between the lines | = | ler nas entrelinhas | You have to read between the lines.
+{take} <x> with a (grain|pinch) of salt | {be} skeptical about <x> | não levar ao pé da letra, desconfiar | Take what he says with a grain of salt.
+{take} <de> word for it | {believe} <obj> | acreditar em | You don't have to take my word for it.
+mark my words | remember what I am saying | escreve o que estou dizendo | Mark my words, he'll be back.
+{speak} <de> mind | {say} what <suj> really think | falar o que pensa | She always speaks her mind.
+{be} on the same page | {be} in agreement | estar de acordo, falar a mesma língua | We need to be on the same page.
+{get} on the same page | {reach} an agreement | se entender, se alinhar | Let's get on the same page before the call.
+{see} eye to eye | {agree} | concordar | My father and I don't see eye to eye.
+{split} hairs | {argue} about small details | discutir por detalhe | Let's not split hairs.
+{make} a mountain out of a molehill | {exaggerate} the problem | fazer tempestade em copo d'água | You're making a mountain out of a molehill.
+a storm in a teacup | a lot of fuss about nothing | tempestade em copo d'água | It was just a storm in a teacup.
+{add} fuel to the fire | {make} the situation worse | botar lenha na fogueira | His comment added fuel to the fire.
+the elephant in the room | the obvious problem | o problema que ninguém quer comentar | Nobody talked about the elephant in the room.
+{stir} the pot | {cause} trouble | botar lenha na fogueira | He loves to stir the pot.
+{call} a spade a spade | {speak} plainly | dar nome aos bois | Let's call a spade a spade.
+{sugarcoat} it | {make} it sound better than it is | dourar a pílula | Don't sugarcoat it, tell me the truth.
+#
+# Facilidade e dificuldade
+{be} a piece of cake | {be} very easy | moleza, muito fácil | The test was a piece of cake.
+{be} a walk in the park | {be} very easy | moleza | This job is a walk in the park.
+{be} a breeze | {be} very easy | moleza | The exam was a breeze.
+{be} no picnic | {be} not easy | não ser brincadeira | Raising three kids is no picnic.
+easy peasy | very easy | facinho | Don't worry, it's easy peasy.
+{be} not rocket science | {be} not difficult | não ser nenhum bicho de sete cabeças | It's not rocket science.
+isn't rocket science | isn't difficult | não é nenhum bicho de sete cabeças | Cooking isn't rocket science.
+{be} a pain in the (neck|ass|butt) | {be} very annoying | ser um saco | My neighbor is a pain in the neck.
+a pain in the (neck|ass|butt) | an annoying problem | um saco, uma chatice | What a pain in the neck!
+{be} a tough nut to crack | {be} a difficult problem | osso duro de roer | This case is a tough nut to crack.
+{be} (stuck)? between a rock and a hard place | {have} only bad options | entre a cruz e a espada | I'm stuck between a rock and a hard place.
+{be} up the creek (without a paddle)? | {be} in serious trouble | estar ferrado | If we miss this flight, we're up the creek.
+{be} in hot water with | {be} in trouble with | estar em maus lençóis com | He's in hot water with the boss.
+{get} (in|into) hot water | {get} into trouble | se meter em encrenca | He got into hot water for lying.
+{be} in a pickle | {be} in a difficult situation | estar em apuros | I'm in a pickle, can you help me?
+{be} in over <de> head | {have} more problems than <suj> can handle | estar enrolado demais | I think I'm in over my head with this project.
+{bite} off more than <x> can chew | {take} on more work than <x> can handle | dar um passo maior que a perna | I bit off more than I can chew.
+{open} a can of worms | {create} a lot of new problems | mexer em vespeiro | That question opened a can of worms.
+a can of worms | a complicated problem | um vespeiro | Taxes are a can of worms.
+the last straw | the limit | a gota d'água | This is the last straw!
+the straw that broke the camel's back | the limit | a gota d'água | That was the straw that broke the camel's back.
+{cost} (me|you|him|her|us|them)? an arm and a leg | {be} extremely expensive | custar os olhos da cara | That phone costs an arm and a leg.
+{cost} a fortune | = | custar uma fortuna | This watch cost a fortune.
+{break} the bank | {cost} too much money | sair caro demais | A small gift won't break the bank.
+#
+# Trabalho, estudo e esforço
+{call} it a day | {finish} for today | encerrar por hoje | Let's call it a day.
+{call} it a night | {finish} for today | encerrar a noite | It's late, let's call it a night.
+{call} it quits | {stop} | dar por encerrado | They decided to call it quits.
+{burn} the midnight oil | {work} late into the night | virar a noite trabalhando | She's been burning the midnight oil to finish the project.
+{pull} an all nighter | {stay} up all night | virar a noite | We pulled an all nighter before the test.
+{pull} an all-nighter | {stay} up all night | virar a noite | I pulled an all-nighter before the exam.
+{go} the extra mile | {make} an extra effort | se esforçar além do esperado | He always goes the extra mile for his clients.
+{hit} the books | {study} hard | estudar pra valer | I have to hit the books tonight.
+{hit} the gym | {go} to the gym | ir para a academia | I'm going to hit the gym after work.
+{hit} the (sack|hay) | {go} to bed | ir dormir | I'm tired, I'm going to hit the sack.
+{hit} the road | {leave} | cair na estrada, ir embora | It's late, let's hit the road.
+{hit} the nail on the head | {be} exactly right | acertar na mosca | You hit the nail on the head.
+{hit} the ground running | {start} with a lot of energy | começar com tudo | The new manager hit the ground running.
+{hit} the spot | {be} exactly what was needed | cair muito bem, vir a calhar | That cold lemonade really hit the spot.
+{hit} rock bottom | = | chegar ao fundo do poço | He hit rock bottom after the divorce.
+{hit} it off | {get} along very well | se dar bem de cara | We hit it off right away.
+{hit} the jackpot | {win} a lot of money | tirar a sorte grande | My uncle hit the jackpot.
+{knock} it out of the park | {do} an excellent job | arrasar, mandar muito bem | You knocked it out of the park with that presentation.
+{nail} it <fim> | {do} it perfectly | mandar muito bem, acertar em cheio | You nailed it!
+{ace} the (test|exam|interview) | {do} very well on the $1 | arrasar | She aced the test.
+{ace} it <fim> | {do} very well | arrasar | I had an interview yesterday and I aced it!
+{cut} corners (on|with|in)? | {be} careless with | fazer nas coxas, economizar onde não deve | Don't cut corners on safety.
+{drop} the ball | {make} a mistake | pisar na bola, vacilar | I dropped the ball on this one.
+{screw} (it|this|that|everything)? up <fim> | {ruin} everything | estragar tudo, fazer besteira | Sorry, I screwed up.
+{mess} (it|this|that|things|everything)? up <fim> | {ruin} everything | estragar tudo, fazer besteira | Sorry, I messed up.
+{learn} the ropes | {learn} how the job works | aprender o serviço, pegar o jeito | It took me a month to learn the ropes.
+{show} <x> the ropes | {teach} <x> how the job works | ensinar o serviço | Ana will show you the ropes.
+{get} the hang of <x> | {learn} how to do <x> | pegar o jeito de | I'm getting the hang of it.
+{get} <de> act together | {get} organized | tomar jeito, se organizar | You need to get your act together.
+{get} <de> feet wet | {gain} some initial experience | começar aos poucos | This course is good to get your feet wet.
+{get} the ball rolling | {start} things | dar o pontapé inicial | Let's get the ball rolling.
+{get} down to business | {start} working seriously | ir ao que interessa | Let's get down to business.
+{think} outside the box | = | pensar fora da caixa | We need to think outside the box.
+{bring} something to the table | {contribute} something useful | ter o que oferecer | Everyone has to bring something to the table.
+{bring} <x> to the table | {contribute} <x> | trazer, contribuir com | She brings a lot of experience to the table.
+{pull} <de> weight | {do} <de> share of the work | fazer a sua parte | Everyone has to pull their weight.
+{put} <de> best foot forward | {do} <de> best | causar boa impressão | Put your best foot forward in the interview.
+{climb} the corporate ladder | {get} promoted at work | subir na carreira | He wants to climb the corporate ladder.
+{get} the (sack|boot|axe) | {get} fired | ser demitido | He got the sack yesterday.
+{give} <x> the (sack|boot|axe) | {fire} <x> | mandar embora | They gave him the boot.
+{be} let go | {be} fired | ser demitido | Twenty employees were let go.
+{make} ends meet | {pay} the monthly bills | fechar as contas do mês | It's hard to make ends meet these days.
+{bring} home the bacon | {earn} the family's money | pôr comida na mesa | My mother brings home the bacon.
+{be} on a roll | {be} doing really well | estar em uma boa fase | We're on a roll!
+(I'm|he's|she's|we're|they're|you're) on fire | $1 doing extremely well | estar com tudo, mandando muito bem | He's on fire tonight!
+{be} on the ball | {be} alert and efficient | estar ligado, atento | You're really on the ball today.
+{be} swamped | {have} too much work | estar atolado | I'm swamped this week.
+{have} a lot on <de> plate | {have} too many things to do | estar cheio de coisas para fazer | I have a lot on my plate right now.
+{have} <de> hands full | {be} very busy | estar muito ocupado | She has her hands full with the twins.
+{be} tied up (at|with|in) | {be} busy $1 | estar ocupado | I'm tied up at work.
+{be} snowed under | {have} too much work | estar atolado de trabalho | We're snowed under this month.
+{step} up <de> game | {improve} a lot | melhorar o nível | You need to step up your game.
+{up} <de> game | {improve} a lot | melhorar o nível | It's time to up your game.
+{raise} the bar | {set} a higher standard | elevar o nível | This phone raises the bar.
+{jump} through hoops | {overcome} many obstacles | fazer das tripas coração | We had to jump through hoops to get the visa.
+{leave} no stone unturned | {try} everything possible | fazer de tudo | The police left no stone unturned.
+{cut} <x> some slack | {be} less strict with <x> | dar um desconto, pegar leve com | Cut him some slack, he's new.
+{go} easy on <x> | {be} gentle with <x> | pegar leve com | Go easy on him, it's his first day.
+#
+# Decisões e tempo
+{play} it by ear | {decide} when the time comes | ver na hora, improvisar | I don't have a plan, let's play it by ear.
+{sleep} on it | {think} about it until tomorrow | pensar com calma, deixar para decidir depois | You don't have to decide now, sleep on it.
+{sit} tight | {wait} patiently | aguardar com calma | Sit tight, I'll be right there.
+hold your horses | wait a moment | calma lá, espere um pouco | Hold your horses, we're not ready yet.
+{take} a rain check (on that|on it)? | {do} it another day | deixar para a próxima | I can't tonight, can I take a rain check?
+{be} (still)? up in the air | {be} $1 undecided | estar indefinido | Our travel plans are still up in the air.
+{be} on the fence | {be} undecided | estar em cima do muro | I'm on the fence about buying a car.
+the ball is in <de> court (now)? | it is up to <obj> now | a decisão é sua | The ball is in your court now.
+{cross} that bridge when (we|I|you|they) {get} to it | {deal} with that problem when it comes | resolver isso quando chegar a hora | We'll cross that bridge when we get to it.
+{miss} the boat | {miss} the opportunity | perder a chance | If you don't buy now, you'll miss the boat.
+that ship has sailed | it is too late now | já era, tarde demais | I wanted to invest, but that ship has sailed.
+{jump} the gun | {act} too soon | se precipitar | Don't jump the gun, wait for the results.
+{jump} to conclusions | = | tirar conclusões precipitadas | Don't jump to conclusions.
+{bite} the bullet | {face} the situation | encarar a situação | I had to bite the bullet and pay the fine.
+{face} the music | {accept} the consequences | encarar as consequências | It's time to face the music.
+{take} the plunge | {decide} to do it | dar o passo, arriscar | We finally took the plunge and bought a house.
+{go} with the flow | {accept} things as they come | deixar rolar | Just relax and go with the flow.
+{go} cold turkey | {quit} suddenly | parar de uma vez | He quit smoking, he went cold turkey.
+{turn} over a new leaf | {start} a new life | virar a página | I want to turn over a new leaf this year.
+{start} from scratch | = | começar do zero | We had to start from scratch.
+from scratch | = | do zero | She made the cake from scratch.
+back to square one | back to the beginning | de volta à estaca zero | It didn't work, so we're back to square one.
+{throw} in the towel | = | jogar a toalha | He threw in the towel.
+{pull} the plug on <x> | {cancel} <x> | cancelar, encerrar | They pulled the plug on the project.
+in the nick of time | at the last possible moment | na hora H | The ambulance arrived in the nick of time.
+at the eleventh hour | at the last minute | em cima da hora | They changed the contract at the eleventh hour.
+once in a blue moon | very rarely | uma vez na vida, muito raramente | I eat fast food once in a blue moon.
+(when|until) pigs fly | = | no dia de São Nunca | He'll pay you back when pigs fly.
+every now and then | = | de vez em quando | I see her every now and then.
+every once in a while | = | de vez em quando | We go out every once in a while.
+for the time being | = | por enquanto | You can stay here for the time being.
+{kill} time | = | matar o tempo | We played cards to kill time.
+around the clock | twenty-four hours a day | dia e noite, sem parar | They worked around the clock.
+in no time | very quickly | rapidinho | We'll be there in no time.
+in the blink of an eye | = | num piscar de olhos | It happened in the blink of an eye.
+rain or shine | in any weather | faça chuva ou faça sol | The game will happen rain or shine.
+{be} running late | {be} late | estar atrasado | Sorry, I'm running late.
+it's about time <fim> | it was already time | já estava na hora | It's about time!
+#
+# Pessoas e relações
+{have} a crush on <x> | {be} in love with <x> | ter uma queda por | I think he has a crush on you.
+{ask} (me|you|him|her|them|someone) out | = | chamar para sair | Has he asked you out yet?
+{hit} on (me|you|him|her|them|someone|girls|women|guys) | {flirt} with $1 | dar em cima de | That guy was hitting on me.
+{hook} up with <x> | {have} a casual romance with <x> | ficar com | She hooked up with him last night.
+{make} out with <x> | {kiss} <x> a lot | dar uns amassos em | They saw her making out with Tom.
+{break} up with <x> | {end} the relationship with <x> | terminar com | She broke up with me by text.
+{break} up <fim> | {end} the relationship | terminar o namoro | My parents broke up.
+{dump} (me|you|him|her|them) | {end} the relationship with $1 | dar um fora em | She dumped him last week.
+{stand} (me|you|him|her|us|them) up | {leave} $1 waiting | dar um bolo em | My date stood me up.
+{tie} the knot | {get} married | se casar, juntar os trapos | They're tying the knot in June.
+{pop} the question | {propose} marriage | pedir em casamento | He finally popped the question!
+{fall} head over heels for <x> | {fall} deeply in love with <x> | se apaixonar perdidamente por | He fell head over heels for her.
+{be} head over heels (in love)? | {be} deeply in love | estar perdidamente apaixonado | She's head over heels in love.
+{get} along with <x> | = | se dar bem com | I get along with my neighbors.
+{get} along | = | se dar bem | My brothers don't get along.
+{look} up to (me|you|him|her|us|them|people) | {admire} $1 | admirar | I've always looked up to him.
+{look} down on (me|you|him|her|us|them|people|others|everyone) | {despise} $1 | desprezar | Don't look down on people.
+{throw} <x> under the bus | {betray} <x> | jogar na fogueira, trair | He threw me under the bus in the meeting.
+{stab} <x> in the back | {betray} <x> | apunhalar pelas costas | My best friend stabbed me in the back.
+{have} <de> back <fim> | {support} <obj> | dar cobertura, estar com você | Don't worry, I have your back.
+I've got <de> back | I will support <obj> | estou com você, pode contar comigo | I've got your back.
+I got <de> back | I will support <obj> | estou com você, pode contar comigo | Don't worry, I got your back.
+{twist} <de> arm | {convince} <obj> | forçar a barra | They twisted my arm, so I went.
+{rub} <x> the wrong way | {irritate} <x> | irritar, não descer bem | He rubs me the wrong way.
+{steal} <de> thunder | {take} the attention away from <obj> | roubar a cena | She stole my thunder.
+{step} on <de> toes | {offend} <obj> | pisar no calo de | I don't want to step on your toes.
+{be} the apple of <de> eye | {be} the person <suj> love most | ser a menina dos olhos | Her daughter is the apple of her eye.
+{be} a chip off the old block | {be} just like the father | filho de peixe, peixinho é | He's a chip off the old block.
+third wheel | person who is in the couple's way | vela | I don't want to be the third wheel.
+{have} a sweet tooth | {love} sweets | adorar doce | I have a sweet tooth.
+{be} a couch potato | {be} a very lazy person | ser um preguiçoso | My brother is a couch potato.
+{be} full of (it|crap|shit) | {be} lying | estar mentindo, só falar besteira | Don't listen to him, he's full of it.
+{be} full of (himself|herself|yourself|themselves|myself) | {be} very arrogant | se achar | He's so full of himself.
+{have} a big mouth | {be} unable to keep a secret | ser linguarudo | Don't tell her, she has a big mouth.
+{be} a big deal | {be} very important | ser grande coisa | This is a big deal.
+no big deal | nothing important | nada demais | Don't worry, it's no big deal.
+{make} a big deal (out)? of <x> | {exaggerate} the importance of <x> | fazer drama por causa de | Don't make a big deal out of it.
+{be} out of <de> league | {be} too good for <obj> | ser areia demais para o caminhãozinho de | She's out of my league.
+{catch} up with (friends|old friends|my friends|my family) | {talk} to $1 about the latest news | pôr o papo em dia com | I need to catch up with my friends.
+{keep} in touch | = | manter contato | Let's keep in touch.
+{lose} touch with | = | perder contato com | I lost touch with her after college.
+{stay} in touch | = | manter contato | Stay in touch!
+long time no see | it's been a long time | quanto tempo | Long time no see!
+#
+# Gosto, opinião e surpresa
+{be} <de> cup of tea | {be} to <de> taste | ser a praia de, o gosto de | Horror movies are not my cup of tea.
+(he|she) couldn't care less | $1 doesn't care at all | não estar nem aí | She couldn't care less.
+couldn't care less | don't care at all | não estar nem aí | I couldn't care less about football.
+could care less | don't care at all | não estar nem aí | I could care less what he thinks.
+{be} not all that | {be} not very good | não ser lá essas coisas | The movie is not all that.
+{be} nothing to write home about | {be} not very good | não ser nada demais | The food was nothing to write home about.
+{be} right up <de> alley | {be} perfect for <obj> | ser a cara de | This job is right up your alley.
+{be} to die for | {be} fantastic | ser de matar, maravilhoso | Her lasagna is to die for.
+{be} the best thing since sliced bread | {be} the best invention ever | ser a melhor coisa do mundo | This app is the best thing since sliced bread.
+{be} the cat's (pajamas|meow) | {be} fantastic | ser o máximo | She thinks she's the cat's meow.
+{be} the bee's knees | {be} fantastic | ser o máximo | This new phone is the bee's knees.
+{knock} <de> socks off | {impress} <obj> a lot | deixar de queixo caído | The show knocked my socks off.
+{blow} <de> mind | {amaze} <obj> | explodir a cabeça, deixar impressionado | This book blew my mind.
+mind blowing | amazing | impressionante | The ending was mind blowing.
+mind-blowing | amazing | impressionante | The special effects were mind-blowing.
+out of the blue | = | do nada | He called me out of the blue.
+out of nowhere | = | do nada | The truck came out of nowhere.
+you can say that again | I completely agree | pode crer, concordo plenamente | You can say that again!
+you bet | of course | com certeza | You bet I'm coming!
+your guess is as good as mine | I have no idea either | também não faço ideia | Your guess is as good as mine.
+{ring} a bell | {sound} familiar | não ser estranho, soar familiar | That name rings a bell.
+it's all Greek to me | I don't understand any of it | para mim é grego | It's all Greek to me.
+{be} beyond me | {be} impossible for me to understand | não consigo entender | Why she married him is beyond me.
+{go} over <de> head | {be} too complicated for <obj> | não entrar na cabeça de | The joke went over my head.
+the whole nine yards | everything | o pacote completo | They had food, music, the whole nine yards.
+{be} off the hook | {be} free from the problem | se livrar da encrenca | They found the thief, so he's off the hook.
+off the top of <de> head | right now | de cabeça, assim de repente | I can't remember off the top of my head.
+{be} a no brainer | {be} an obvious decision | ser óbvio | It's a no brainer.
+{be} a no-brainer | {be} an obvious decision | ser óbvio | Accepting the job was a no-brainer.
+{make} <de> day | {make} <obj> very happy | ganhar o dia | Your message made my day.
+{be} the icing on the cake | = | ser a cereja do bolo | The free dessert was the icing on the cake.
+as good as it gets | the best possible | o melhor que dá | This is as good as it gets.
+{be} worth <de> while | {be} worth it for <obj> | valer a pena | It will be worth your while.
+{be} better off | {be} in a better situation | estar melhor | You're better off without him.
+{have} it coming | {deserve} it | merecer | He had it coming.
+{get} a taste of <de> own medicine | {be} treated the same bad way | provar do próprio veneno | He got a taste of his own medicine.
+#
+# Sorte, risco e resultado
+break a leg | good luck | boa sorte, arrase | Break a leg tonight!
+{keep} <de> fingers crossed for (you|him|her|us|them) | {cheer} for $1 | ficar na torcida | I'm keeping my fingers crossed for you.
+fingers crossed | let's hope so | na torcida, dedos cruzados | Fingers crossed!
+{knock} on wood | let's hope it stays that way | bater na madeira | I've never had an accident, knock on wood.
+by the skin of <de> teeth | by very little | por um triz | He passed the test by the skin of his teeth.
+a close call | almost an accident | por pouco | Wow, what a close call!
+{be} a close call | {be} almost an accident | foi por pouco | It was a close call.
+{dodge} a bullet | {escape} from a bad situation | se livrar de uma boa | We dodged a bullet.
+{push} <de> luck | {take} too much risk | abusar da sorte | Don't push your luck.
+{be} down on <de> luck | {be} having bad luck | estar numa maré de azar | He's been down on his luck lately.
+better safe than sorry | it is better to be careful | melhor prevenir do que remediar | Better safe than sorry.
+{be} out of the woods | {be} out of danger | estar fora de perigo | The patient is out of the woods now.
+{pay} off <fim> | {be} worth it | dar resultado, valer a pena | All that hard work paid off.
+(it|things|everything|this|that|all) (didn't|doesn't|don't|won't|will|would|might|could)? {work} out <fim> | = | dar certo | Don't worry, everything will work out.
+{fall} through <fim> | {fail} to happen | não dar em nada, furar | The deal fell through.
+{go} sideways | {go} wrong | dar errado | Everything went sideways.
+{go} down the drain | = | ir por água abaixo | All our money went down the drain.
+{go} up in smoke | {be} ruined | ir por água abaixo | His plans went up in smoke.
+{backfire} | = | sair pela culatra | The plan backfired.
+{kill} two birds with one stone | {solve} two problems at once | matar dois coelhos com uma cajadada só | We can kill two birds with one stone.
+every cloud has a silver lining | every bad situation has a good side | há males que vêm para o bem | Every cloud has a silver lining.
+{be} a blessing in disguise | {be} a good thing in the end | um mal que veio para o bem | Losing that job was a blessing in disguise.
+{come} in handy | {be} useful | ser útil, quebrar um galho | This flashlight will come in handy.
+{do} the trick | {solve} the problem | resolver, dar conta do recado | A little salt should do the trick.
+{get} away with it | {escape} punishment | sair impune | He cheated and got away with it.
+{get} away with (murder|this|that|everything|anything) | {escape} punishment for $1 | sair impune de | She gets away with everything.
+{be} (hanging)? by a thread | {be} in a very fragile situation | estar por um fio | His job is hanging by a thread.
+wild goose chase | useless search | busca inútil | It turned out to be a wild goose chase.
+{bark} up the wrong tree | {look} in the wrong place | estar procurando no lugar errado | If you think I did it, you're barking up the wrong tree.
+{jump} on the bandwagon | {follow} the trend | ir na onda | Everybody is jumping on the bandwagon.
+the tip of the iceberg | = | a ponta do iceberg | That's just the tip of the iceberg.
+#
+# Dia a dia
+{give} <x> a hand | {help} <x> | dar uma mão, ajudar | Can you give me a hand?
+{give} me a hand with <x> | {help} me with <x> | dar uma mão com, ajudar com | Can you give me a hand with this?
+{lend} <x> a hand | {help} <x> | dar uma mão, ajudar | Could you lend me a hand?
+{give} <x> a (ride|lift) | {take} <x> by car | dar uma carona | Can you give me a ride?
+I need a (ride|lift) | I need someone to take me by car | precisar de carona | I need a ride to the airport.
+{run} into (me|you|him|her|us|them|someone) | = | encontrar por acaso | I ran into her at the mall.
+{run} into (a|an|my|your|his|her|our|their|some) (old)? (friend|friends|ex|boss|teacher|neighbor|classmate|coworker) | = | encontrar por acaso | I ran into an old friend yesterday.
+{bump} into (me|you|him|her|us|them|someone) | {run} into $1 | encontrar por acaso | We bumped into them at the beach.
+{bump} into (a|an|my|your|his|her|our|their|some) (old)? (friend|friends|ex|boss|teacher|neighbor|classmate|coworker) | {run} into $1 $2 $3 | encontrar por acaso | I bumped into my boss at the gym.
+{hang} out with <x> | = | sair com, passar um tempo com | I like hanging out with my cousins.
+{hang} out <fim> | = | sair, passar um tempo junto | Do you want to hang out?
+{chill} out | {relax} | relaxar | Chill out, everything is fine.
+{run} out of (milk|bread|eggs|coffee|sugar|gas|fuel|money|cash|food|water|beer|paper|ink|stock|battery) | = | ficar sem, acabar | We ran out of milk.
+{be} (almost|nearly)? out of (milk|bread|eggs|coffee|sugar|gas|fuel|money|cash|food|water|beer|paper|ink|stock|battery) | = | estar sem | We're almost out of gas.
+{run} (some|a few|a couple of)? errands | {take} care of a few things | resolver coisas na rua | I have to run some errands.
+{do} the dishes | = | lavar a louça | It's your turn to do the dishes.
+{do} the laundry | = | lavar a roupa | I do the laundry on Saturdays.
+{grab} a bite (to eat)? | {eat} something quick | comer alguma coisa | Let's grab a bite to eat.
+{grab} (some)? (lunch|dinner|breakfast|coffee) | {have} $2 | almoçar, jantar, tomar um café | Let's grab some coffee.
+{eat} like a (horse|pig) | {eat} a lot | comer feito um boi | I ate like a horse.
+{pig} out | {eat} too much | se empanturrar | We pigged out on pizza.
+{go} Dutch | {split} the bill | rachar a conta | Let's go Dutch.
+it's on me | I will pay | é por minha conta | Order anything you want, it's on me!
+{sleep} in <fim> | {sleep} until late | dormir até mais tarde | On Sundays I like to sleep in.
+{sleep} like a (log|baby) | {sleep} very well | dormir feito uma pedra | I slept like a log.
+{oversleep} | {wake} up too late | perder a hora | I overslept and missed the bus.
+{crash} at <de> place | {sleep} at <de> house | dormir na casa de | Can I crash at your place tonight?
+(I'm|he's|she's|we're|they're|you're) broke | $1 without money | estar duro, sem dinheiro | I can't go, I'm broke.
+{flip} out | {get} very angry | surtar | My mom flipped out when she saw my tattoo.
+{put} up with <x> | = | aguentar, aturar | I can't put up with this noise.
+{get} over it | {forget} about it | superar, esquecer isso | You need to get over it.
+{let} it go | {forget} about it | deixa pra lá | Just let it go.
+{give} it a (shot|try|go) | {try} it | tentar, dar uma chance | Give it a shot!
+{give} it <de> best shot | {do} <de> best | dar o melhor de si | I gave it my best shot.
+{mind} <de> own business | {take} care of <de> own life | cuidar da própria vida | Mind your own business!
+{sort} <x> out | {solve} <x> | resolver | We need to sort this out.
+{figure} <x> out | = | entender, descobrir | I can't figure this out.
+{look} forward to <x> | = | estar ansioso por | I'm looking forward to the weekend.
+{be} up to no good | {be} planning something bad | estar aprontando | Those kids are up to no good.
+what are you up to | what are you doing | o que você anda fazendo | What are you up to?
+{be} up for it | {want} to do it | topar | I'm up for it.
+{be} down for (it|that) | {be} interested in doing $1 | topar | I'm down for that.
+{keep} <x> posted | {keep} <x> informed | manter informado | Keep me posted.
+{fill} <x> in on | {tell} <x> about | colocar a par de | Can you fill me in on what happened?
+{be} on <de> way | = | estar a caminho | I'm on my way.
+long story short | in summary | resumindo | Long story short, we got married.
+to make a long story short | in summary | resumindo a história | To make a long story short, we missed the flight.
+at the end of the day | = | no fim das contas (ou, ao pé da letra, no fim do dia) | At the end of the day, it's your decision.
+{turn} a blind eye to <x> | {pretend} not to see <x> | fazer vista grossa para | The teacher turned a blind eye to the cheating.
+{sweep} <x> under the rug | {hide} <x> | varrer para debaixo do tapete | They swept the problem under the rug.
+{get} the picture | {understand} the situation | entender a situação | I think you get the picture.
+{get} the message | {understand} | entender o recado | He finally got the message.
+through thick and thin | in good times and bad times | nos bons e maus momentos | They stayed together through thick and thin.
+#
+# Internet e gíria
+hit me up | contact me | me chama, me dá um toque | Hit me up when you're in town.
+{hit} <x> up | {contact} <x> | dar um toque em | I'll hit you up later.
+{slide} into <de> (DMs|private messages) | {send} <obj> a private message | chamar no privado | He slid into my DMs.
+no cap | I'm not lying | sem mentira, papo reto | That was the best burger ever, no cap.
+that's cap | that's a lie | isso é mentira | That's cap.
+{be} capping | {be} lying | estar mentindo | He's capping.
+{ghost} (me|you|him|her|us|them|people|someone) | {stop} answering $1 | dar um perdido em, sumir | He ghosted me after two dates.
+(party|concert|show|night|song|track|game) {be} (so)? lit | $1 {be} fantastic | estar demais, bombando | The party was lit!
+{be} dope | {be} very cool | ser irado | That car is dope.
+{be} sus | {be} suspicious | ser suspeito | That guy is sus.
+{be} the goat <fim> | {be} the best of all time | ser o melhor de todos os tempos | Messi is the goat.
+the GOAT | the best of all time | o melhor de todos os tempos | They say Pelé is still the GOAT.
+{slay} (it)? <fim> | {do} amazing | arrasar | You look amazing, slay!
+{live} rent free in <de> head | {be} always in <de> thoughts | não sair da cabeça de | That song lives rent free in my head.
+touch grass | go outside and live a little | vai viver a vida lá fora | You should touch grass.
+{be} cringe | {be} embarrassing | dar vergonha alheia | That video is cringe.
+{throw} shade (at)? | {make} indirect criticism | mandar indireta | She was throwing shade at her ex.
+{be} a flex | {be} something to brag about | ser motivo para se gabar | That watch is a flex.
+weird flex but ok | strange thing to brag about, but okay | jeito estranho de se gabar, mas tudo bem | Weird flex but ok.
+{hit} different | {feel} special | bater diferente, ser especial | This song hits different at night.
+I can't even | I have no words | não tenho nem palavras | I can't even.
+I'm dead <fim> | I'm laughing so hard | morri de rir | This is so funny, I'm dead!
+low key | secretly | meio que, na encolha | I low key love this song.
+lowkey | kind of | meio que | I lowkey miss her.
+high key | openly | sem esconder | She's high key jealous.
+highkey | really | muito, sem esconder | I highkey want pizza.
+{go} viral | {become} popular on the internet | viralizar | Her video went viral.
+{bingewatch} <x> | {watch} all of <x> at once | maratonar | I bingewatched the whole season.
+(binge|binge-) {watch} <x> | {watch} all of <x> at once | maratonar | We binge watched the whole series.
+#
+# Transporte e entregas
+{be} held at customs | {be} stuck at customs | ficar retido na alfândega | The shipment was held at customs.
+{be} held up at customs | {be} stuck at customs | ficar retido na alfândega | The package is held up at customs.
+{be} held up in traffic | {be} stuck in traffic | ficar preso no trânsito | Sorry, I'm held up in traffic.
+{haul} freight | {transport} cargo | transportar carga | They haul freight across the country.
+owner operator | independent truck driver | motorista autônomo, agregado | He's an owner operator.
+owner-operator | independent truck driver | motorista autônomo, agregado | She works as an owner-operator.
+bill of lading | transport document | conhecimento de transporte | Please sign the bill of lading.
+{be} deadheading | {be} driving with an empty trailer | viajar vazio | I'm deadheading to Dallas.
+(what|who|where|how|why) in the world | $1 the hell | que diabos, como é que | What in the world is that?
+#
+# Mais do dia a dia
+(it's|it is|it was) pouring <fim> | $1 raining very hard | chover forte | It's pouring, take an umbrella.
+(it's|it is|it was) pouring (rain|down|outside) | $1 raining very hard | chover forte | It was pouring rain all night.
+{drive} <x> crazy | = | deixar louco, tirar do sério | This noise is driving me crazy.
+{keep} <de> fingers crossed | {hope} for the best | ficar na torcida | I'm keeping my fingers crossed.
+what a close call | that was almost an accident | por pouco | Wow, what a close call!
+{set} (me|you|him|her|us|them) back | {cost} $1 | custar (um valor) | The repair set me back 200 dollars.
+{have} it on good authority (that)? | {know} from a reliable source that | saber de fonte segura | I have it on good authority that they're moving.
+on (a)? holiday | on vacation | de férias (inglês britânico) | We're on holiday next week.
+hang in there | stay strong | aguenta firme | Hang in there, it will get better.
+I feel you <fim> | I understand you | te entendo | I feel you, bro.
+as long as (you|he|she|we|they|it) (want|wants|like|likes|need|needs|can|live|lives|have|has|take|takes|last|lasts) | = | enquanto, o tempo que | You can stay as long as you want.
+as long as (you|he|she|we|they|it) | provided that $1 | desde que, contanto que | You can come as long as you behave.
+hold on (a|one|just a) (second|sec|minute|moment|bit) | wait $1 $2 | espere um pouco | Hold on a second.
+hold on <fim> | wait | espere aí | Hold on, I'm coming.
+{hang} up on (me|you|him|her|us|them) | {hang} up the phone in the face of $1 | desligar na cara de | She hung up on me.
+(can't|cannot|couldn't|won't|can|could) make it (on|at|to|tomorrow|tonight|today|this|next|by) | $1 come $2 | conseguir ir, comparecer | I can't make it on Friday.
+(can't|cannot|couldn't|won't) make it <fim> | $1 come | não conseguir ir | Sorry, I can't make it.
+{take} <de> time <fim> | don't hurry | sem pressa | No worries, take your time.
+big time <fim> | a lot | muito, demais | You owe me big time.
+{crack} <x> up | {make} <x> laugh a lot | fazer rir muito | He cracks me up.
+(I'm|he's|she's|we're|they're|you're) dead serious | $1 not joking | estar falando muito sério | I'm dead serious.
+just in case | = | por via das dúvidas | Take a jacket just in case.
+{be} out of order | {be} not working | estar quebrado, com defeito | The elevator is out of order.
+{take} <x> for granted | {stop} valuing <x> | não dar o devido valor | Don't take her for granted.
+you name it <fim> | anything you can think of | tudo o que você imaginar | Beer, wine, juice, you name it.
+(rip-off|ripoff) | robbery | roubo, preço abusivo | What a rip-off!
+{rip} <x> off | {cheat} <x> | enganar, cobrar caro demais | This salesman ripped us off!
+it (completely|totally|just)? {slip} <de> mind | <suj> {forget} | esquecer completamente | Sorry, it slipped my mind.
+could (really)? use (some|a|an) | need $2 | estar precisando de | I could use some help.
+(I'm|he's|she's|we're|they're|you're) stuffed | $1 full | estar cheio, ter comido demais | I'm stuffed, I can't eat anymore.
+(coffee|coffees|tea|pizza|burger|burgers|cheeseburger|sandwich|sandwiches|fries|salad|food|meal|latte|cappuccino|beer|drink|drinks|combo) to go | $1 to take away | para viagem | Can I get a coffee to go?
+I'll have (a|an|the|some) (same|coffee|beer|steak|salad|burger|pizza|wine|water|soup|chicken|fish|special|usual|cheeseburger|tea|juice|sandwich|fries) | I would like $1 $2 | vou querer (ao pedir comida) | I'll have the same.
+we'll have (a|an|the|some) (same|coffee|beer|steak|salad|burger|pizza|wine|water|soup|chicken|fish|special|usual|cheeseburger|tea|juice|sandwich|fries) | we would like $1 $2 | vamos querer (ao pedir comida) | We'll have the same.
+you're breaking up <fim> | your voice is cutting out | sua voz está cortando | You're breaking up, I can't hear you.
+talk to you later <fim> | we'll talk later | a gente se fala depois | I have to go, talk to you later.
+{get} off <de> back | {leave} <obj> alone | deixar em paz, largar do pé | Get off my back!
+got (you|him|her|me|us|them) (a|an|some|this|the) (gift|present|surprise|card|ring|flowers|cake) | brought $1 $2 $3 | trazer, comprar para | I got you a present.
+seeing (anyone|someone|anybody|somebody) | dating $1 | estar namorando, saindo com | Are you seeing anyone?
+are you (up|down) for it | do you want to | você topa? | We're going to the beach, are you up for it?
+{make} up <de> mind | = | se decidir | You have to make up your mind.
+{keep} an eye on <x> | = | ficar de olho em | Can you keep an eye on my bag?
+in a row | = | seguidos, em sequência | It rained three days in a row.
+in the long run | = | a longo prazo | It's cheaper in the long run.
+{get} rid of <x> | = | se livrar de | I need to get rid of this old couch.
+{call} off <x> | = | cancelar | They called off the wedding.
+{turn} down <x> | = | recusar; abaixar (o volume) | They turned down my offer.
+{come} up with <x> | = | ter a ideia de, inventar | She came up with a great idea.
+{show} up | = | aparecer | He didn't show up.
+{show} off | = | se exibir | He's just showing off.
+{find} out | = | descobrir | I found out yesterday.
+{give} up | = | desistir | Don't give up!
+{put} <x> off | = | adiar | Stop putting it off.
+{look} into <x> | = | investigar, dar uma olhada em | I'll look into it.
+{look} after <x> | = | cuidar de | Who's looking after the kids?
+{look} for <x> | = | procurar | I'm looking for my keys.
+{run} over <x> | = | atropelar | He almost ran over a dog.
+{pick} <x> up | = | buscar; pegar | I'll pick you up at eight.
+{drop} <x> off | = | deixar (alguém ou algo em um lugar) | Can you drop me off at the station?
+{take} off | = | decolar; tirar (roupa) | The plane is about to take off.
+{go} off <fim> | = | disparar, tocar (alarme) | My alarm didn't go off.
+{be} about to | = | estar prestes a | I'm about to leave.
+used to | = | costumava, antigamente | I used to live in Miami.
+{be} used to | = | estar acostumado a | I'm used to waking up early.
+{get} used to | = | se acostumar com | You'll get used to it.
+(would|'d) rather | = | preferir | I'd rather stay home.
+(had|'d) better | = | é melhor (conselho) | You'd better hurry up.
+{feel} like | = | ter vontade de | I feel like eating pizza.
+(can't|couldn't) help laughing | = | não conseguir segurar o riso | I can't help laughing.
+on purpose | = | de propósito | He did it on purpose.
+kind of | = | meio que, um pouco | I'm kind of tired.
+sort of | = | meio que, um pouco | I sort of like it.
+the bottom line | = | o resumo, o que importa | The bottom line is that we need more money.
+{make} sense | = | fazer sentido | That doesn't make sense.
+{make} up <fim> | = | fazer as pazes; inventar | They made up last night.
+{cheat} on <x> | = | trair | He cheated on her.
+{run} out of | = | ficar sem | I'm running out of time.
+{be} worth it | = | valer a pena | It's not worth it.
+{serve} (you|him|her|them) right | = | bem feito | It serves you right.
+#
+# Estrada e carga
+{be} out for delivery | = | sair para entrega | Your package is out for delivery.
+behind schedule | = | atrasado | The driver is running behind schedule.
+ahead of schedule | = | adiantado | We arrived ahead of schedule.
+flat tire | = | pneu furado | The trailer has a flat tire.
+{break} down <fim> | = | quebrar (carro, máquina) | The truck broke down.
+{be} short on | = | estar com falta de | We're short on drivers this week.
+I owe you one <fim> | I owe you a favor | te devo uma | Thanks, I owe you one.

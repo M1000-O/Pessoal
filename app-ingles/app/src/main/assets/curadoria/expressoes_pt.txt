@@ -1,0 +1,262 @@
+# Expressões do português que o tradutor erra ao pé da letra.
+#
+# padrão | jeito simples de dizer o mesmo em português | sentido em inglês
+#
+# {verbo} qualquer forma do verbo    <x> de uma a quatro palavras    (a|b) alternativas, repetidas com $1
+# (a)? palavra que pode faltar       <se> me, te, se, nos conforme a pessoa do verbo    <fim> fim da ideia
+# <inf> outro verbo no infinitivo    =    só explica, não troca nada
+# "para" também casa com "pra", e {estar} com "tô", "tá" e "tava".
+#
+# Ajuda, favor e jeito
+{quebrar} (um|o|esse|aquele) galho | {fazer} um favor | to do a favor, to help out
+{quebrar} (um|o) galho para <x> | {fazer} um favor para <x> | to do someone a favor
+{dar} uma (mão|mãozinha|força) | {ajudar} | to give a hand
+{dar} (um|o) jeito | {encontrar} uma solução | to find a way, to fix it
+{dar} (um|o) jeitinho | {encontrar} uma solução criativa | to find a clever way around it
+{dar} uma olhada | {olhar} rapidamente | to take a look
+{dar} um pulo (em|no|na|aí|aqui|lá) | {passar} rapidamente $1 | to drop by
+{dar} uma passada (em|no|na|aí|aqui|lá) | {passar} rapidamente $1 | to stop by
+{dar} uma volta | {passear} | to go for a walk or a ride
+{dar} um tempo | {fazer} uma pausa | to take a break
+{dar} conta do recado | {conseguir} fazer o trabalho | to get the job done
+{dar} conta de | {conseguir} fazer | to manage, to handle
+{dar} certo | {funcionar} | to work out
+{dar} errado | {falhar} | to go wrong
+não {dar} em nada | não {ter} resultado | to come to nothing
+me {dar} (um)? branco | eu esqueci tudo | my mind went blank
+{dar} (um)? branco | {esquecer} tudo | to go blank
+não {dar} (mais)? para <inf> | não {ser} $1 possível <inf> | can't, it's not possible to
+{dar} para <inf> | {ser} possível <inf> | can, it's possible to
+não {dar} a mínima | não {ligar} para isso | not to give a damn
+{ser} (uma)? mão na roda | {ser} muito útil | to be a great help
+{fazer} (uma)? vaquinha | {juntar} dinheiro entre todos | to chip in
+{fazer} questão de | {insistir} em | to insist on
+{fazer} (uma)? média | {tentar} agradar | to suck up
+{puxar} (o)? saco (de|do|da|dos|das) | {bajular} $2 | to suck up to
+puxa-saco | bajulador | suck-up, brown-noser
+#
+# Falhas, desculpas e problemas
+{pisar} na bola | {cometer} um erro | to mess up, to let someone down
+{dar} mancada | {cometer} um erro | to mess up
+{vacilar} | {errar} | to mess up
+que mancada | que erro feio | what a letdown
+{pagar} (o|um)? mico | {passar} vergonha | to embarrass oneself
+{pagar} o pato | {levar} a culpa injustamente | to take the blame
+{quebrar} a cara | {ter} uma grande decepção | to fall flat on one's face
+{dar} com os burros n'água | {fracassar} | to come up empty
+{dar} com a cara na porta | {encontrar} tudo fechado | to find the door shut
+{ir} por água abaixo | {fracassar} | to go down the drain
+{ir} pro brejo | {fracassar} | to go down the tubes
+{ir} para o brejo | {fracassar} | to go down the tubes
+{chutar} o balde | {desistir} de tudo | to say screw it
+{chutar} o pau da barraca | {desistir} de tudo | to say screw it
+{enfiar} o pé na jaca | {exagerar} | to overdo it
+{encher} o saco | {incomodar} muito | to be a pain
+{encher} linguiça | {falar} sem dizer nada importante | to ramble, to pad
+{estar} de saco cheio | {estar} muito irritado | to be fed up
+{estar} com o saco cheio | {estar} muito irritado | to be fed up
+{ficar} de saco cheio | {ficar} muito irritado | to get fed up
+{ser} um saco | {ser} muito chato | to be a pain, to be boring
+que saco | que chatice | what a drag
+{estar} (num|em um) mato sem cachorro | {estar} sem saída | to be up the creek
+{estar} (em)? maus lençóis | {estar} com problemas | to be in hot water
+{estar} num beco sem saída | {estar} sem saída | to be at a dead end
+{estar} ferrado | {estar} com sérios problemas | to be screwed
+{estar} por um fio | {estar} em situação muito frágil | to be hanging by a thread
+{passar} perrengue | {passar} por dificuldades | to have a rough time
+(um|o) perrengue | $1 problema | a rough time
+{arrumar} encrenca | {criar} problemas | to get into trouble
+{procurar} chifre em cabeça de cavalo | {procurar} problema onde não existe | to look for problems that don't exist
+{fazer} tempestade em copo d'água | {exagerar} o problema | to make a mountain out of a molehill
+{botar} lenha na fogueira | {piorar} a situação | to add fuel to the fire
+{colocar} lenha na fogueira | {piorar} a situação | to add fuel to the fire
+a gota d'água | o limite | the last straw
+#
+# Não ligar, desistir, aguentar
+não {estar} nem aí (para|com) <x> | não <se> {importar} com <x> | not to care about
+não {estar} nem aí | não <se> {importar} | not to care at all
+{estar} nem aí (para|com) <x> | não <se> {importar} com <x> | not to care about
+{estar} nem aí | não <se> {importar} | not to care at all
+{estar} pouco se lixando | não <se> {importar} | not to give a damn
+{estar} (se)? cagando | não <se> {importar} | not to give a damn
+{tirar} o cavalinho da chuva | {perder} as esperanças | don't get your hopes up
+{engolir} sapo | {aguentar} calado | to put up with things in silence
+{segurar} as pontas | {aguentar} a situação | to hold the fort
+{aguentar} as pontas | {esperar} com paciência | to hang in there
+{segurar} a onda | {manter} a calma | to keep it together
+{pegar} leve | {ser} menos exigente | to take it easy, to go easy
+{levar} na esportiva | não <se> {ofender} | to take it in stride
+{tirar} de letra | {fazer} com facilidade | to breeze through
+{correr} atrás do prejuízo | {tentar} recuperar o que perdeu | to try to make up for losses
+{fazer} corpo mole | {trabalhar} sem vontade | to slack off
+{empurrar} com a barriga | {adiar} | to keep putting off
+{deixar} pra lá | {esquecer} isso | to let it go
+{deixar} para lá | {esquecer} isso | to let it go
+{deixar} na mão <fim> | {abandonar} | to let someone down
+{deixar} (ele|ela|eles|elas|você|vocês|a gente) na mão | {abandonar} $1 | to let someone down
+#
+# Conversa e entendimento
+não {cair} a ficha | não entendi direito | it hasn't sunk in
+{cair} a ficha | eu finalmente entendi | it finally sank in
+a ficha não {cair} | eu não entendi direito | it hasn't sunk in
+a ficha {cair} | eu finalmente entendi | it finally sank in
+{viajar} na maionese | {falar} coisas sem sentido | to be talking nonsense
+{trocar} (uma)? ideia | {conversar} | to have a chat
+{bater} (um)? papo | {conversar} | to chat
+{jogar} conversa fora | {conversar} sem compromisso | to shoot the breeze
+{jogar} verde | {tentar} descobrir a verdade com perguntas | to fish for information
+{abrir} o jogo | {falar} a verdade | to come clean
+{dar} com a língua nos dentes | {revelar} o segredo | to spill the beans
+{falar} pelos cotovelos | {falar} demais | to talk someone's ear off
+{ficar} de boca aberta | {ficar} muito surpreso | to be amazed
+{cair} o queixo | {ficar} muito surpreso | to be amazed
+{matar} a pau | {fazer} muito bem | to nail it
+{mandar} bem | {fazer} muito bem | to do great
+{mandar} (muito)? bem (em|no|na) | {fazer} muito bem $2 | to do great at
+{mandar} ver | {começar} logo | to go for it
+{ficar} de olho em | {vigiar} | to keep an eye on
+{ficar} de olho | {ficar} atento | to keep an eye out
+{ficar} ligado | {ficar} atento | to stay alert
+se liga | presta atenção | pay attention, get a clue
+{tirar} (um)? sarro (de|do|da) | {zombar} $2 | to make fun of
+{zoar} | {brincar} | to mess around, to make fun of
+{zoar} com <x> | {zombar} de <x> | to make fun of
+fala sério | não acredito | no way, you must be kidding
+{fazer} de conta | {fingir} | to pretend
+#
+# Combinar, faltar e atrasar
+{ficar} de <inf> | {prometer} <inf> | to be supposed to, to promise to
+{dar} (o|um) bolo (em|no|na) | {faltar} ao encontro com | to stand someone up
+{dar} (o|um) bolo | {faltar} ao encontro | to stand someone up
+{dar} o cano | {faltar} ao encontro | to stand someone up
+{dar} (o|um) perdido (em|no|na) | {sumir} sem avisar | to ghost someone
+{matar} (aula|aulas) | {faltar} à aula de propósito | to skip class
+{matar} o trabalho | {faltar} ao trabalho de propósito | to skip work
+{perder} a hora | {acordar} tarde demais | to oversleep
+{virar} a noite | {ficar} acordado a noite toda | to pull an all-nighter
+{acabar} de <inf> | = | to have just done something
+em cima da hora | no último minuto | at the last minute
+{chegar} em cima da hora | {chegar} no último minuto | to arrive at the last minute
+na hora h | no momento decisivo | at the crucial moment
+já era <fim> | acabou | it's over, it's gone
+{estar} na hora de | {ser} hora de | it's time to
+{estar} a fim de <inf> | {querer} <inf> | to feel like doing something
+{estar} a fim | {querer} | to feel like it
+{estar} a fim de <x> | {estar} interessado em <x> | to be into someone
+{topar} | {aceitar} | to be up for it
+#
+# Namoro, amigos e festa
+{ficar} com (ele|ela|alguém) | = | to hook up with, or to stay with
+{dar} em cima (de|do|da) | {flertar} com | to hit on
+{levar} um fora | {ser} rejeitado | to get dumped, to get rejected
+{dar} um fora em | {rejeitar} | to dump, to turn down
+{segurar} vela | {acompanhar} um casal sem ter par | to be the third wheel
+{estar} com dor de cotovelo | {estar} com ciúmes | to be jealous
+{ter} uma queda por | {estar} apaixonado por | to have a crush on
+{encher} a cara | {ficar} bêbado | to get wasted
+{tomar} todas | {beber} demais | to get wasted
+(a|uma) saideira | $1 última cerveja | one for the road
+{fazer} (uma)? social | {conversar} com as pessoas | to socialize
+(o|um|esse|nosso) rolê | $1 passeio | outing, hangout
+{dar} um rolê | {passear} | to go out, to hang out
+vai rolar | vai acontecer | it's going to happen
+{rolar} um clima | {surgir} um interesse romântico | sparks to fly
+o que {rolar} | o que {acontecer} | what happened
+{estar} rolando | {estar} acontecendo | to be going on
+#
+# Jeito das pessoas
+{ser} cara de pau | {ser} sem vergonha | to be shameless
+que cara de pau | que falta de vergonha | the nerve
+{ser} mão de vaca | {ser} pão-duro | to be cheap
+{ser} pão-duro | {ser} avarento | to be cheap, stingy
+{ser} (um)? mala | {ser} uma pessoa muito chata | to be annoying
+{ser} gente boa | {ser} uma pessoa muito legal | to be a good person
+{ser} gente fina | {ser} uma pessoa muito legal | to be a good person
+{ser} uma figura <fim> | {ser} uma pessoa engraçada | to be a character
+{ser} arroz de festa | {ir} a todas as festas | to be at every party
+se {achar} <fim> | {ser} muito convencido | to be full of oneself
+{ter} (o)? rabo preso | {ter} algo a esconder | to have something to hide
+{ter} costas quentes | {ter} a proteção de alguém poderoso | to have friends in high places
+{ter} (muito)? jogo de cintura | {ser} $1 flexível | to be flexible, to think on one's feet
+{ficar} com a pulga atrás da orelha | {ficar} desconfiado | to get suspicious
+{estar} com a pulga atrás da orelha | {estar} desconfiado | to be suspicious
+{estar} com a corda no pescoço | {estar} com muitas dívidas | to be in deep trouble
+estou duro <fim> | estou sem dinheiro | to be broke
+estou liso <fim> | estou sem dinheiro | to be broke
+{estar} quebrado de | {estar} exausto de | to be worn out from
+{estar} morto de (fome|cansaço|sono|medo) | {estar} com muito $1 | to be starving, exhausted, terrified
+{estar} com a cabeça nas nuvens | {estar} distraído | to have one's head in the clouds
+{estar} de ressaca | = | to be hungover
+{estar} de boa | {estar} tranquilo | to be fine, to be chilling
+{ficar} de boa | {ficar} tranquilo | to chill
+de boa <fim> | tranquilo | fine, chill
+de buenas | tranquilo | chill
+#
+# Dinheiro e preço
+{custar} os olhos da cara | {custar} muito caro | to cost an arm and a leg
+{rachar} a conta | {dividir} a conta | to split the bill
+{estar} no vermelho | {estar} sem dinheiro no banco | to be in the red
+{fazer} uma boquinha | {comer} alguma coisa | to have a snack
+a preço de banana | muito barato | dirt cheap
+{cair} do céu | {surgir} na hora certa | to be a godsend
+#
+# Outras
+{matar} dois coelhos com uma cajadada só | {resolver} dois problemas de uma vez | to kill two birds with one stone
+{bater} as botas | {morrer} | to kick the bucket
+{botar} pra quebrar | {fazer} tudo com muita energia | to go all out
+{ir} com a cara (de|do|da) | {gostar} $1 | to take a liking to
+não {ir} com a cara (de|do|da) | não {gostar} $1 | not to like someone
+{vestir} a camisa | <se> {dedicar} totalmente | to be a team player
+{pendurar} as chuteiras | <se> {aposentar} | to hang up one's boots
+{colocar} a mão na massa | {começar} a trabalhar | to get one's hands dirty
+{pôr} a mão na massa | {começar} a trabalhar | to get one's hands dirty
+{fazer} das tripas coração | {fazer} o maior esforço possível | to bend over backwards
+{fazer} vista grossa | {fingir} que não {ver} | to turn a blind eye
+{sair} de fininho | {sair} sem ser notado | to sneak out
+{dormir} no ponto | {perder} a oportunidade | to miss the boat
+{comer} mosca | <se> {distrair} | to be asleep at the wheel
+{lavar} as mãos | = | to wash one's hands of it
+{nadar} e {morrer} na praia | {fracassar} no final | to fall at the last hurdle
+à toa | sem motivo | for nothing, idly
+do nada | de repente | out of nowhere
+na moral <fim> | de verdade | for real, seriously
+na real <fim> | na verdade | actually
+de vez em quando | às vezes | once in a while
+de última hora | no último minuto | last-minute
+por via das dúvidas | por segurança | just in case
+sem noção | sem bom senso | clueless
+tomara que | espero que | I hope that
+ainda bem que | felizmente | thank goodness
+até que enfim | finalmente | finally
+pelo visto | aparentemente | apparently
+pois é <fim> | é verdade | yeah, that's right
+{estar} na cara que | {ser} óbvio que | to be obvious that
+{estar} na cara <fim> | {ser} óbvio | to be obvious
+{ser} moleza | {ser} muito fácil | to be a piece of cake
+{ser} (um)? bicho de sete cabeças | {ser} muito complicado | to be rocket science
+nem que a vaca tussa | de jeito nenhum | no way, not in a million years
+no dia de são nunca | nunca | when pigs fly
+#
+# Transporte e entregas
+a carreta | o caminhão | semi truck, tractor-trailer
+uma carreta | um caminhão | semi truck, tractor-trailer
+da carreta | do caminhão | semi truck, tractor-trailer
+na carreta | no caminhão | semi truck, tractor-trailer
+minha carreta | meu caminhão | semi truck, tractor-trailer
+sua carreta | seu caminhão | semi truck, tractor-trailer
+nossa carreta | nosso caminhão | semi truck, tractor-trailer
+as carretas | os caminhões | semi truck, tractor-trailer
+das carretas | dos caminhões | semi truck, tractor-trailer
+nas carretas | nos caminhões | semi truck, tractor-trailer
+duas carretas | dois caminhões | semi truck, tractor-trailer
+carreta | caminhão | semi truck, tractor-trailer
+carretas | caminhões | semi truck, tractor-trailer
+cavalo mecânico | caminhão trator | tractor unit
+motorista agregado | motorista autônomo | owner-operator
+motoristas agregados | motoristas autônomos | owner-operators
+{bater} o ponto | {registrar} o horário de trabalho | to clock in or out
+{descer} a carga | {descarregar} a carga | to unload the freight
+{subir} a serra | = | to drive up the mountain road
+que massa <fim> | que legal | how cool
+da hora <fim> | muito legal | really cool
+valeu <fim> | obrigado | thanks

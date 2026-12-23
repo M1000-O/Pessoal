@@ -1,0 +1,483 @@
+# Abreviações e gírias de escrita do inglês.
+#
+# forma | por extenso
+# forma | = reação em português     quando fica no começo ou no fim da frase, sai dela e volta traduzida
+#
+# forma | =, reação em português    só vale separada por vírgula ("Man, that was close")
+# forma | =: reação em português    só vale separada por dois-pontos ou exclamação ("Breaking: ...")
+#
+# A forma é procurada sem ligar para maiúsculas; com ^ na frente, só em minúsculas
+# ("im" não é "IM") ou com a primeira letra maiúscula no começo da frase.
+# Palavra que também existe com outro sentido fica de fora.
+#
+idk | I don't know
+idc | I don't care
+idek | I don't even know
+idgaf | I don't care at all
+ikr | I know, right
+^ik | I know
+imo | in my opinion
+imho | in my humble opinion
+tbh | to be honest
+tbf | to be fair
+ngl | not going to lie
+istg | I swear
+iirc | if I remember correctly
+afaik | as far as I know
+fwiw | for what it's worth
+btw | by the way
+fyi | for your information
+asap | as soon as possible
+aka | also known as
+icymi | in case you missed it
+irl | in real life
+^rn | right now
+^atm | at the moment
+nvm | never mind
+jk | just kidding
+j/k | just kidding
+brb | I'll be right back
+bbl | I'll be back later
+bbs | I'll be back soon
+gtg | I have to go
+g2g | I have to go
+ttyl | talk to you later
+ttys | talk to you soon
+^tty | talk to you
+cya | see you
+^cu | see you
+l8r | later
+b4 | before
+gr8 | great
+m8 | mate
+h8 | hate
+w8 | wait
+2day | today
+2moro | tomorrow
+2morrow | tomorrow
+2nite | tonight
+4ever | forever
+4u | for you
+tmrw | tomorrow
+tmr | tomorrow
+tmw | tomorrow
+tomo | tomorrow
+yest | yesterday
+wknd | weekend
+^hw | homework
+wyd | what are you doing
+wya | where are you
+wru | where are you
+hru | how are you
+hbu | how about you
+wbu | what about you
+wdym | what do you mean
+wym | what do you mean
+wdyt | what do you think
+wdyk | what do you know
+wtf | what the fuck
+wth | what the hell
+wtaf | what the actual fuck
+omw | on my way
+omfg | oh my god
+hmu | contact me
+lmk | let me know
+dm me | send me a private message
+dms | private messages
+pm me | send me a private message
+ily | I love you
+ilysm | I love you so much
+ilyt | I love you too
+^ly | I love you
+lysm | love you so much
+imy | I miss you
+^imu | I miss you
+hbd | happy birthday
+bday | birthday
+b-day | birthday
+^bf | boyfriend
+^gf | girlfriend
+bff | best friend
+bffs | best friends
+bestie | best friend
+besties | best friends
+^sis | sister
+bro | brother
+^fam | family
+^np | no problem
+nw | no worries
+yw | you're welcome
+^ty | thank you
+tysm | thank you so much
+tyvm | thank you very much
+thx | thanks
+thnx | thanks
+thanx | thanks
+tnx | thanks
+tks | thanks
+thnks | thanks
+pls | please
+plz | please
+plss | please
+plzz | please
+sry | sorry
+srry | sorry
+soz | sorry
+srsly | seriously
+ofc | of course
+obv | obviously
+obvs | obviously
+^def | definitely
+deffo | definitely
+^prob | probably
+probs | probably
+prolly | probably
+prbly | probably
+^esp | especially
+approx | approximately
+^bc | because
+b/c | because
+cuz | because
+cus | because
+coz | because
+'cause | because
+cos of | because of
+tho | though
+altho | although
+thru | through
+w/ | with
+w/o | without
+w/in | within
+abt | about
+bout to | about to
+bout | about
+btwn | between
+diff | different
+ppl | people
+peeps | people
+smth | something
+sth | something
+smt | something
+sumn | something
+smn | someone
+^sb | somebody
+sbdy | somebody
+nuthin | nothing
+nothin | nothing
+somethin | something
+everythin | everything
+anythin | anything
+evry1 | everyone
+every1 | everyone
+some1 | someone
+any1 | anyone
+no1 | no one
+^u | you
+^ya | you
+^yall | you all
+y'all | you all
+ya'll | you all
+^r | are
+^ur | your
+^urs | yours
+^urself | yourself
+okie | okay
+okey | okay
+okk | okay
+^n | and
+^nd | and
+^dat | that
+^dem | them
+^wat | what
+^wut | what
+^wot | what
+^whut | what
+^hw r u | how are you
+wassup | what's up
+whassup | what's up
+whatsup | what's up
+wsp | what's up
+wsg | what's good
+wagwan | what's up
+^luv | love
+^lil | little
+^ol' | old
+nite | night
+^gn | good night
+gnight | good night
+^gm | good morning
+gudnite | good night
+gud | good
+^bby | baby
+^bae | my love
+msg | message
+msgs | messages
+^txt | text
+^pic | picture
+^pics | pictures
+^vid | video
+^vids | videos
+^fave | favorite
+^fav | favorite
+^faves | favorites
+convo | conversation
+appt | appointment
+govt | government
+dept | department
+mgmt | management
+mgr | manager
+acct | account
+amt | amount
+qty | quantity
+^mins | minutes
+^hrs | hours
+^hr | hour
+^secs | seconds
+^wks | weeks
+^wk | week
+^yrs | years
+^yr | year
+^yo | years old
+^mo | months
+^mos | months
+gonna | going to
+gunna | going to
+gon | going to
+finna | going to
+fixing to | going to
+^imma | I'm going to
+^ima | I'm going to
+i'ma | I'm going to
+wanna | want to
+gotta | have to
+hafta | have to
+oughta | ought to
+tryna | trying to
+tryin | trying
+gimme | give me
+lemme | let me
+letcha | let you
+gotcha | got you
+betcha | bet you
+whatcha | what are you
+watcha | what are you
+whadda | what do
+wouldja | would you
+didja | did you
+dontcha | don't you
+dunno | don't know
+kinda | kind of
+sorta | sort of
+typa | type of
+lotta | lot of
+lotsa | lots of
+outta | out of
+cuppa | cup of tea
+shoulda | should have
+coulda | could have
+woulda | would have
+musta | must have
+mighta | might have
+shouldve | should have
+couldve | could have
+wouldve | would have
+should of | should have
+could of | could have
+would of | would have
+must of | must have
+dont | don't
+doesnt | doesn't
+didnt | didn't
+isnt | isn't
+arent | aren't
+wasnt | wasn't
+werent | weren't
+havent | haven't
+hasnt | hasn't
+hadnt | hadn't
+wouldnt | wouldn't
+couldnt | couldn't
+shouldnt | shouldn't
+^cant | can't
+^wont | won't
+^aint | isn't
+ain't | isn't
+^im | I'm
+^ive | I've
+youre | you're
+theyre | they're
+thats | that's
+whats | what's
+^hows | how's
+^theres | there's
+^heres | here's
+youve | you've
+youll | you'll
+theyll | they'll
+weve | we've
+itll | it'll
+^thatll | that'll
+^lets go | let's go
+'em | them
+^em | them
+'til | until
+'till | until
+^til | until
+c'mon | come on
+cmon | come on
+g'day | good day
+goin' | going
+goin | going
+doin' | doing
+doin | doing
+comin | coming
+nothin' | nothing
+somethin' | something
+lookin' | looking
+lookin | looking
+talkin' | talking
+talkin | talking
+workin' | working
+workin | working
+feelin' | feeling
+feelin | feeling
+lovin | loving
+havin | having
+bein | being
+gettin | getting
+makin | making
+sayin | saying
+livin' | living
+fr fr | for real
+frfr | for real
+^fr | for real
+^ong | I swear to God
+deadass | seriously
+^af | as hell
+^asf | as hell
+^tf | the hell
+tfw | that feeling when
+mfw | my face when
+mfs | people
+^bs | nonsense
+fml | my life sucks
+ffs | for God's sake
+stfu | shut up
+gtfo | get out of here
+gtfoh | get out of here
+fomo | fear of missing out
+yolo | you only live once
+tmi | too much information
+tgif | thank God it's Friday
+tldr | in summary
+tl;dr | in summary
+ootd | outfit of the day
+otw | on the way
+eod | end of the day
+eow | end of the week
+eta | estimated time of arrival
+tba | to be announced
+tbd | to be decided
+tbc | to be confirmed
+fafo | mess around and find out
+iykyk | if you know, you know
+iykwim | if you know what I mean
+ianal | I'm not a lawyer
+eli5 | explain it to me like I'm five
+til that | today I learned that
+diy | do it yourself
+byob | bring your own drinks
+rsvp | please confirm
+w/e | whatever
+ily2 | I love you too
+gg | good game
+ggwp | good game, well played
+glhf | good luck, have fun
+^gl | good luck
+afk | away from the keyboard
+nsfw | not safe for work
+lfg | let's go
+rizz | charm
+delulu | delusional
+bussin | delicious
+bruv | man
+yeet | throw
+lit af | amazing
+^goated | the best
+simp | fool in love
+simping | acting like a fool in love
+ick | disgust
+#
+# Reações
+man | =, cara
+dude | =, cara
+bro | =, mano
+bruv | =, mano
+bruh | = mano
+mate | =, amigo
+buddy | =, amigo
+pal | =, amigo
+honey | =, amor
+babe | =, amor
+sweetie | =, querida
+guys | =, gente
+folks | =, pessoal
+ya know | =, sabe
+you know | =, sabe
+lol | = kkk
+lool | = kkkk
+loool | = kkkkk
+lolol | = kkkkk
+lmao | = kkkkk
+lmaoo | = kkkkkk
+lmfao | = kkkkkk
+rofl | = kkkkkk
+haha | = haha
+hahaha | = hahaha
+hehe | = hehe
+xd | = kkk
+smh | = aff
+omg | = meu Deus
+omggg | = meu Deus
+omgg | = meu Deus
+yikes | = eita
+oof | = eita
+meh | = tanto faz
+ugh | = aff
+aww | = ownn
+awww | = ownnn
+yay | = eba
+xoxo | = beijos
+hmm | = hum
+hmmm | = hum
+welp | = bom
+duh | = dã
+# Aberturas e chamados separados por vírgula, dois-pontos ou exclamação
+breaking | =: urgente
+edit | =: editado
+fun fact | =: curiosidade
+pro tip | =: dica
+psa | =: aviso
+darling | =, querida
+baby | =, amor
+kiddo | =, garoto
+damn | =, caramba
+dammit | =, droga
+damn it | =, droga
+# Números no lugar de letras, e "its" (vira "it's" quando a frase pede)
+^its | its
+4 ur | for your
+4 u | for you
+4 me | for me
+4 my | for my
+4 the | for the
+4 us | for us
+4 real | for real
+me 2 | me too
+u 2 | you too
+2 u | to you
+2 me | to me
+2 b | to be
+l8 | late
+sum1 | someone
+slay | =, arrasou
