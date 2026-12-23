@@ -13,6 +13,7 @@ O que o dono pediu:
 - "conhecimento total de inglês" e "uma sobreposição que traduza tudo que eu
   quero", de inglês para português e de português para inglês;
 - foco em treinar inglês, com fala: o app lê em inglês para ensinar a pronúncia;
+- traduzir **apenas uma palavra** com um toque nela;
 - foco em Android;
 - só recursos gratuitos;
 - o máximo de bases gratuitas de vocabulário, tudo compactado dentro do app,
@@ -21,11 +22,12 @@ O que o dono pediu:
 ## Metas
 
 1. Traduzir a tela de qualquer app com um toque, inclusive texto em imagem.
-2. Funcionar sem internet: dicionário, tradutor e frases vão dentro do app.
-3. Ouvir qualquer palavra ou frase, normal e devagar, com sotaque americano ou
+2. Traduzir só uma palavra com um toque nela, em qualquer app e dentro do app.
+3. Funcionar sem internet: dicionário, tradutor e frases vão dentro do app.
+4. Ouvir qualquer palavra ou frase, normal e devagar, com sotaque americano ou
    britânico, e praticar a fala com conferência palavra por palavra.
-4. Treinar todo dia com o que foi salvo e com palavras novas do nível escolhido.
-5. Tradução em português do Brasil, com expressões e gírias pelo sentido.
+5. Treinar todo dia com o que foi salvo e com palavras novas do nível escolhido.
+6. Tradução em português do Brasil, com expressões e gírias pelo sentido.
 
 ## Fora do escopo
 
@@ -123,8 +125,15 @@ define a ordem em que aparece. As fontes e licenças ficam em uma tela do app.
   salvos.
 - **Ajustes:** botão flutuante, sotaque, velocidade, nível, privacidade, cópia de
   segurança e fontes.
-- **Botão flutuante:** um toque traduz a tela; segurar abre "Escrever em inglês";
-  arrastar muda de lugar. Tocar em um trecho traduzido abre o cartão.
+- **Botão flutuante:** um toque lê a tela no último modo usado; segurar abre
+  "Escrever em inglês"; arrastar muda de lugar. Uma barra pequena troca o modo:
+  - **Tela inteira:** a tradução aparece por cima; tocar em um trecho abre o cartão.
+  - **Palavra:** a tela original continua visível e cada palavra pode ser tocada. O
+    cartão mostra só aquela palavra: significado, pronúncia, ouvir e salvar. O
+    primeiro significado é o que combina com a frase onde ela está; se a palavra faz
+    parte de uma expressão, a expressão aparece junto.
+- **Palavra tocável dentro do app:** nas frases, exemplos e resultados, tocar em uma
+  palavra abre o mesmo cartão.
 - **Outros atalhos:** "Traduzir" no menu de texto selecionado, compartilhar texto
   com o app e botão no painel rápido.
 

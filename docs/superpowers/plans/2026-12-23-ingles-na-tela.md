@@ -136,8 +136,9 @@ Verbete: `{"p":palavra,"us":ipa,"uk":ipa,"n":nível,"t":[[classe,tradução,voto
 **Interfaces — Produces:**
 - `class Dicionario(arquivo: ArquivoDeTabelas) : FrasesProntas { fun verbete(palavra: String, lingua: Lingua): List<Verbete>; fun sugerir(inicio: String, limite: Int): List<Sugestao>; fun exemplos(v: Verbete): List<Exemplo>; fun ipa(palavra: String, sotaque: Sotaque): String? }`
 - `fun palavraPorPalavra(texto: String, traducao: String, dicionario: Dicionario): List<Pedaco>`
+- `fun palavraNoContexto(frase: String, posicao: Int, traducao: String, dicionario: Dicionario): PalavraTocada?`, com `data class PalavraTocada(val palavra: String, val verbetes: List<Verbete>, val significado: String?, val expressao: Verbete?)`
 
-- [ ] Testes: `"went"` devolve o verbete `go`; `"turned it down"` acha `turn down`; `"right"` mostra "direita" primeiro quando a tradução diz "Vire à direita"; busca com acento errado (`"voce"`) acha `você`.
+- [ ] Testes: `"went"` devolve o verbete `go`; `"turned it down"` acha `turn down`; `"right"` mostra "direita" primeiro quando a tradução diz "Vire à direita"; busca com acento errado (`"voce"`) acha `você`; tocar em "down" de `"She turned down the offer"` devolve a expressão `turn down`; tocar em "saw" de `"I saw him yesterday"` mostra "ver", não "serra".
 - [ ] Implementar, rodar, commit.
 
 ### Tarefa 8: Treino, dados do dono e voz
@@ -176,9 +177,11 @@ Verbete: `{"p":palavra,"us":ipa,"uk":ipa,"n":nível,"t":[[classe,tradução,voto
 **Interfaces — Produces:**
 - `data class TextoNaTela(val texto: String, val area: Area, val origem: OrigemDoTexto)`
 - `fun juntarTextos(nos: List<TextoNaTela>, imagem: List<TextoNaTela>?): List<TextoNaTela>`
+- `data class PalavraNaTela(val texto: String, val area: Area, val frase: String, val posicao: Int)`; `fun palavrasDaTela(textos: List<TextoNaTela>, imagem: List<TextoNaTela>?): List<PalavraNaTela>`; `fun palavraEm(x: Int, y: Int, palavras: List<PalavraNaTela>): PalavraNaTela?` (aceita toque até 12 dp fora da palavra)
+- `enum class ModoDoBotao { TELA_INTEIRA, PALAVRA }`, guardado nas preferências
 - `fun escolherDirecao(textos: List<TextoNaTela>, detector: DetectorDeIdioma, inverter: Boolean): Lingua`
 
-- [ ] Testes: texto do app confirmado pela imagem aparece uma vez só; texto escondido atrás de outra janela não aparece; texto só da imagem entra; tela mista traduz só o inglês; senha fica fora; tela que mudou descarta o resultado; texto comprido cabe na caixa.
+- [ ] Testes: texto do app confirmado pela imagem aparece uma vez só; texto escondido atrás de outra janela não aparece; texto só da imagem entra; tela mista traduz só o inglês; senha fica fora; tela que mudou descarta o resultado; texto comprido cabe na caixa; toque entre duas palavras escolhe a mais próxima; toque longe de qualquer palavra não abre nada; o modo escolhido continua valendo no próximo toque.
 - [ ] Implementar, rodar, commit.
 
 ### Tarefa 11: Escrever em inglês e atalhos
