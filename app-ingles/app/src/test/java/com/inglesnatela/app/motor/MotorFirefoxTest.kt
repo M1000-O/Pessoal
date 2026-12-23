@@ -42,4 +42,12 @@ class MotorFirefoxTest {
     @Test fun `recusa lingua que nao conhece`() {
         assertThrows(IllegalArgumentException::class.java) { motor.traduzir(listOf("hola"), Lingua.OUTRA) }
     }
+
+    /** Com a lista de palavras candidatas do Firefox, saía "Não apandei o teu nome" e "Troucei". */
+    @Test
+    fun `nao inventa palavras`() {
+        val saida = motor.traduzir(listOf("I didn't catch your name.", "I brought my camera along.", "The doctor treated my broken leg."), Lingua.EN)
+        assertTrue(saida.toString(), "Trouxe" in saida[1] && "tratou" in saida[2])
+        assertTrue(saida.toString(), "apandei" !in saida[0])
+    }
 }

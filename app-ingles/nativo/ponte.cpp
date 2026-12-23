@@ -33,6 +33,10 @@ using namespace marian::bergamot;
 // o original porque texto de botão cresce muito em português.
 // As frases já chegam separadas pelo app, que conhece "Mr." e "St.".
 // "vocabs" só dá nome ao vocabulário, que vem da memória; sem ele o motor cai.
+//
+// O Firefox também usa uma lista de palavras candidatas para ganhar tempo. Aqui ela
+// fica de fora: em conversa ela esconde a palavra certa e o motor inventa outra
+// ("Não apandei o teu nome"), e a escolha mudava conforme as frases vizinhas do lote.
 constexpr const char *AJUSTES = R"(
 beam-size: 1
 normalize: 1.0
@@ -50,6 +54,8 @@ ssplit-mode: sentence
 vocabs: [vocabulario.spm, vocabulario.spm]
 )";
 
+constexpr size_t PEDACOS_POR_LOTE = 256;
+
 struct Motor {
   explicit Motor(size_t f) : registro(marian::bergamot::Logger::Config{}), fios(f) {}
 
@@ -65,18 +71,22 @@ std::vector<std::string> traduzir(Motor &motor, int sentido, std::vector<std::st
   auto &modelo = motor.modelos[sentido];
   if (!modelo) throw std::runtime_error("modelo não carregado");
 
-  // Um lote por frase. Juntar frases é mais rápido, mas mistura as palavras
-  // candidatas de umas nas outras: "118 maçãs" chegou a sair "114 maçãs".
   std::vector<Response> respostas(textos.size());
   std::optional<TranslationCache> semMemoria;
-  std::vector<Batch> lotes;
+  std::vector<RequestSentence> frases;
   for (size_t i = 0; i < textos.size(); ++i) {
     auto aoTerminar = [i, &respostas](Response &&r) { respostas[i] = std::move(r); };
     auto pedido = modelo->makeRequest(motor.pedidos++, std::move(textos[i]), aoTerminar, ResponseOptions{}, semMemoria);
-    for (size_t frase = 0; frase < pedido->numSegments(); ++frase) {
-      lotes.emplace_back();
-      lotes.back().add(RequestSentence(frase, pedido));
-    }
+    for (size_t frase = 0; frase < pedido->numSegments(); ++frase) frases.emplace_back(frase, pedido);
+  }
+
+  // Frases de tamanho parecido vão juntas: é duas vezes mais rápido do que uma por uma.
+  std::stable_sort(frases.begin(), frases.end(),
+                   [](const auto &a, const auto &b) { return a.numTokens() < b.numTokens(); });
+  std::vector<Batch> lotes;
+  for (const auto &frase : frases) {
+    if (lotes.empty() || (lotes.back().size() + 1) * frase.numTokens() > PEDACOS_POR_LOTE) lotes.emplace_back();
+    lotes.back().add(frase);
   }
 
   std::atomic<size_t> proximo{0};
@@ -140,13 +150,11 @@ jlong PONTE(criar)(JNIEnv *env, jobject, jint fios) {
   });
 }
 
-void PONTE(carregar)(JNIEnv *env, jobject, jlong motor, jint sentido, jobject modelo, jobject lexico,
-                     jobject vocabulario) {
+void PONTE(carregar)(JNIEnv *env, jobject, jlong motor, jint sentido, jobject modelo, jobject vocabulario) {
   protegido(env, [&]() -> void {
     auto &m = *reinterpret_cast<Motor *>(motor);
     MemoryBundle memoria;
     memoria.models.push_back(copiar(env, modelo, 256));
-    memoria.shortlist = copiar(env, lexico, 64);
     auto vocab = std::make_shared<AlignedMemory>(copiar(env, vocabulario, 64));
     memoria.vocabs = {vocab, vocab};
     std::lock_guard<std::mutex> guarda(m.trava);

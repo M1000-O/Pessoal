@@ -14,8 +14,6 @@ baixar() { # caminho, nome final, sha256 do arquivo aberto
   echo "baixado: $2"
 }
 
-baixar models/en-pt/retrain_hr_fix_names_Vnb0RUXTTd67hR-oLHM3eg/exported/lex.50.50.enpt.s2t.bin.gz en-pt.lexico.bin ccb4c31c9e1899d77a200e71a86958e6ef6c8649627d0bbf3f873b57d9f236bd
 baixar models/en-pt/retrain_hr_fix_names_Vnb0RUXTTd67hR-oLHM3eg/exported/model.enpt.intgemm.alphas.bin.gz en-pt.modelo.bin 07892fd2544ee79dcb643615d8f2debb9793fae16842e87c328e27a3dd26a770
 baixar models/en-pt/retrain_hr_fix_names_Vnb0RUXTTd67hR-oLHM3eg/exported/vocab.enpt.spm.gz vocabulario.spm d9f46182823d5bbc84201252b2dfcac28f63e561f0ec827ed858f241864c9def
-baixar models/pt-en/retrain_hr_drxrs5bGSsOWvfK9lyZISw/exported/lex.50.50.pten.s2t.bin.gz pt-en.lexico.bin 2685d8b6530be92a4db4cc61f15a097eb114552be15cb6c1699e9d2d99d24470
 baixar models/pt-en/retrain_hr_drxrs5bGSsOWvfK9lyZISw/exported/model.pten.intgemm.alphas.bin.gz pt-en.modelo.bin 7b854f1ec5a485dd33efd7c1bc01dd7d5a57f566957c5e47722af333f0ce9157
