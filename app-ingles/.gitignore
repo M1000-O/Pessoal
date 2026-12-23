@@ -9,6 +9,7 @@ __pycache__/
 # Recriados pelos scripts (grandes demais para o repositório)
 app/src/main/assets/modelos/
 app/src/main/assets/dicionario.bin
+app/src/main/assets/frequencias.bin
 app/src/main/jniLibs/
 app/src/debug/jniLibs/
 app/src/test/nativo/

@@ -6,6 +6,11 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 add_subdirectory(${BERGAMOT} bergamot EXCLUDE_FROM_ALL)
 
+# Esta parte do motor usa instruções da Intel sem incluir o cabeçalho delas.
+if(ANDROID_ABI STREQUAL "x86_64")
+  target_compile_options(faiss PRIVATE -include immintrin.h)
+endif()
+
 add_library(ingles SHARED ponte.cpp)
 target_link_libraries(ingles PRIVATE bergamot-translator)
 if(NOT ANDROID)

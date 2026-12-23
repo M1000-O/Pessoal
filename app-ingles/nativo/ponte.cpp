@@ -21,6 +21,7 @@
 #include "translator/batch.h"
 #include "translator/logging.h"
 #include "translator/parser.h"
+#include "translator/request.h"
 #include "translator/response.h"
 #include "translator/translation_model.h"
 
@@ -28,9 +29,9 @@ namespace {
 
 using namespace marian::bergamot;
 
-// Mesmos ajustes que o Firefox usa com estes modelos. O lote é menor (384 em vez
-// de 1024) para os primeiros trechos da tela ficarem prontos antes, e o limite de
-// tamanho é 3 vezes o original porque texto de botão cresce muito em português.
+// Mesmos ajustes que o Firefox usa com estes modelos. O limite de tamanho é 3 vezes
+// o original porque texto de botão cresce muito em português.
+// As frases já chegam separadas pelo app, que conhece "Mr." e "St.".
 // "vocabs" só dá nome ao vocabulário, que vem da memória; sem ele o motor cai.
 constexpr const char *AJUSTES = R"(
 beam-size: 1
@@ -45,6 +46,7 @@ max-length-break: 128
 mini-batch-words: 384
 workspace: 32
 max-length-factor: 3.0
+ssplit-mode: sentence
 vocabs: [vocabulario.spm, vocabulario.spm]
 )";
 
@@ -63,16 +65,19 @@ std::vector<std::string> traduzir(Motor &motor, int sentido, std::vector<std::st
   auto &modelo = motor.modelos[sentido];
   if (!modelo) throw std::runtime_error("modelo não carregado");
 
+  // Um lote por frase. Juntar frases é mais rápido, mas mistura as palavras
+  // candidatas de umas nas outras: "118 maçãs" chegou a sair "114 maçãs".
   std::vector<Response> respostas(textos.size());
   std::optional<TranslationCache> semMemoria;
+  std::vector<Batch> lotes;
   for (size_t i = 0; i < textos.size(); ++i) {
     auto aoTerminar = [i, &respostas](Response &&r) { respostas[i] = std::move(r); };
-    modelo->enqueueRequest(
-        modelo->makeRequest(motor.pedidos++, std::move(textos[i]), aoTerminar, ResponseOptions{}, semMemoria));
+    auto pedido = modelo->makeRequest(motor.pedidos++, std::move(textos[i]), aoTerminar, ResponseOptions{}, semMemoria);
+    for (size_t frase = 0; frase < pedido->numSegments(); ++frase) {
+      lotes.emplace_back();
+      lotes.back().add(RequestSentence(frase, pedido));
+    }
   }
-
-  std::vector<Batch> lotes;
-  for (Batch lote; modelo->generateBatch(lote) > 0;) lotes.push_back(lote);
 
   std::atomic<size_t> proximo{0};
   std::exception_ptr erro;
