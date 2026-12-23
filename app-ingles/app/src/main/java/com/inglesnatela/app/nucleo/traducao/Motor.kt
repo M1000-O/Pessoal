@@ -1,0 +1,9 @@
+package com.inglesnatela.app.nucleo.traducao
+
+import com.inglesnatela.app.nucleo.Lingua
+
+/** Quem de fato traduz uma frase, sem nenhuma das correções que vêm em volta. */
+interface Motor {
+    /** Devolve uma tradução para cada texto, na mesma ordem. [de] é EN ou PT. */
+    fun traduzir(textos: List<String>, de: Lingua): List<String>
+}

@@ -1,0 +1,23 @@
+diff --git a/src/common/logging.cpp b/src/common/logging.cpp
+index c21cf42..ee0aeb2 100644
+--- a/src/common/logging.cpp
++++ b/src/common/logging.cpp
+@@ -64,7 +64,7 @@ bool setLoggingLevel(spdlog::logger& logger, std::string const level) {
+   return true;
+ }
+ 
+-static void setErrorHandlers();
++[[maybe_unused]] static void setErrorHandlers();
+ std::vector<Logger> createLoggers(const marian::Config* config) {
+   std::vector<std::string> generalLogs;
+   std::vector<std::string> validLogs;
+@@ -105,7 +105,8 @@ std::vector<Logger> createLoggers(const marian::Config* config) {
+     tzset();
+   }
+ 
+-  setErrorHandlers();
++  // O app roda dentro do Android, que usa estes sinais; o motor não pode tomá-los.
++  // setErrorHandlers();
+   return loggers;
+ }
+ 

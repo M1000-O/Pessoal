@@ -1,0 +1,22 @@
+# Compilação
+.gradle/
+.kotlin/
+build/
+local.properties
+nativo/obras/
+__pycache__/
+
+# Recriados pelos scripts (grandes demais para o repositório)
+app/src/main/assets/modelos/
+app/src/main/assets/dicionario.bin
+app/src/main/jniLibs/
+app/src/debug/jniLibs/
+app/src/test/nativo/
+dados/baixados/
+dados/montagem/
+
+# Chave de assinatura: nunca vai para o repositório, que é público
+*.jks
+*.keystore
+assinatura.properties
+*.apk
