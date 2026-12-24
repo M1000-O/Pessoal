@@ -31,12 +31,12 @@ class FotoDaTela(private val imagem: Bitmap) {
         return p.count { diferenca(it, fundo) > OUTRA_COR } > p.size * 0.02f
     }
 
-    /** Uma cor só, de ponta a ponta. É como o Android entrega a imagem de um app protegido, como o do banco. */
-    fun lisa(area: Area): Boolean {
+    /** Uma cor só, a não ser por [folga] dos pontos. É como sai a foto de um app protegido, como o do banco. */
+    fun lisa(area: Area, folga: Float = 0.001f): Boolean {
         val p = pontos(area)
         if (p.isEmpty()) return true
         val fundo = maisComum(p)
-        return p.count { diferenca(it, fundo) > MESMA_COR } <= p.size / 1000
+        return p.count { diferenca(it, fundo) > MESMA_COR } <= p.size * folga
     }
 
     /** Até onde um texto pode crescer, dentro de [limite], sem passar por cima de nada que esteja desenhado. */

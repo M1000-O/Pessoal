@@ -74,13 +74,16 @@ private class Lida(val pedaco: PedacoLido, val bloco: Int) {
     val forma = forma(pedaco.texto)
 }
 
-/** Uma caixa que só repete o que os textos dentro dela já dizem não conta. */
+/** De uma caixa e dos textos dentro dela que dizem o mesmo fica um lado só: as partes, se elas dizem tudo, ou a caixa inteira. */
 private fun semRepetidos(nos: List<TextoNaTela>): List<TextoNaTela> {
     val chaves = nos.map { chave(it.texto) }
-    return nos.filterIndexed { i, no ->
-        val dentro = nos.indices.filter { j -> j != i && no.area.cobre(nos[j].area) > 0.9f && (nos[j].area.tamanho < no.area.tamanho || nos[j].area == no.area && j > i) && chaves[j].isNotEmpty() && chaves[j] in chaves[i] }
-        dentro.sumOf { chaves[it].length } < chaves[i].length * 0.8f
+    val fora = HashSet<Int>()
+    // Da maior para a menor: quem está em uma caixa que já saiu ainda pode valer.
+    for (i in nos.indices.sortedByDescending { nos[it].area.tamanho }) if (i !in fora) {
+        val dentro = nos.indices.filter { j -> j != i && nos[i].area.cobre(nos[j].area) > 0.9f && (nos[j].area.tamanho < nos[i].area.tamanho || nos[j].area == nos[i].area && j > i) && chaves[j].isNotEmpty() && chaves[j] in chaves[i] }
+        if (dentro.sumOf { chaves[it].length } >= chaves[i].length * 0.8f) fora += i else if (!nos[i].soSeVisivel) fora += dentro
     }
+    return nos.filterIndexed { i, _ -> i !in fora }
 }
 
 private fun confirmar(no: TextoNaTela, lidas: List<Lida>, temDesenho: (Area) -> Boolean): TextoNaTela? {
