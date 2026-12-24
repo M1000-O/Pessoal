@@ -2,6 +2,7 @@ package com.inglesnatela.app.telas
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -37,9 +38,12 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
@@ -110,6 +114,22 @@ fun BotaoDesenho(@DrawableRes desenho: Int, descricao: String, aoTocar: () -> Un
     Surface(modifier.size(48.dp), shape = CircleShape, color = fundo) {
         IconButton(aoTocar, enabled = ativo) { Icone(desenho, descricao, cor = if (ativo) cor else Cores.Apagado) }
     }
+
+/** O mesmo, no tamanho que cabe nos cartões por cima dos outros apps. */
+@Composable
+fun BotaoPequeno(@DrawableRes desenho: Int, descricao: String, aoTocar: () -> Unit, modifier: Modifier = Modifier, cor: Color = Cores.Apagado) =
+    Box(modifier.size(40.dp, 36.dp).clip(CircleShape).clickable(role = Role.Button, onClick = aoTocar).semantics { contentDescription = descricao }, Alignment.Center) { Icone(desenho, null, cor = cor, tamanho = 19.dp) }
+
+/** O botão principal de um cartão pequeno. [descricao] diz por inteiro o que o nome curto não diz. */
+@Composable
+fun BotaoCurto(texto: String, descricao: String, aoTocar: () -> Unit, @DrawableRes desenho: Int) = Row(
+    Modifier.clip(CircleShape).background(MaterialTheme.colorScheme.primary).clickable(role = Role.Button, onClick = aoTocar).semantics { contentDescription = descricao }.heightIn(min = 34.dp).padding(start = 11.dp, end = 14.dp),
+    Arrangement.spacedBy(6.dp), Alignment.CenterVertically,
+) {
+    val cor = MaterialTheme.colorScheme.onPrimary
+    Icone(desenho, null, cor = cor, tamanho = 16.dp)
+    Text(texto, color = cor, style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false)
+}
 
 /** Uma linha que leva a outro lugar ou abre alguma coisa. */
 @Composable

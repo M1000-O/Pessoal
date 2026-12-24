@@ -107,6 +107,21 @@ class FotoDaTelaTest {
         assertTrue(foto.descida(Area(40, 70, 400, 110), tudo) in 190..201)
     }
 
+    @Test fun `a tinta que a leitura deixou de fora nao impede o texto de crescer`() {
+        pincel.drawColor(Color.WHITE)
+        pincel.drawRect(20f, 40f, 800f, 140f, Paint().apply { color = Color.rgb(0, 90, 200) })
+        val letras = escrever("Check your trip.", 60, 105, 40f, Color.WHITE)
+        // O leitor de imagem corta a beirada das letras e às vezes o ponto final.
+        val lida = letras.copy(esquerda = letras.esquerda + 2, direita = letras.direita - 8)
+        assertTrue("sem a folga ele para na própria letra", foto.folga(lida, tudo).direita < letras.direita)
+        val livre = foto.folga(lida, tudo, rente = 10)
+        assertTrue("direita ${livre.direita}", livre.direita in 795..800)
+        assertTrue("esquerda ${livre.esquerda}", livre.esquerda in 20..25)
+        // Já um desenho encostado no texto continua protegido.
+        pincel.drawRect(letras.direita + 2f, 50f, letras.direita + 60f, 130f, Paint().apply { color = Color.RED })
+        assertEquals(lida.direita, foto.folga(lida, tudo, rente = 10).direita)
+    }
+
     @Test fun `um degrade suave continua sendo espaco livre`() {
         pincel.drawPaint(Paint().apply { shader = LinearGradient(0f, 0f, 1000f, 0f, Color.rgb(40, 60, 160), Color.rgb(70, 90, 190), Shader.TileMode.CLAMP) })
         val livre = foto.folga(escrever("Summer sale", 40, 100, 36f, Color.WHITE), tudo)

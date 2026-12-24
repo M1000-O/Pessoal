@@ -38,7 +38,16 @@ android {
             signingConfig = signingConfigs.findByName("dono")
             ndk { abiFilters += "arm64-v8a" }
         }
+        // A versão final em um celular simulado, com o mesmo corte e a mesma otimização.
+        create("prova") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".prova"
+            signingConfig = signingConfigs.getByName("debug")
+            ndk { abiFilters.clear(); abiFilters += "x86_64" }
+            matchingFallbacks += "release"
+        }
     }
+    sourceSets.getByName("prova").jniLibs.directories.add("src/debug/jniLibs")
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -70,7 +79,6 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.13.1")
     implementation("androidx.core:core-ktx:1.20.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
-    implementation("androidx.lifecycle:lifecycle-service:2.11.1")
     implementation("androidx.savedstate:savedstate-ktx:1.5.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")

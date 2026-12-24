@@ -1,6 +1,7 @@
 package com.inglesnatela.app.telas
 
 import android.net.Uri
+import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -31,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -42,15 +44,16 @@ import com.inglesnatela.app.R
 import com.inglesnatela.app.dados.CopiaDeSeguranca
 import com.inglesnatela.app.dados.CopiaInvalida
 import com.inglesnatela.app.dados.ModoDoBotao
+import com.inglesnatela.app.flutuante.AtalhoNoPainelRapido
 import com.inglesnatela.app.nucleo.Lingua
 import com.inglesnatela.app.nucleo.pronuncia.Sotaque
 import com.inglesnatela.app.voz.EstadoDaVoz
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.time.LocalDate
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 val DESCRICAO_DO_NIVEL = mapOf(
     "A1" to "Estou começando", "A2" to "Entendo frases simples", "B1" to "Me viro nas conversas do dia a dia",
@@ -98,21 +101,25 @@ fun TelaAjustes(aoAvisar: (String) -> Unit, modifier: Modifier = Modifier) {
 private fun TamanhoDaLetra() {
     val pecas = LocalPecas.current
     val ajustes by pecas.preferencias.ajustes.collectAsStateWithLifecycle()
-    val porcento = (ajustes.letra * 100).roundToInt()
-    fun mudar(quanto: Int) = pecas.preferencias.mudar { it.copy(letra = ((it.letra * 100).roundToInt() + quanto).coerceIn(LETRA_MINIMA, LETRA_MAXIMA) / 100f) }
+    Tamanho("letra", ajustes.letra, 60..140, R.drawable.ic_letra_menor, R.drawable.ic_letra_maior, Modifier.padding(bottom = 10.dp)) { mudar -> pecas.preferencias.mudar { it.copy(letra = mudar(it.letra)) } }
+}
+
+/** Um tamanho em porcentagem, com um botão para diminuir e outro para aumentar. */
+@Composable
+private fun Tamanho(deQue: String, tamanho: Float, limites: IntRange, menor: Int, maior: Int, modifier: Modifier = Modifier, passo: Int = 5, fundo: Color = Cores.Elevada, aoMudar: ((Float) -> Float) -> Unit) {
+    val porcento = (tamanho * 100).roundToInt()
+    fun mudar(quanto: Int) = aoMudar { ((it * 100).roundToInt() + quanto).coerceIn(limites) / 100f }
+    val oOuA = if (deQue.endsWith("a")) "a" else "o"
     // Quando a letra está enorme, os botões descem para a linha de baixo em vez de espremer o nome.
-    FlowRow(Modifier.fillMaxWidth().padding(bottom = 10.dp), Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
-        Text("Tamanho da letra", style = MaterialTheme.typography.bodyLarge)
+    FlowRow(modifier.fillMaxWidth(), Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
+        Text("Tamanho d$oOuA $deQue", style = MaterialTheme.typography.bodyLarge)
         Row(verticalAlignment = Alignment.CenterVertically) {
-            BotaoDesenho(R.drawable.ic_letra_menor, "Diminuir a letra", { mudar(-5) }, fundo = Cores.Elevada, ativo = porcento > LETRA_MINIMA)
+            BotaoDesenho(menor, "Diminuir $oOuA $deQue", { mudar(-passo) }, fundo = fundo, ativo = porcento > limites.first)
             Text("$porcento%", Modifier.widthIn(min = 64.dp).padding(horizontal = 4.dp), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-            BotaoDesenho(R.drawable.ic_letra_maior, "Aumentar a letra", { mudar(5) }, fundo = Cores.Elevada, ativo = porcento < LETRA_MAXIMA)
+            BotaoDesenho(maior, "Aumentar $oOuA $deQue", { mudar(passo) }, fundo = fundo, ativo = porcento < limites.last)
         }
     }
 }
-
-private const val LETRA_MINIMA = 60
-private const val LETRA_MAXIMA = 140
 
 /** Se o botão está ligado, como ligar e o que um toque faz. */
 @Composable
@@ -134,10 +141,15 @@ fun BotaoFlutuante() {
                 Text("Mostrar o botão na tela", style = MaterialTheme.typography.bodyLarge)
                 Switch(ajustes.botaoVisivel, { v -> pecas.preferencias.mudar { it.copy(botaoVisivel = v) } }, Modifier.semantics { contentDescription = "Mostrar o botão na tela" })
             }
+            // O botão de verdade está na tela agora e muda junto.
+            Tamanho("botão", ajustes.botao, 80..140, R.drawable.ic_menos, R.drawable.ic_mais, Modifier.padding(top = 8.dp), passo = 10, fundo = Cores.Superficie) { mudar -> pecas.preferencias.mudar { it.copy(botao = mudar(it.botao)) } }
             Text("Um toque no botão", Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyLarge)
             Opcoes(ModoDoBotao.entries, ajustes.modo, { if (it == ModoDoBotao.TELA_INTEIRA) "Traduz a tela toda" else "Deixa tocar em uma palavra" }) { m -> pecas.preferencias.mudar { it.copy(modo = m) } }
             Explicacao("Segure o botão para escrever em inglês. Arraste para mudar de lugar.", Modifier.padding(top = 6.dp))
-            BotaoVazado("Desligar na Acessibilidade", { abrirAcessibilidade(contexto) }, Modifier.padding(top = 12.dp))
+            FlowRow(Modifier.fillMaxWidth().padding(top = 12.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
+                if (Build.VERSION.SDK_INT >= 33) BotaoVazado("Pôr um atalho no painel rápido", { AtalhoNoPainelRapido.oferecer(contexto) })
+                BotaoVazado("Desligar na Acessibilidade", { abrirAcessibilidade(contexto) })
+            }
         }
     }
 }

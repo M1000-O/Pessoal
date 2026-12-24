@@ -3,6 +3,7 @@ package com.inglesnatela.app
 import android.content.Context
 import com.inglesnatela.app.dados.Banco
 import com.inglesnatela.app.dados.Preferencias
+import com.inglesnatela.app.flutuante.BotaoNaTela
 import com.inglesnatela.app.flutuante.LeitorDeImagem
 import com.inglesnatela.app.flutuante.LerImagem
 import com.inglesnatela.app.motor.MotorComDescanso
@@ -60,6 +61,8 @@ class Pecas(val contexto: Context, val fundo: CoroutineDispatcher = Dispatchers.
     }
     /** Verdade quando o app está na frente em uma tela onde o botão flutuante só atrapalharia. */
     val semBotao = MutableStateFlow(false)
+    /** O botão flutuante, enquanto o serviço dele está ligado. */
+    var botaoNaTela: BotaoNaTela? = null
     private val obra = escopo.async(fundo, CoroutineStart.LAZY) { montar(contexto) }
 
     suspend fun cerebro(): Cerebro = obra.await()

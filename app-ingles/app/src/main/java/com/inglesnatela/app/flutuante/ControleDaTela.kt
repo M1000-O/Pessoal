@@ -3,6 +3,7 @@ package com.inglesnatela.app.flutuante
 import android.text.StaticLayout
 import android.util.Log
 import com.inglesnatela.app.Pecas
+import com.inglesnatela.app.R
 import com.inglesnatela.app.dados.ModoDoBotao
 import com.inglesnatela.app.nucleo.Lingua
 import com.inglesnatela.app.nucleo.texto.chave
@@ -53,8 +54,8 @@ data class Mostrando(
     val caixas get() = if (modo == ModoDoBotao.TELA_INTEIRA) prontas[de].orEmpty() else emptyList()
 }
 
-/** Uma tradução pronta para desenhar, com o lugar, o tamanho e as cores para cobrir o texto original. */
-class CaixaTraduzida(val original: TextoNaTela, val traducao: Traducao, val encaixe: Encaixe, val cores: CoresDoTexto, val letras: StaticLayout)
+/** Uma tradução pronta para desenhar. [fundo] é o que ela pinta para esconder o texto original. */
+class CaixaTraduzida(val original: TextoNaTela, val traducao: Traducao, val encaixe: Encaixe, val fundo: Area, val cores: CoresDoTexto, val letras: StaticLayout)
 
 /** [lingua] é OUTRA quando o texto em volta não é inglês nem português. */
 class PalavraTocavel(val palavra: PalavraNaTela, val lingua: Lingua)
@@ -87,7 +88,7 @@ class ControleDaTela(private val pecas: Pecas, private val escopo: CoroutineScop
         escopo.launch(pecas.fundo) { pecas.cerebro().preparar(Lingua.EN) }
         leituraEmCurso = escopo.launch {
             try {
-                val leitura = withTimeout(PACIENCIA) { ler { atual.compareAndSet(Fotografando, Lendo) } }
+                val leitura = withTimeout(PACIENCIA * pecas.contexto.resources.getInteger(R.integer.lentidao)) { ler { atual.compareAndSet(Fotografando, Lendo) } }
                 mostrar(leitura)
             } catch (_: TimeoutCancellationException) {
                 atual.value = Aviso("Esta tela demorou demais para ser lida. Tente de novo.")
@@ -240,16 +241,20 @@ private class Montador(private val leitura: Leitura) {
         val original = linhasDoTexto(t)
         val linhas = original.area.let { a -> a.copy(topo = max(a.topo, outros.filter { it.base in a.topo..t.area.topo && it.naColuna(a) }.maxOfOrNull { it.base } ?: a.topo)) }
         val respiro = (original.letra / 3).toInt()
-        val vazio = foto?.folga(t.area, semBeirada)?.let { it.copy(esquerda = it.esquerda + respiro, direita = it.direita - respiro) } ?: t.espaco.com(t.area).cruzada(leitura.tela)
+        val rente = (original.letra / 4).toInt()
+        val semNada = foto?.folga(t.area, semBeirada, rente)
+        val vazio = semNada?.let { it.copy(esquerda = it.esquerda + respiro, direita = it.direita - respiro) } ?: t.espaco.com(t.area).cruzada(leitura.tela)
         val livre = aosLados(vazio, linhas, outros, respiro)
         val texto = TextoMontado(traducao.traduzido, negrito = foto?.negrito(t, original.letra) == true)
         val encaixe = encaixar(linhas, original.letra, t.espaco, livre, texto) { larga ->
             val base = foto?.descida(larga, leitura.tela) ?: max(t.espaco.base, larga.base)
             min(base, outros.filter { it.topo >= t.area.meioY && it.naColuna(larga) }.minOfOrNull { it.topo } ?: base)
         }
-        postas += encaixe.area
+        // A beirada das letras e às vezes o ponto final ficam fora da leitura; a tradução tem que cobrir também.
+        val fundo = if (semNada == null) encaixe.area else encaixe.area.com(t.area.folgada(rente).cruzada(semNada))
+        postas += fundo
         val cores = foto?.cores(t.area) ?: SEM_FOTO
-        return CaixaTraduzida(t, traducao, encaixe, cores, texto.montar(encaixe, cores.letra))
+        return CaixaTraduzida(t, traducao, encaixe, fundo, cores, texto.montar(encaixe, cores.letra))
     }
 
     private fun Area.naColuna(o: Area) = esquerda < o.direita && direita > o.esquerda

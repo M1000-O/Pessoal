@@ -1,8 +1,11 @@
 package com.inglesnatela.app.telas
 
+import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.speech.tts.TextToSpeech
+import androidx.activity.ComponentActivity
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,6 +38,7 @@ import com.inglesnatela.app.nucleo.pronuncia.Dica
 import com.inglesnatela.app.nucleo.pronuncia.PalavraFalada
 import com.inglesnatela.app.nucleo.pronuncia.compararFala
 import com.inglesnatela.app.nucleo.pronuncia.dicasDeSom
+import com.inglesnatela.app.pecas
 import com.inglesnatela.app.voz.ErroDeFala
 import com.inglesnatela.app.voz.EstadoDaVoz
 import com.inglesnatela.app.voz.EventoDeFala
@@ -49,6 +53,18 @@ fun interface PedirMicrofone {
 }
 
 val LocalPedirMicrofone = staticCompositionLocalOf { PedirMicrofone { it() } }
+
+/** Pede de dentro de uma [atividade]; tem que ser criado junto com ela. */
+class MicrofoneDaAtividade(private val atividade: ComponentActivity) : PedirMicrofone {
+    private var depois: (() -> Unit)? = null
+    private val permissao = atividade.registerForActivityResult(ActivityResultContracts.RequestPermission()) { depois.also { depois = null }?.invoke() }
+
+    override fun pedir(depois: () -> Unit) {
+        if (atividade.pecas.ouvinte.temPermissao) return depois()
+        this.depois = depois
+        permissao.launch(Manifest.permission.RECORD_AUDIO)
+    }
+}
 
 /** A pessoa lê [texto] em voz alta e o app marca as palavras que saíram certas. */
 @Stable

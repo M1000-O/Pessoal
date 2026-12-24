@@ -50,7 +50,8 @@ class Bolha(private val contexto: Context, private val janelas: WindowManager, p
     }
 
     private val d = contexto.resources.displayMetrics.density
-    private val lado = (TAMANHO * d).roundToInt()
+    private var tamanho = 1f
+    private var lado = lado(tamanho)
     private val recuo = (4 * d).roundToInt()
     private var livre = Area(0, 0, lado, lado)
     private lateinit var lugar: LugarDaBolha
@@ -65,11 +66,17 @@ class Bolha(private val contexto: Context, private val janelas: WindowManager, p
     var lixo: Area? = null
         private set
 
-    /** Onde o botão fica quando está à vista. */
-    fun lugar(livre: Area, x: Float, y: Float): Area = LugarDaBolha(livre, lado, recuo).em(x, y)
+    private fun lado(tamanho: Float) = (TAMANHO * d * tamanho).roundToInt()
 
-    fun mostrar(livre: Area, x: Float, y: Float) {
+    /** Onde o botão fica quando está à vista. */
+    fun lugar(livre: Area, x: Float, y: Float, tamanho: Float = 1f): Area = LugarDaBolha(livre, lado(tamanho), recuo).em(x, y)
+
+    fun mostrar(livre: Area, x: Float, y: Float, tamanho: Float = this.tamanho) {
         this.livre = livre
+        this.tamanho = tamanho
+        lado = lado(tamanho)
+        params.width = lado
+        params.height = lado
         lugar = LugarDaBolha(livre, lado, recuo)
         lugar.em(x, y).let { params.x = it.esquerda; params.y = it.topo }
         if (naTela) janelas.updateViewLayout(desenho, params) else janelas.addView(desenho, params)
@@ -212,7 +219,8 @@ class Bolha(private val contexto: Context, private val janelas: WindowManager, p
     }
 
     private companion object {
-        const val TAMANHO = 52
+        /** Pequeno, para tampar pouco do app de baixo. */
+        const val TAMANHO = 40
 
         fun parametros(lado: Int, tocavel: Boolean = true) = WindowManager.LayoutParams(
             lado, lado, WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Quantas vezes mais tempo dar às leituras. Só a versão de prova muda isto, porque o celular simulado é muito lento. -->
+    <integer name="lentidao">1</integer>
+</resources>

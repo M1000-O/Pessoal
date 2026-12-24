@@ -21,6 +21,8 @@ import androidx.core.view.children
  * o que o app informa e o que se vê na foto.
  */
 class TelaDeMentira(contexto: Context, val largura: Int, val altura: Int, montar: Pecinhas.() -> View) {
+    /** Quanto a leitura da imagem corta no fim de cada palavra. A do Google às vezes deixa de fora o ponto final. */
+    var corte = 0
     private val raiz = FrameLayout(contexto).apply {
         addView(Pecinhas(contexto).montar(), FrameLayout.LayoutParams(-1, -1))
         measure(View.MeasureSpec.makeMeasureSpec(this@TelaDeMentira.largura, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(this@TelaDeMentira.altura, View.MeasureSpec.EXACTLY))
@@ -74,7 +76,7 @@ class TelaDeMentira(contexto: Context, val largura: Int, val altura: Int, montar
             val r = Rect().also { tinta.getTextBounds(p.value, 0, p.value.length, it) }
             val px = a.esquerda + x(p.range.first).toInt()
             val py = a.topo + y(p.range.first).toInt()
-            PedacoLido(p.value, Area(px + r.left, py + r.top, px + r.right, py + r.bottom), linha(p.range.first))
+            PedacoLido(p.value, Area(px + r.left, py + r.top, px + r.right - corte, py + r.bottom), linha(p.range.first))
         }.toList()
         return TextoNaTela(texto, pedacos.map { it.area }.reduce(Area::com), OrigemDoTexto.IMAGEM, pedacos)
     }

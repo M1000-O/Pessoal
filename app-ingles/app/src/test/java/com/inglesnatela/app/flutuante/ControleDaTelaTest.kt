@@ -96,6 +96,20 @@ class ControleDaTelaTest {
         }
     }
 
+    @Test fun `cobre o original inteiro mesmo quando a leitura corta a beirada das letras`() {
+        val azul = android.graphics.Color.rgb(0, 60, 120)
+        val aparelho = TelaDeMentira(pecas.contexto, 720, 400) { caixa(faixa("Check your brakes before every trip.", azul).com(altura = 90), fundo = android.graphics.Color.WHITE) }
+        for (corte in listOf(0, 3, 5)) {
+            aparelho.corte = corte
+            val c = ControleDaTela(pecas, escopo) { fotografei -> fotografei(); aparelho.ler() }
+            c.tocouNoBotao()
+            val caixa = c.mostrando.caixas.single()
+            assertEquals("Verifique seus freios antes de cada viagem.", caixa.traducao.traduzido)
+            assertTrue("sobrou letra do original com corte $corte", aparelho.imagem.let { FotoDaTela(it) }.lisa(Area(caixa.fundo.direita, 20, 700, 70)))
+            assertTrue("corte $corte: ${caixa.encaixe}", caixa.encaixe.letra > caixa.original.pedacos.maxOf { it.area.altura } * 0.85f)
+        }
+    }
+
     @Test fun `explica quando nao ha o que traduzir`() {
         assertEquals(Aviso("Não achei texto nesta tela."), controle().also { it.tocouNoBotao() }.estado.value)
         assertEquals(Aviso("Não achei inglês nem português nesta tela."), controle(texto("Netflix", 100), texto("El conductor llegó tarde al almacén", 200)).also { it.tocouNoBotao() }.estado.value)

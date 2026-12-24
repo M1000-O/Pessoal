@@ -38,6 +38,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -55,7 +56,7 @@ class ServicoDeTela : AccessibilityService() {
 
     public override fun onServiceConnected() {
         desligar()
-        ligado = BotaoNaTela(this)
+        ligado = BotaoNaTela(this).also { pecas.botaoNaTela = it }
     }
 
     override fun onAccessibilityEvent(evento: AccessibilityEvent) { ligado?.aconteceu(evento) }
@@ -77,7 +78,7 @@ class ServicoDeTela : AccessibilityService() {
     }
 
     private fun desligar() {
-        ligado?.desligar()
+        ligado?.let { if (pecas.botaoNaTela === it) pecas.botaoNaTela = null; it.desligar() }
         ligado = null
     }
 }
@@ -104,7 +105,7 @@ class BotaoNaTela(private val servico: AccessibilityService) {
     private val camada = JanelaPorCima(contexto, janelas, controle::voltar) { Conteudo() }
     private val bolha = Bolha(contexto, janelas, object : Bolha.AoUsar {
         override fun tocar() = controle.tocouNoBotao()
-        override fun segurar() { abrir(servico, Intent(servico, AtividadePrincipal::class.java)) }
+        override fun segurar() { abrir(servico, PainelEscrever.pedido(servico)) }
         override fun esconder() = this@BotaoNaTela.esconder()
         override fun mudarDeLugar(x: Float, y: Float) = pecas.preferencias.mudar { it.copy(bolhaX = x, bolhaY = y) }
     })
@@ -129,19 +130,20 @@ class BotaoNaTela(private val servico: AccessibilityService) {
         camada.por(medidas.semBotoes)
         escopo.launch {
             combine(controle.estado, pecas.preferencias.ajustes, pecas.semBotao, bloqueado, pedindoMicrofone) { estado, ajustes, semBotao, bloqueado, pedindo ->
-                when {
+                val frente = when {
                     estado == Parado -> if (ajustes.botaoVisivel && !semBotao && !bloqueado) Frente.BOTAO else Frente.NADA
                     estado == Fotografando || pedindo -> Frente.NADA
                     else -> Frente.TRADUCAO
                 }
-            }.distinctUntilChanged().collect(::porNaFrente)
+                frente to ajustes.botao
+            }.distinctUntilChanged().collect { (frente, _) -> porNaFrente(frente) }
         }
     }
 
     private fun porNaFrente(nova: Frente) {
         frente = nova
         val a = pecas.preferencias.ajustes.value
-        if (nova == Frente.BOTAO) bolha.mostrar(medidas.livre, a.bolhaX, a.bolhaY) else bolha.sumir()
+        if (nova == Frente.BOTAO) bolha.mostrar(medidas.livre, a.bolhaX, a.bolhaY, a.botao) else bolha.sumir()
         camada.mostrar(nova == Frente.TRADUCAO)
         escutar(if (controle.estado.value == Parado) 0 else AVISOS_DOS_APPS)
         guardarTela(controle.estado.value != Parado)
@@ -170,13 +172,23 @@ class BotaoNaTela(private val servico: AccessibilityService) {
         val ajustes by pecas.preferencias.ajustes.collectAsStateWithLifecycle()
         Tema {
             CamadaDeTraducao(
-                controle, medidas.livre, bolha.lugar(medidas.livre, ajustes.bolhaX, ajustes.bolhaY), ::abrirNoDicionario,
+                controle, medidas.livre, bolha.lugar(medidas.livre, ajustes.bolhaX, ajustes.bolhaY, ajustes.botao), ::abrirNoDicionario,
                 // As posições contam a partir do canto da tela, e a janela pode começar depois dos botões do Android.
                 Modifier.layout { peca, limites ->
                     val p = peca.measure(Constraints.fixed(medidas.tela.largura, medidas.tela.altura))
                     layout(limites.maxWidth, limites.maxHeight) { p.place(-medidas.semBotoes.esquerda, -medidas.semBotoes.topo) }
                 },
             )
+        }
+    }
+
+    /** Chamado do painel rápido: fecha o painel e traduz o que estava embaixo dele. */
+    fun traduzirPorBaixoDoPainel() {
+        if (Build.VERSION.SDK_INT >= 31) servico.performGlobalAction(AccessibilityService.GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE)
+        else @Suppress("DEPRECATION") servico.sendBroadcast(Intent(Intent.ACTION_CLOSE_SYSTEM_DIALOGS))
+        escopo.launch {
+            delay(PAINEL_FECHANDO)
+            controle.comecar()
         }
     }
 
@@ -232,6 +244,7 @@ class BotaoNaTela(private val servico: AccessibilityService) {
 
     private companion object {
         const val QUADROS = 3
+        const val PAINEL_FECHANDO = 600L
         const val AVISOS_DOS_APPS = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED or AccessibilityEvent.TYPE_VIEW_SCROLLED or AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED
         /** O que não pode ficar escondido embaixo da tradução. */
         val CHAMADOS = setOf(Notification.CATEGORY_CALL, Notification.CATEGORY_ALARM)

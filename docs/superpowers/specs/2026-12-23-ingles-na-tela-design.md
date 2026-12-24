@@ -19,7 +19,10 @@ O que o dono pediu:
 - foco em Android;
 - só recursos gratuitos;
 - o máximo de bases gratuitas de vocabulário, tudo compactado dentro do app,
-  com a maior precisão possível.
+  com a maior precisão possível;
+- diminuir a letra do app dentro dele;
+- "a sobreposição deve ser pequena": nada de cartão ou botão grande por cima dos
+  outros apps.
 
 ## Metas
 
@@ -125,15 +128,20 @@ define a ordem em que aparece. As fontes e licenças ficam em uma tela do app.
   formas e expressões.
 - **Treinar:** treino do dia, palavras novas por nível, treino de fala e lista de
   salvos.
-- **Ajustes:** botão flutuante, sotaque, velocidade, nível, privacidade, cópia de
-  segurança e fontes.
+- **Ajustes:** tamanho da letra, botão flutuante e o tamanho dele, sotaque,
+  velocidade, nível, privacidade, cópia de segurança e fontes.
 - **Botão flutuante:** um toque lê a tela no último modo usado; segurar abre
-  "Escrever em inglês"; arrastar muda de lugar. Uma barra pequena troca o modo:
+  "Escrever em inglês"; arrastar muda de lugar. Dois ícones na coluna do botão
+  trocam o modo:
   - **Tela inteira:** a tradução aparece por cima; tocar em um trecho abre o cartão.
   - **Palavra:** a tela original continua visível e cada palavra pode ser tocada. O
     cartão mostra só aquela palavra: significado, pronúncia, ouvir e salvar. O
     primeiro significado é o que combina com a frase onde ela está; se a palavra faz
     parte de uma expressão, a expressão aparece junto.
+- **Sobreposição pequena:** o botão tem 40 dp (80% a 140% em Ajustes). O cartão abre
+  colado no texto tocado, só com o inglês, a pronúncia, o português e uma linha de
+  ícones; o resto fica em "mais". Ele não cobre o texto tocado nem o botão e nunca
+  passa de metade da tela. O painel de escrever é uma linha que cresce com o texto.
 - **Palavra tocável dentro do app:** nas frases, exemplos e resultados, tocar em uma
   palavra abre o mesmo cartão.
 - **Outros atalhos:** "Traduzir" no menu de texto selecionado, compartilhar texto

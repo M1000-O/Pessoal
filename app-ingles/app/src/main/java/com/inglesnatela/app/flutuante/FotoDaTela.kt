@@ -64,23 +64,28 @@ class FotoDaTela(val imagem: Bitmap) {
         return p.count { diferenca(it, fundo) > MESMA_COR } <= p.size * folga
     }
 
-    /** Até onde um texto pode crescer, dentro de [limite], sem passar por cima de nada que esteja desenhado. */
-    fun folga(area: Area, limite: Area): Area {
+    /**
+     * Até onde um texto pode crescer, dentro de [limite], sem passar por cima de nada que esteja desenhado.
+     * [rente] é até onde ainda pode haver tinta do próprio texto: a leitura da imagem corta a beirada das letras.
+     */
+    fun folga(area: Area, limite: Area, rente: Int = 0): Area {
         val dentro = limite.cruzada(tudo)
         val base = area.cruzada(dentro)
         if (base.tamanho == 0L) return area
         val fundo = fundo(area)
         // Um passo de dois em dois pontos: uma borda de um ponto só ainda aparece na conta da faixa.
-        fun andar(de: Int, ate: Int, faixa: (Int, Int) -> Area): Int {
+        fun andar(beirada: Int, ate: Int, faixa: (Int, Int) -> Area): Int {
             val passagem = Passagem(fundo)
-            var x = de
-            val passo = if (ate > de) PASSO else -PASSO
+            val passo = if (ate > beirada) PASSO else -PASSO
+            val inicio = if (passo > 0) min(beirada + rente, ate) else max(beirada - rente, ate)
+            var x = inicio
             while (x != ate) {
                 val y = if (passo > 0) min(x + passo, ate) else max(x + passo, ate)
                 if (!passagem.livre(faixa(min(x, y), max(x, y)))) break
                 x = y
             }
-            return x
+            // O que está encostado logo depois não é tinta do texto, é outra coisa.
+            return if (x == inicio) beirada else x
         }
         val direita = andar(base.direita, dentro.direita) { a, b -> Area(a, base.topo, b, base.base) }
         val esquerda = andar(base.esquerda, dentro.esquerda) { a, b -> Area(a, base.topo, b, base.base) }

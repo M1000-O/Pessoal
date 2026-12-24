@@ -79,6 +79,16 @@ class BolhaTest {
         assertEquals("o x some junto", null, b.lixo)
     }
 
+    @Test fun `e pequena e muda para o tamanho escolhido sem sair do lugar`() {
+        val b = bolha()
+        val d = contexto.resources.displayMetrics.density
+        assertEquals(40 * d, b.area.largura.toFloat(), 1f)
+        b.mostrar(livre, 1f, 0.4f, tamanho = 1.4f)
+        assertEquals(56 * d, b.area.largura.toFloat(), 1f)
+        assertEquals("continua encostada na borda", livre.direita - 4 * d, b.area.direita.toFloat(), 1f)
+        assertEquals(b.area, b.lugar(livre, 1f, 0.4f, tamanho = 1.4f))
+    }
+
     @Test fun `depois que o celular gira ela continua na tela`() {
         val b = bolha()
         val deitada = Area(0, 60, 1900, 1000)

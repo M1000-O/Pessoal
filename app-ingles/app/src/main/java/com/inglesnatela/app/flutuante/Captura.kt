@@ -8,6 +8,7 @@ import android.os.SystemClock
 import android.util.Log
 import android.view.Display
 import androidx.annotation.RequiresApi
+import com.inglesnatela.app.R
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -22,7 +23,7 @@ import kotlin.coroutines.resume
 class Captura(private val servico: AccessibilityService, private val lerImagem: LerImagem) {
     /** [sairDaFrente] tira o botão da foto; [fotografei] avisa que ela já foi tirada. */
     suspend fun ler(tela: Area, sairDaFrente: suspend () -> Unit, fotografei: () -> Unit): Leitura = coroutineScope {
-        val prazo = SystemClock.elapsedRealtime() + TEMPO_DOS_APPS
+        val prazo = SystemClock.elapsedRealtime() + TEMPO_DOS_APPS * servico.resources.getInteger(R.integer.lentidao)
         val lido = async(Dispatchers.Default) { lerJanelas(servico.windows.comoJanelas(), tela) { isActive && SystemClock.elapsedRealtime() < prazo } }
         sairDaFrente()
         // Antes do Android 11 não há foto: vale só o que os apps informam.
@@ -47,7 +48,7 @@ class Captura(private val servico: AccessibilityService, private val lerImagem: 
             var erro = 0
             val resultado = suspendCancellableCoroutine<ScreenshotResult?> { espera ->
                 servico.takeScreenshot(Display.DEFAULT_DISPLAY, servico.mainExecutor, object : AccessibilityService.TakeScreenshotCallback {
-                    override fun onSuccess(foto: ScreenshotResult) = espera.resume(foto) { _, sobra, _ -> sobra?.hardwareBuffer?.close() }
+                    override fun onSuccess(foto: ScreenshotResult) = espera.resume(foto) { _, sobra, _ -> sobra.hardwareBuffer.close() }
                     override fun onFailure(codigo: Int) { erro = codigo; espera.resume(null) }
                 })
             }

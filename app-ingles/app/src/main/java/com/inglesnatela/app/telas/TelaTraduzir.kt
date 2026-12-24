@@ -23,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -38,13 +39,15 @@ import com.inglesnatela.app.voz.EventoDeFala
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** O que está na tela Traduzir. Fica fora dela para não se perder quando o celular gira. */
+/** O que está na tela Traduzir. Fica fora dela para não se perder quando o celular gira. [senao] é a língua de um texto que não dá pista nenhuma. */
 @Stable
-class ModeloDeTraducao(private val pecas: Pecas, private val escopo: CoroutineScope, private val espera: Long = 300) {
+class ModeloDeTraducao(private val pecas: Pecas, private val escopo: CoroutineScope, private val senao: Lingua = Lingua.EN) {
     var texto by mutableStateOf("")
         private set
     var de by mutableStateOf(Lingua.EN)
@@ -63,12 +66,21 @@ class ModeloDeTraducao(private val pecas: Pecas, private val escopo: CoroutineSc
     private var tarefa: Job? = null
     private var escuta: Job? = null
 
-    fun escrever(novo: String, lingua: Lingua? = null) {
+    /** [espera] dá tempo de a pessoa digitar a próxima letra, em milésimos de segundo. */
+    fun escrever(novo: String, lingua: Lingua? = null, espera: Long = if (lingua == null) 300 else 0) {
         texto = novo
         erroDeFala = null
         if (novo.isBlank() || lingua != null) escolhida = lingua
-        traduzir(if (lingua == null) espera else 0)
+        traduzir(espera)
     }
+
+    /** A tradução do que está escrito agora; espera por ela se a pessoa acabou de mexer no texto. */
+    suspend fun terminada(): FraseTraduzida {
+        if (emDia() == null) traduzir(0)
+        return snapshotFlow(::emDia).filterNotNull().first()
+    }
+
+    private fun emDia() = frase?.takeIf { !traduzindo && it.recebida == texto.trim() }
 
     fun inverter() {
         de = de.oposta
@@ -88,7 +100,7 @@ class ModeloDeTraducao(private val pecas: Pecas, private val escopo: CoroutineSc
             delay(espera)
             traduzindo = true
             val cerebro = pecas.cerebro()
-            val lingua = escolhida ?: withContext(pecas.fundo) { cerebro.detector.entreInglesEPortugues(pedido, senao = Lingua.EN) }
+            val lingua = escolhida ?: withContext(pecas.fundo) { cerebro.detector.entreInglesEPortugues(pedido, senao) }
             de = lingua
             frase = withContext(pecas.fundo) {
                 cerebro.tradutor.inteiro(pedido, lingua, continuar = { isActive }) { parcial -> escopo.launch { if (isActive && texto == pedido && traduzindo) frase = parcial.emFrase() } }.emFrase()

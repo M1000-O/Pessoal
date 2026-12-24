@@ -46,6 +46,34 @@
             </intent-filter>
             <meta-data android:name="android.accessibilityservice" android:resource="@xml/servico_de_tela" />
         </service>
+        <service
+            android:name=".flutuante.AtalhoNoPainelRapido"
+            android:exported="true"
+            android:icon="@drawable/ic_traduzir"
+            android:label="@string/atalho"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <activity
+            android:name=".flutuante.PainelEscrever"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@style/Invisivel"
+            android:windowSoftInputMode="stateVisible|adjustResize">
+            <intent-filter android:label="@string/traduzir_no_app">
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".flutuante.AtividadeDoMicrofone"
             android:excludeFromRecents="true"

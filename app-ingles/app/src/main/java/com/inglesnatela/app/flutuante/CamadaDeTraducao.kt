@@ -5,11 +5,11 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
@@ -25,6 +25,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -41,6 +42,7 @@ import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -49,25 +51,24 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.inglesnatela.app.R
 import com.inglesnatela.app.dados.ModoDoBotao
 import com.inglesnatela.app.nucleo.Lingua
-import com.inglesnatela.app.telas.ComLetraAte
 import com.inglesnatela.app.telas.Cores
 import com.inglesnatela.app.telas.Icone
 import com.inglesnatela.app.telas.cor
 import com.inglesnatela.app.telas.nome
 import kotlinx.coroutines.delay
 import kotlin.math.max
+import kotlin.math.min
 
 /**
  * O que aparece por cima dos outros apps depois do toque no botão. A tela fica parada na foto, para a tradução
@@ -81,22 +82,19 @@ fun CamadaDeTraducao(controle: ControleDaTela, livre: Area, bolha: Area, aoAbrir
             Parado, Fotografando -> Unit
             Lendo -> {
                 Box(Modifier.fillMaxSize().pointerInput(Unit) { tocarOuArrastar({}, controle::fechar) })
-                Recado("Lendo a tela…", livre)
-                Fecho(bolha, trabalhando = true, controle::fechar)
+                Fecho(bolha, "Lendo a tela", controle::fechar)
             }
             is Aviso -> {
                 Box(Modifier.fillMaxSize().pointerInput(Unit) { tocarOuArrastar({ controle.fechar() }, controle::fechar) })
                 Recado(e.texto, livre)
-                Fecho(bolha, trabalhando = false, controle::fechar)
+                Fecho(bolha, null, controle::fechar)
                 LaunchedEffect(e) { delay(TEMPO_DO_AVISO); controle.fechar() }
             }
             is Mostrando -> {
                 TelaParada(e, controle)
-                Fecho(bolha, e.traduzindo, controle::fechar)
-                when (val cartao = e.cartao) {
-                    null -> Barra(e, livre, bolha, controle)
-                    else -> CartaoFlutuante(cartao, livre, controle, aoAbrirNoDicionario)
-                }
+                Fecho(bolha, if (e.traduzindo) "Traduzindo" else null, controle::fechar)
+                Modos(e, livre, bolha, controle)
+                e.cartao?.let { CartaoFlutuante(it, livre.semColuna(bolha), controle, aoAbrirNoDicionario) }
             }
         }
     }
@@ -143,10 +141,10 @@ private fun Traduzida(c: CaixaTraduzida, aberta: Boolean, controle: ControleDaTe
         onClick("ver a frase") { c.encaixe.area.let { controle.tocou(it.meioX, it.meioY, 0) }; true }
     },
 ) {
-    // Um fio a mais em volta esconde a beirada das letras de baixo.
+    // Um fio a mais em volta esconde o meio-tom das letras de baixo.
     val sobra = 1.dp.toPx()
-    val canto = Offset(-sobra, -sobra)
-    val inteira = Size(size.width + sobra * 2, size.height + sobra * 2)
+    val canto = Offset(c.fundo.esquerda - c.encaixe.area.esquerda - sobra, c.fundo.topo - c.encaixe.area.topo - sobra)
+    val inteira = Size(c.fundo.largura + sobra * 2, c.fundo.altura + sobra * 2)
     drawRoundRect(Color(c.cores.fundo), canto, inteira, CornerRadius(sobra * 2))
     // Uma linha só, ou um texto centrado, fica no meio da altura; um parágrafo começa no alto, como o original.
     val desce = if (c.encaixe.lado == Lado.MEIO || c.letras.lineCount == 1) max(0f, (size.height - c.letras.height) / 2) else 0f
@@ -173,63 +171,58 @@ private fun DrawScope.traco(a: Area, cor: Color) {
     drawLine(cor, Offset(a.esquerda.toFloat(), y), Offset(a.direita.toFloat(), y), grosso)
 }
 
-/** O ✕ aparece onde a pessoa acabou de tocar: o mesmo lugar abre e fecha. */
+/** Toda a sobreposição cabe na coluna do botão: o resto da tela fica para o app de baixo. */
+private fun Area.semColuna(bolha: Area) = if (bolha.meioX > meioX) copy(direita = bolha.esquerda) else copy(esquerda = bolha.direita)
+
+/** Quanto do botão o desenho dentro dele ocupa. */
+private const val MIOLO = 0.46f
+
+/** O ✕ aparece onde a pessoa acabou de tocar: o mesmo lugar abre e fecha. [fazendo] diz o que ainda está em andamento. */
 @Composable
-private fun Fecho(bolha: Area, trabalhando: Boolean, aoFechar: () -> Unit) =
-    Surface(aoFechar, Modifier.em(bolha).semantics { contentDescription = "Fechar a tradução"; role = Role.Button }, shape = CircleShape, color = Cores.Superficie, contentColor = Cores.Texto, border = BorderStroke(1.dp, Cores.Linha), shadowElevation = 6.dp) {
+private fun Fecho(bolha: Area, fazendo: String?, aoFechar: () -> Unit) =
+    Surface(
+        aoFechar, Modifier.em(bolha).semantics { contentDescription = "Fechar a tradução"; role = Role.Button; if (fazendo != null) { stateDescription = fazendo; liveRegion = LiveRegionMode.Polite } },
+        shape = CircleShape, color = Cores.Superficie, contentColor = Cores.Texto, border = BorderStroke(1.dp, Cores.Linha), shadowElevation = 4.dp,
+    ) {
         Box(Modifier.fillMaxSize(), Alignment.Center) {
-            Icone(R.drawable.ic_fechar, null, tamanho = 24.dp)
-            if (trabalhando) CircularProgressIndicator(Modifier.fillMaxSize().padding(2.dp), color = Cores.Portugues, strokeWidth = 3.dp)
+            Icone(R.drawable.ic_fechar, null, tamanho = bolha.miolo())
+            if (fazendo != null) CircularProgressIndicator(Modifier.fillMaxSize().padding(1.5.dp), color = Cores.Portugues, strokeWidth = 2.5.dp)
         }
     }
 
 @Composable
-private fun Recado(texto: String, livre: Area) = Box(Modifier.em(livre).padding(24.dp), Alignment.BottomCenter) {
-    Surface(Modifier.widthIn(max = 420.dp).semantics { liveRegion = LiveRegionMode.Polite }, shape = RoundedCornerShape(24.dp), color = Cores.Superficie, contentColor = Cores.Texto, border = BorderStroke(1.dp, Cores.Linha), shadowElevation = 6.dp) {
-        Text(texto, Modifier.padding(horizontal = 20.dp, vertical = 14.dp), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+private fun Area.miolo() = with(LocalDensity.current) { (largura * MIOLO).toDp() }
+
+@Composable
+private fun Recado(texto: String, livre: Area) = Box(Modifier.em(livre).padding(12.dp), Alignment.BottomCenter) {
+    Surface(Modifier.widthIn(max = 340.dp).semantics { liveRegion = LiveRegionMode.Polite }, shape = RoundedCornerShape(18.dp), color = Cores.Superficie, contentColor = Cores.Texto, border = BorderStroke(1.dp, Cores.Linha), shadowElevation = 4.dp) {
+        Text(texto, Modifier.padding(horizontal = 14.dp, vertical = 9.dp), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
     }
 }
 
-/** Traduzir a tela inteira ou uma palavra por vez, e para que lado. Fica na ponta da tela que tem menos texto. */
+/** Traduzir a tela inteira ou uma palavra por vez, e para que lado: ícones colados no ✕, embaixo ou em cima dele. */
 @Composable
-private fun Barra(e: Mostrando, livre: Area, bolha: Area, controle: ControleDaTela) {
-    val tamanho = with(LocalDensity.current) { 290.dp.roundToPx() to 72.dp.roundToPx() }
-    val embaixo = remember(e.leitura, livre, bolha) {
-        val (largura, altura) = tamanho
-        fun tampado(topo: Int) = Area(livre.meioX - largura / 2, topo, livre.meioX + largura / 2, topo + altura).let { b -> e.leitura.textos.sumOf { b.cruzada(it.area).tamanho } + b.cruzada(bolha).tamanho * 4 }
-        tampado(livre.base - altura) <= tampado(livre.topo)
-    }
-    Box(Modifier.em(livre).padding(10.dp), if (embaixo) Alignment.BottomCenter else Alignment.TopCenter) {
-        Surface(shape = RoundedCornerShape(26.dp), color = Cores.Superficie, contentColor = Cores.Texto, border = BorderStroke(1.dp, Cores.Linha), shadowElevation = 6.dp) {
-            ComLetraAte(1.2f) {
-                Row(Modifier.padding(4.dp), Arrangement.spacedBy(2.dp), Alignment.CenterVertically) {
-                    Modo("Tela", R.drawable.ic_tela, e.modo == ModoDoBotao.TELA_INTEIRA) { controle.trocarModo(ModoDoBotao.TELA_INTEIRA) }
-                    Modo("Palavra", R.drawable.ic_palavra, e.modo == ModoDoBotao.PALAVRA) { controle.trocarModo(ModoDoBotao.PALAVRA) }
-                    if (e.podeInverter && e.modo == ModoDoBotao.TELA_INTEIRA) Sentido(e.de, controle::inverter)
-                }
+private fun Modos(e: Mostrando, livre: Area, bolha: Area, controle: ControleDaTela) {
+    val vira = e.podeInverter && e.modo == ModoDoBotao.TELA_INTEIRA
+    val vao = with(LocalDensity.current) { 4.dp.roundToPx() }
+    val pedida = bolha.altura * (if (vira) 27 else 18) / 10
+    val abaixo = livre.base - bolha.base - vao
+    val acima = bolha.topo - livre.topo - vao
+    val altura = min(pedida, max(abaixo, acima))
+    val topo = if (abaixo >= pedida || abaixo >= acima) bolha.base + vao else bolha.topo - vao - altura
+    Surface(Modifier.em(bolha.copy(topo = topo, base = topo + altura)).testTag("modos"), shape = CircleShape, color = Cores.Superficie, contentColor = Cores.Texto, border = BorderStroke(1.dp, Cores.Linha), shadowElevation = 4.dp) {
+        Column(Modifier.padding(2.dp)) {
+            Modo("Traduzir a tela toda", R.drawable.ic_tela, e.modo == ModoDoBotao.TELA_INTEIRA, bolha.miolo()) { controle.trocarModo(ModoDoBotao.TELA_INTEIRA) }
+            Modo("Traduzir uma palavra por vez", R.drawable.ic_palavra, e.modo == ModoDoBotao.PALAVRA, bolha.miolo()) { controle.trocarModo(ModoDoBotao.PALAVRA) }
+            if (vira) Box(Modifier.weight(1f).fillMaxWidth().clip(CircleShape).clickable(role = Role.Button, onClick = controle::inverter).semantics { contentDescription = "Traduzir o ${e.de.oposta.nome} desta tela" }, Alignment.Center) {
+                Icone(R.drawable.ic_trocar, null, cor = e.de.oposta.cor, tamanho = bolha.miolo())
             }
         }
     }
 }
 
 @Composable
-private fun Modo(nome: String, desenho: Int, escolhido: Boolean, aoTocar: () -> Unit) =
-    Surface(aoTocar, Modifier.semantics { selected = escolhido; role = Role.Tab }, shape = RoundedCornerShape(22.dp), color = if (escolhido) Cores.Elevada else Color.Transparent) {
-        Row(Modifier.heightIn(min = 44.dp).padding(horizontal = 12.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-            Icone(desenho, null, cor = if (escolhido) Cores.Portugues else Cores.Apagado, tamanho = 18.dp)
-            Text(nome, color = if (escolhido) Cores.Texto else Cores.Apagado, style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false)
-        }
+private fun ColumnScope.Modo(nome: String, desenho: Int, escolhido: Boolean, tamanho: Dp, aoTocar: () -> Unit) =
+    Surface(aoTocar, Modifier.weight(1f).fillMaxWidth().semantics { contentDescription = nome; selected = escolhido; role = Role.Tab }, shape = CircleShape, color = if (escolhido) Cores.Elevada else Color.Transparent) {
+        Box(contentAlignment = Alignment.Center) { Icone(desenho, null, cor = if (escolhido) Cores.Portugues else Cores.Apagado, tamanho = tamanho) }
     }
-
-/** "EN → PT"; tocar traduz a outra língua que também está na tela. */
-@Composable
-private fun Sentido(de: Lingua, aoTocar: () -> Unit) = Box(
-    Modifier.clickable(role = Role.Button, onClick = aoTocar).semantics(mergeDescendants = true) { contentDescription = "Traduzir o ${de.oposta.nome} desta tela" }.heightIn(min = 44.dp).padding(horizontal = 12.dp),
-    Alignment.Center,
-) {
-    Text(buildAnnotatedString {
-        withStyle(SpanStyle(color = de.cor)) { append(if (de == Lingua.EN) "EN" else "PT") }
-        withStyle(SpanStyle(color = Cores.Apagado)) { append(" → ") }
-        withStyle(SpanStyle(color = de.oposta.cor)) { append(if (de == Lingua.EN) "PT" else "EN") }
-    }, style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false)
-}

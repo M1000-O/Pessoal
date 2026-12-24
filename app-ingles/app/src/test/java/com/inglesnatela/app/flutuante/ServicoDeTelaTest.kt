@@ -174,6 +174,22 @@ class ServicoDeTelaTest {
         assertEquals("fecha a tradução", null, camada)
     }
 
+    @Test fun `segurar o botao abre o painel de escrever em ingles`() {
+        botao!!.performLongClick()
+        assertEquals(PainelEscrever::class.java.name, shadowOf(app).nextStartedActivity.component?.className)
+    }
+
+    @Test fun `o atalho do painel rapido fecha o painel e traduz o que esta embaixo dele`() {
+        Robolectric.setupService(AtalhoNoPainelRapido::class.java).onClick()
+        assertEquals(listOf(AccessibilityService.GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE), shadowOf(servico).globalActionsPerformed)
+        esperar()
+        assertEquals("o painel ainda está fechando", null, camada)
+        esperar(1_000)
+        tela.esperar("O motorista chegou tarde.")
+        servico.onUnbind(null)
+        assertEquals("desligado na Acessibilidade", null, pecas.botaoNaTela)
+    }
+
     @Test fun `ver no dicionario abre o app na palavra`() {
         pecas.preferencias.mudar { it.copy(modo = com.inglesnatela.app.dados.ModoDoBotao.PALAVRA, boasVindasVistas = true) }
         botao!!.performClick()

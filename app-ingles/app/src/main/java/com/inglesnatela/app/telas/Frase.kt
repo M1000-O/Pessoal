@@ -2,6 +2,7 @@ package com.inglesnatela.app.telas
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,8 +13,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,7 +44,10 @@ val LocalPecas = staticCompositionLocalOf<Pecas> { error("Falta LocalPecas em vo
 data class Toque(val texto: String, val posicao: Int, val lingua: Lingua)
 
 /** Um texto traduzido do jeito que o cartão mostra: inglês e português nos seus lugares, em qualquer sentido. */
-data class FraseTraduzida(val en: String, val pt: String, val de: Lingua, val origem: Origem, val expressoes: List<ExpressaoAchada>, val outras: List<String>)
+data class FraseTraduzida(val en: String, val pt: String, val de: Lingua, val origem: Origem, val expressoes: List<ExpressaoAchada>, val outras: List<String>) {
+    val recebida get() = if (de == Lingua.EN) en else pt
+    val traduzida get() = if (de == Lingua.EN) pt else en
+}
 
 fun Traducao.emFrase() = FraseTraduzida(
     en = if (de == Lingua.EN) original.trim() else traduzido.trim(), pt = if (de == Lingua.EN) traduzido.trim() else original.trim(), de = de, origem = origem, expressoes = expressoes, outras = outras,
@@ -74,27 +80,53 @@ fun RowScope.Acao(desenho: Int, nome: String, aoTocar: () -> Unit, cor: Color = 
         }
     }
 
+private class AcaoDoIngles(val desenho: Int, val nome: String, val cor: Color, val descricao: String = nome, val ativa: Boolean = true, val fazer: () -> Unit)
+
 /** Ouvir, ouvir devagar, repetir em voz alta e salvar: o que se faz com qualquer texto em inglês. */
 @Composable
-fun AcoesDoIngles(ingles: String, pratica: PraticaDeFala, salvo: Boolean, aoSalvar: (() -> Unit)?, modifier: Modifier = Modifier, nomeAoSalvar: String = "") {
+private fun acoes(ingles: String, pratica: PraticaDeFala, salvo: Boolean, aoSalvar: (() -> Unit)?, nomeAoSalvar: String): List<AcaoDoIngles> {
     val pecas = LocalPecas.current
     val lendo by pecas.leitor.lendo.collectAsStateWithLifecycle()
     val voz by pecas.leitor.estado.collectAsStateWithLifecycle()
     val este = lendo?.takeIf { it.texto == ingles }
+    val temVoz = voz == EstadoDaVoz.PRONTA || voz == EstadoDaVoz.CARREGANDO
     fun ler(devagar: Boolean) = if (este?.devagar == devagar) pecas.leitor.parar() else pecas.leitor.falar(ingles, Lingua.EN, devagar)
-    Column(modifier, Arrangement.spacedBy(8.dp)) {
-        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
-            val temVoz = voz == EstadoDaVoz.PRONTA || voz == EstadoDaVoz.CARREGANDO
-            val lendoNormal = este?.devagar == false
-            val lendoDevagar = este?.devagar == true
-            Acao(if (lendoNormal) R.drawable.ic_parar else R.drawable.ic_ouvir, if (lendoNormal) "Parar" else "Ouvir", { ler(false) }, Cores.Ingles, ativo = temVoz)
-            Acao(if (lendoDevagar) R.drawable.ic_parar else R.drawable.ic_devagar, if (lendoDevagar) "Parar" else "Devagar", { ler(true) }, Cores.Ingles, ativo = temVoz)
-            if (pratica.disponivel) Acao(if (pratica.ouvindo) R.drawable.ic_parar else R.drawable.ic_falar, if (pratica.ouvindo) "Parar" else "Repetir", pratica::alternar, if (pratica.ouvindo) Cores.Erro else Cores.Som)
-            if (aoSalvar != null) {
-                val nome = if (salvo) "Salvo" else "Salvar"
-                Acao(if (salvo) R.drawable.ic_salvo else R.drawable.ic_salvar, nome, aoSalvar, if (salvo) Cores.Portugues else Cores.Texto, "$nome $nomeAoSalvar".trim())
-            }
+    return buildList {
+        for (devagar in listOf(false, true)) {
+            val lendoAssim = este?.devagar == devagar
+            add(AcaoDoIngles(if (lendoAssim) R.drawable.ic_parar else if (devagar) R.drawable.ic_devagar else R.drawable.ic_ouvir, if (lendoAssim) "Parar" else if (devagar) "Devagar" else "Ouvir", Cores.Ingles, ativa = temVoz) { ler(devagar) })
         }
-        if (voz == EstadoDaVoz.FALTA_VOZ || voz == EstadoDaVoz.SEM_MOTOR) FaltaVoz(voz)
+        if (pratica.disponivel) add(AcaoDoIngles(if (pratica.ouvindo) R.drawable.ic_parar else R.drawable.ic_repetir, if (pratica.ouvindo) "Parar" else "Repetir", if (pratica.ouvindo) Cores.Erro else Cores.Som, fazer = pratica::alternar))
+        if (aoSalvar != null) {
+            val nome = if (salvo) "Salvo" else "Salvar"
+            add(AcaoDoIngles(if (salvo) R.drawable.ic_salvo else R.drawable.ic_salvar, nome, if (salvo) Cores.Portugues else Cores.Texto, "$nome $nomeAoSalvar".trim(), fazer = aoSalvar))
+        }
     }
+}
+
+@Composable
+private fun AvisoDeVoz() {
+    val voz by LocalPecas.current.leitor.estado.collectAsStateWithLifecycle()
+    if (voz == EstadoDaVoz.FALTA_VOZ || voz == EstadoDaVoz.SEM_MOTOR) FaltaVoz(voz)
+}
+
+@Composable
+fun AcoesDoIngles(ingles: String, pratica: PraticaDeFala, salvo: Boolean, aoSalvar: (() -> Unit)?, modifier: Modifier = Modifier, nomeAoSalvar: String = "") = Column(modifier, Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
+        for (a in acoes(ingles, pratica, salvo, aoSalvar, nomeAoSalvar)) Acao(a.desenho, a.nome, a.fazer, a.cor, a.descricao, a.ativa)
+    }
+    AvisoDeVoz()
+}
+
+/** As mesmas ações em uma linha fina, só com os desenhos. [fim] fica na outra ponta dela. */
+@Composable
+fun AcoesCurtas(ingles: String, pratica: PraticaDeFala, salvo: Boolean, aoSalvar: (() -> Unit)?, modifier: Modifier = Modifier, nomeAoSalvar: String = "", fim: @Composable () -> Unit) = Column(modifier) {
+    var pediuVoz by remember(ingles) { mutableStateOf(false) }
+    // Com a letra grande ou o celular estreito, a ponta desce para a linha de baixo em vez de ser espremida.
+    FlowRow(Modifier.fillMaxWidth(), itemVerticalAlignment = Alignment.CenterVertically) {
+        Row { for (a in acoes(ingles, pratica, salvo, aoSalvar, nomeAoSalvar)) BotaoPequeno(a.desenho, a.descricao, if (a.ativa) a.fazer else ({ pediuVoz = true }), cor = if (a.ativa) a.cor else Cores.Apagado) }
+        Row(Modifier.weight(1f), Arrangement.End, Alignment.CenterVertically) { fim() }
+    }
+    // Falta espaço para avisar antes de a pessoa querer ouvir.
+    if (pediuVoz) AvisoDeVoz()
 }

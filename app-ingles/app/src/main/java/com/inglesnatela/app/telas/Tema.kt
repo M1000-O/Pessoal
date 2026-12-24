@@ -54,6 +54,10 @@ object Letras {
     val InglesLongo = TextStyle(fontFamily = Inter, fontWeight = FontWeight.Normal, fontSize = 17.sp, lineHeight = 27.sp)
     val Portugues = TextStyle(fontFamily = Inter, fontWeight = FontWeight.Medium, fontSize = 18.sp, lineHeight = 26.sp)
     val Som = TextStyle(fontFamily = Inter, fontWeight = FontWeight.Medium, fontSize = 15.sp, lineHeight = 22.sp)
+    /** Nos cartões por cima dos outros apps, que precisam ser pequenos. */
+    val PalavraCurta = TextStyle(fontFamily = Grotesk, fontWeight = FontWeight.SemiBold, fontSize = 19.sp, lineHeight = 25.sp)
+    val InglesCurto = TextStyle(fontFamily = Grotesk, fontWeight = FontWeight.Medium, fontSize = 15.5.sp, lineHeight = 21.sp)
+    val SomCurto = TextStyle(fontFamily = Inter, fontWeight = FontWeight.Medium, fontSize = 13.sp, lineHeight = 18.sp)
     val SomGrande = TextStyle(fontFamily = Inter, fontWeight = FontWeight.Medium, fontSize = 18.sp, lineHeight = 24.sp)
 }
 

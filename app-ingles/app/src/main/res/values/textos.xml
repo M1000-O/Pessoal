@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Inglês na Tela</string>
+    <string name="atalho">Traduzir a tela</string>
+    <string name="traduzir_no_app">Traduzir no Inglês na Tela</string>
     <string name="servico_resumo">Traduz a tela de qualquer app com um toque</string>
     <string name="servico_descricao">Mostra um botão por cima dos outros apps. Quando você toca nele, o Inglês na Tela lê o que está escrito na tela e mostra a tradução.\n\nEle só lê a tela nessa hora, não usa internet, e nada sai do seu celular.</string>
 </resources>

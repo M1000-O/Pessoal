@@ -32,15 +32,22 @@ import com.inglesnatela.app.nucleo.pronuncia.Sotaque
 import com.inglesnatela.app.nucleo.texto.separarFrases
 import kotlinx.coroutines.withContext
 
-private class Resposta(val tocada: PalavraTocada?)
+/** O que o dicionário achou; [tocada] é nula quando não há palavra naquele lugar. */
+class Resposta(val tocada: PalavraTocada?)
+
+/** Procura a palavra tocada; é nulo enquanto procura. */
+@Composable
+fun respostaDe(toque: Toque): Resposta? {
+    val pecas = LocalPecas.current
+    val resposta by produceState<Resposta?>(null, toque) { value = withContext(pecas.fundo) { Resposta(pecas.cerebro().sentido.daPalavra(toque.texto, toque.posicao, toque.lingua)) } }
+    return resposta
+}
 
 /** O cartão de uma palavra só: o que ela quer dizer naquela frase, como se fala e os outros sentidos. */
 @Composable
 fun CartaoDePalavra(toque: Toque, aoAbrirNoDicionario: (palavra: String, lingua: Lingua) -> Unit, modifier: Modifier = Modifier) {
-    val pecas = LocalPecas.current
-    val resposta by produceState<Resposta?>(null, toque) { value = withContext(pecas.fundo) { Resposta(pecas.cerebro().sentido.daPalavra(toque.texto, toque.posicao, toque.lingua)) } }
+    val r = respostaDe(toque)
     Column(modifier, Arrangement.spacedBy(14.dp)) {
-        val r = resposta
         when {
             r == null -> Box(Modifier.fillMaxWidth().heightIn(min = 180.dp), Alignment.Center) { CircularProgressIndicator(color = Cores.Portugues) }
             r.tocada == null -> Explicacao("Toque em cima de uma palavra.")
@@ -51,11 +58,10 @@ fun CartaoDePalavra(toque: Toque, aoAbrirNoDicionario: (palavra: String, lingua:
 }
 
 /** Só a frase onde a palavra está, para guardar junto com ela. */
-private fun fraseEmVolta(toque: Toque): String? = separarFrases(toque.texto).firstOrNull { toque.posicao in it.inicio..it.fim }?.texto?.takeIf { ' ' in it.trim() }
+fun fraseEmVolta(toque: Toque): String? = separarFrases(toque.texto).firstOrNull { toque.posicao in it.inicio..it.fim }?.texto?.takeIf { ' ' in it.trim() }
 
 @Composable
 private fun ColumnScope.PalavraEmIngles(tocada: PalavraTocada, frase: String?, aoAbrirNoDicionario: (String, Lingua) -> Unit) {
-    val pecas = LocalPecas.current
     val principal = tocada.verbetes.firstOrNull()
     val escrita = principal?.escrita ?: tocada.palavra
     // No treino vale a palavra de dicionário, com a frase para lembrar de onde ela veio.
@@ -69,17 +75,24 @@ private fun ColumnScope.PalavraEmIngles(tocada: PalavraTocada, frase: String?, a
         if (tocada.naFrase != null && !tocada.naFrase.equals(significado, ignoreCase = true)) Explicacao("Na tradução: “${tocada.naFrase}”")
     }
     tocada.expressao?.let { CartaoDeExpressao(it.nome, it.sentido, it.exemplo) }
+    RestoDaPalavra(tocada, aoAbrirNoDicionario)
+}
 
+/** Os outros sentidos, um exemplo e como falar uma palavra em inglês. */
+@Composable
+fun ColumnScope.RestoDaPalavra(tocada: PalavraTocada, aoAbrirNoDicionario: (String, Lingua) -> Unit) {
+    val pecas = LocalPecas.current
+    val principal = tocada.verbetes.firstOrNull()
     val temOutros = tocada.verbetes.any { it.traducoes.isNotEmpty() }
     if (temOutros) {
         HorizontalDivider(color = Cores.Linha)
         for (v in tocada.verbetes.filter { it.traducoes.isNotEmpty() }) Significados(v, nome = v.palavra.takeIf { tocada.verbetes.size > 1 }, porClasse = 4)
     }
-    if (significado == null && !temOutros) Explicacao("“${tocada.palavra}” não está no dicionário. Pode ser um nome, uma marca ou um erro de escrita.")
+    if (tocada.significado == null && !temOutros) Explicacao("“${tocada.palavra}” não está no dicionário. Pode ser um nome, uma marca ou um erro de escrita.")
 
     val exemplo by produceState<Exemplo?>(null, principal) { value = principal?.let { v -> withContext(pecas.fundo) { pecas.cerebro().dicionario.exemplos(v).firstOrNull() } } }
     exemplo?.let { LinhaDeExemplo(it, null) }
-    ComoFalar(escrita)
+    ComoFalar(principal?.escrita ?: tocada.palavra)
     if (principal != null) BotaoVazado("Ver tudo no dicionário", { aoAbrirNoDicionario(principal.palavra, Lingua.EN) }, Modifier.fillMaxWidth(), R.drawable.ic_dicionario)
 }
 

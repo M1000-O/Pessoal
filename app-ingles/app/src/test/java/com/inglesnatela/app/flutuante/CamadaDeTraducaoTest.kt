@@ -14,6 +14,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsProperties
 import com.inglesnatela.app.Pecas
 import com.inglesnatela.app.PecasDeTeste
 import com.inglesnatela.app.dados.ModoDoBotao
@@ -22,6 +23,8 @@ import com.inglesnatela.app.telas.LocalPecas
 import com.inglesnatela.app.telas.Tema
 import com.inglesnatela.app.telas.esperar
 import com.inglesnatela.app.telas.tocarNaPalavra
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollTo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -46,7 +49,7 @@ class CamadaDeTraducaoTest {
     private lateinit var controle: ControleDaTela
     private lateinit var deBaixo: TelaDeMentira
     private val escopo = CoroutineScope(Dispatchers.Unconfined + Job())
-    private val bolha = Area(930, 900, 1067, 1037)
+    private var bolha = Area(964, 900, 1069, 1005)
     private var noDicionario: Pair<String, Lingua>? = null
 
     @Before fun montar() { pecas = PecasDeTeste.montar() }
@@ -74,7 +77,7 @@ class CamadaDeTraducaoTest {
         assertTrue("$lugar fora de $original", abs(lugar.center.x - original.meioX) < 12 && abs(lugar.center.y - original.meioY) < 12)
         tocar(palavra("driver"))
         tela.esperar("The driver must arrive 15 minutes early.")
-        tela.onNodeWithText("Ouvir").assertIsDisplayed()
+        tela.onNodeWithContentDescription("Ouvir").assertIsDisplayed()
         tela.onNodeWithContentDescription("Fechar o cartão").performClick()
         assertTrue(!existe("The driver must arrive 15 minutes early.") && existe("Aceitar carga"))
     }
@@ -99,18 +102,62 @@ class CamadaDeTraducaoTest {
         assertTrue("a tela continua em inglês", !existe("Aceitar carga"))
         tocar(palavra("driver"))
         tela.esperar("motorista")
-        tela.onNodeWithText("Ver tudo no dicionário").performClick()
+        assertTrue("o resto só aparece quando pedido", !existe("Ver tudo no dicionário"))
+        tela.onNodeWithText("mais").performClick()
+        tela.esperar("Ver tudo no dicionário")
+        tela.onNodeWithText("Ver tudo no dicionário").performScrollTo().performClick()
         assertEquals("driver" to Lingua.EN, noDicionario)
     }
 
-    @Test fun `a barra troca entre a tela inteira e uma palavra`() {
+    @Test fun `da para trocar entre a tela inteira e uma palavra`() {
         mostrar()
         tela.esperar("Aceitar carga")
-        tela.onNodeWithText("Palavra").performClick()
+        tela.onNodeWithContentDescription("Traduzir uma palavra por vez").performClick()
         assertTrue(!existe("Aceitar carga"))
         assertEquals(ModoDoBotao.PALAVRA, pecas.preferencias.ajustes.value.modo)
-        tela.onNodeWithText("Tela").performClick()
+        tela.onNodeWithContentDescription("Traduzir a tela toda").performClick()
         tela.esperar("Aceitar carga")
+    }
+
+    @Test fun `sem cartao aberto a sobreposicao e so uma coluna fina no lugar do botao`() {
+        mostrar(TelaDeMentira::conversa)
+        tela.esperar("Ei, você está atrasado?")
+        val x = tela.onNodeWithContentDescription("Fechar a tradução").fetchSemanticsNode().boundsInRoot
+        val modos = tela.onNodeWithTag("modos").fetchSemanticsNode().boundsInRoot
+        assertEquals("da largura do botão", x.width, modos.width, 1f)
+        assertEquals("na mesma coluna", x.left, modos.left, 1f)
+        assertTrue("logo embaixo: $x $modos", modos.top - x.bottom in 0f..20f)
+        assertTrue("três ícones em ${modos.height} px", modos.height <= x.height * 2.8f)
+    }
+
+    @Test fun `com o botao no pe da tela a coluna sobe`() {
+        bolha = Area(964, 2100, 1069, 2205)
+        mostrar()
+        val x = tela.onNodeWithContentDescription("Fechar a tradução").fetchSemanticsNode().boundsInRoot
+        val modos = tela.onNodeWithTag("modos").fetchSemanticsNode().boundsInRoot
+        assertTrue("logo em cima: $x $modos", x.top - modos.bottom in 0f..20f)
+    }
+
+    @Test fun `o cartao e pequeno e fica colado no que foi tocado`() {
+        fun altura(o: String) = with(tela.density) { tela.onNodeWithTag("cartao").fetchSemanticsNode().boundsInRoot.also { a -> assertTrue("$o: $a longe do toque", a.top - palavra("driver").base in 0f..60f) }.height.toDp().value }
+        mostrar()
+        tocar(palavra("driver"))
+        tela.esperar("The driver must arrive 15 minutes early.")
+        assertTrue("frase: ${altura("frase")} dp", altura("frase") <= 180f)
+        tela.onNodeWithContentDescription("Fechar o cartão").performClick()
+        tela.onNodeWithContentDescription("Traduzir uma palavra por vez").performClick()
+        tocar(palavra("driver"))
+        tela.esperar("motorista")
+        assertTrue("palavra: ${altura("palavra")} dp", altura("palavra") <= 130f)
+    }
+
+    @Test fun `mesmo aberto inteiro o cartao deixa metade da tela livre`() {
+        mostrar()
+        tocar(palavra("driver"))
+        tela.esperar("The driver must arrive 15 minutes early.")
+        tela.onNodeWithText("mais").performClick()
+        tela.waitForIdle()
+        assertTrue(tela.onNodeWithTag("cartao").fetchSemanticsNode().size.height <= deBaixo.altura / 2)
     }
 
     @Test fun `numa conversa nas duas linguas da para virar o sentido`() {
@@ -141,7 +188,7 @@ class CamadaDeTraducaoTest {
 
     @Test fun `enquanto le, da para desistir`() {
         mostrar(ler = { fotografei -> fotografei(); awaitCancellation() })
-        tela.onNodeWithText("Lendo a tela…").assertIsDisplayed()
+        assertTrue("quem usa o leitor de tela fica sabendo", tela.onNodeWithContentDescription("Fechar a tradução").fetchSemanticsNode().config[SemanticsProperties.StateDescription] == "Lendo a tela")
         tela.onNodeWithContentDescription("Fechar a tradução").performClick()
         assertEquals(Parado, controle.estado.value)
     }
@@ -156,20 +203,19 @@ class CamadaDeTraducaoTest {
     }
 
     @Test fun `o cartao nunca tampa o que foi tocado`() {
+        for (livre in listOf(Area(0, 60, 1000, 1900), Area(60, 40, 1900, 1000))) for (y in livre.topo + 20..livre.base - 100 step 60) for (x in livre.esquerda + 10..livre.direita - 130 step 150) {
+            val tocado = Area(x, y, x + 120, y + 60)
+            val lugar = lugarDoCartao(livre, tocado, folga = 20, largura = 700)
+            assertEquals("em $tocado", 0L, lugar.area.cruzada(tocado).tamanho)
+            assertEquals("fora da tela em $tocado: ${lugar.area}", 1f, livre.cobre(lugar.area))
+            assertEquals(700, lugar.area.largura)
+            assertTrue("sem altura em $tocado: ${lugar.area}", lugar.area.altura in livre.altura * 2 / 5..livre.altura / 2)
+            assertEquals("colado em $tocado", 20, if (lugar.embaixo) lugar.area.topo - tocado.base else tocado.topo - lugar.area.base)
+        }
         val livre = Area(0, 60, 1000, 1900)
-        for (y in 80..1800 step 120) {
-            val tocado = Area(300, y, 420, y + 60)
-            val lugar = lugarDoCartao(livre, tocado, folga = 20)
-            assertEquals("em $y", 0L, lugar.area.cruzada(tocado).tamanho)
-            assertTrue("baixo demais em $y: ${lugar.area}", lugar.area.altura >= livre.altura * 2 / 5)
-        }
-        val deitada = Area(60, 40, 1900, 1000)
-        for (x in 80..1700 step 120) {
-            val lugar = lugarDoCartao(deitada, Area(x, 500, x + 100, 560), folga = 20)
-            assertEquals("em $x", 0L, lugar.area.cruzada(Area(x, 500, x + 100, 560)).tamanho)
-            assertEquals("deitado sobra pouca altura: usa toda", deitada.altura, lugar.area.altura)
-        }
-        assertTrue("cabe dos dois lados: fica perto do dedo, embaixo", lugarDoCartao(livre, Area(300, 850, 420, 910), 20).embaixo)
+        assertTrue("cabe dos dois lados: embaixo, que a mão não cobre a frase", lugarDoCartao(livre, Area(300, 850, 420, 910), 20, 700).embaixo)
+        val inteiro = lugarDoCartao(livre, Area(20, 80, 980, 1880), 20, 700)
+        assertTrue("de um texto do tamanho da tela o cartão tampa um pedaço: ${inteiro.area}", livre.cobre(inteiro.area) == 1f && inteiro.area.altura >= livre.altura / 4)
     }
 
     @Test fun `o cartao usa a letra escolhida no app`() {

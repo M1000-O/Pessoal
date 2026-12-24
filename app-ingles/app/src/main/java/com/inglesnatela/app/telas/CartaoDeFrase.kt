@@ -45,11 +45,12 @@ private const val CABE_PALAVRA_POR_PALAVRA = 400
 
 /**
  * Uma frase nas duas línguas, com voz, pronúncia, treino de fala e salvar. O app usa na tela Traduzir e o
- * botão flutuante usa por cima dos outros apps.
+ * botão flutuante usa por cima dos outros apps. Sem [comPortugues] mostra só o inglês, para quando o português já está à vista.
  */
 @Composable
-fun CartaoDeFrase(frase: FraseTraduzida, aoTocar: (Toque) -> Unit, modifier: Modifier = Modifier, inglesPrimeiro: Boolean = true, origemDoSalvo: String = "traduzir") = Column(modifier, Arrangement.spacedBy(14.dp)) {
-    if (inglesPrimeiro) {
+fun CartaoDeFrase(frase: FraseTraduzida, aoTocar: (Toque) -> Unit, modifier: Modifier = Modifier, inglesPrimeiro: Boolean = true, comPortugues: Boolean = true, origemDoSalvo: String = "traduzir") = Column(modifier, Arrangement.spacedBy(14.dp)) {
+    if (!comPortugues) ParteEmIngles(frase, aoTocar, origemDoSalvo)
+    else if (inglesPrimeiro) {
         ParteEmIngles(frase, aoTocar, origemDoSalvo)
         HorizontalDivider(color = Cores.Linha)
         ParteEmPortugues(frase, aoTocar)
@@ -102,7 +103,7 @@ private fun CabecalhoDaLingua(lingua: Lingua, aoCopiar: () -> Unit) = Row(Modifi
 }
 
 @Composable
-private fun Expressoes(expressoes: List<ExpressaoAchada>) = Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+fun Expressoes(expressoes: List<ExpressaoAchada>) = Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
     for (e in expressoes.distinctBy { it.nome }) CartaoDeExpressao(e.nome, e.sentido, e.exemplo)
 }
 
@@ -136,7 +137,7 @@ private class Celula(val texto: String, val inicio: Int, val significado: String
 
 /** A frase inteira em colunas: a palavra em inglês, como se fala e o que quer dizer ali. */
 @Composable
-private fun PalavraPorPalavra(ingles: String, aoTocar: (Toque) -> Unit) {
+fun PalavraPorPalavra(ingles: String, aoTocar: (Toque) -> Unit) {
     val pecas = LocalPecas.current
     var aberto by rememberSaveable(ingles) { mutableStateOf(false) }
     Column {

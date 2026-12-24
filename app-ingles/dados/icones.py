@@ -9,11 +9,11 @@ import xml.etree.ElementTree as ET
 
 DESTINO = "app/src/main/res/drawable"
 ICONES = {
-    "ouvir": "volume-2", "devagar": "turtle", "falar": "mic", "copiar": "copy", "colar": "clipboard-paste", "salvar": "bookmark", "salvo": "bookmark-check", "traduzir": "languages",
+    "ouvir": "volume-2", "devagar": "turtle", "falar": "mic", "repetir": "speech", "copiar": "copy", "colar": "clipboard-paste", "salvar": "bookmark", "salvo": "bookmark-check", "traduzir": "languages",
     "dicionario": "book-open", "treinar": "dumbbell", "ajustes": "settings", "buscar": "search", "fechar": "x", "seguinte": "chevron-right", "abrir": "chevron-down",
     "trocar": "arrow-left-right", "parar": "square", "certo": "check", "sequencia": "flame", "comecar": "play", "apagar": "trash-2", "desfazer": "undo-2",
     "de_novo": "refresh-cw", "expressao": "sparkles", "escrever": "pen-line", "tela": "scan-text", "palavra": "pointer", "privacidade": "shield-check", "trazer": "upload",
-    "guardar": "download", "abrir_fora": "external-link", "info": "info", "dica": "lightbulb", "mais": "plus", "voltar": "arrow-left", "aviso": "circle-alert",
+    "guardar": "download", "abrir_fora": "external-link", "info": "info", "dica": "lightbulb", "mais": "plus", "menos": "minus", "voltar": "arrow-left", "aviso": "circle-alert",
     "letra_menor": "a-arrow-down", "letra_maior": "a-arrow-up",
 }
 

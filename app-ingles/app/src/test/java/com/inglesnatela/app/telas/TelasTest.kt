@@ -1,5 +1,6 @@
 package com.inglesnatela.app.telas
 
+import android.provider.Settings
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasSetTextAction
@@ -105,6 +106,19 @@ class TelasTest {
         tela.onNodeWithText("60%").assertExists()
         repeat(20) { tela.onNodeWithContentDescription("Aumentar a letra").performScrollTo().performClick() }
         tela.onNodeWithText("140%").assertExists()
+    }
+
+    @Test fun `da para mudar o tamanho do botao flutuante`() {
+        val app = RuntimeEnvironment.getApplication()
+        Settings.Secure.putString(app.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, "${app.packageName}/x")
+        abrir(Aba.AJUSTES)
+        repeat(2) { tela.onNodeWithContentDescription("Aumentar o botão").performScrollTo().performClick() }
+        assertEquals(1.2f, pecas.preferencias.ajustes.value.botao, 0.001f)
+        repeat(9) { tela.onNodeWithContentDescription("Diminuir o botão").performScrollTo().performClick() }
+        assertEquals(0.8f, pecas.preferencias.ajustes.value.botao, 0.001f)
+        repeat(9) { tela.onNodeWithContentDescription("Aumentar o botão").performScrollTo().performClick() }
+        assertEquals(1.4f, pecas.preferencias.ajustes.value.botao, 0.001f)
+        assertEquals("a letra é outra coisa", 1f, pecas.preferencias.ajustes.value.letra, 0.001f)
     }
 
     @Test fun `com o celular deitado a resposta aparece inteira e o menu some`() {

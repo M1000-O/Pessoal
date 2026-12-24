@@ -28,6 +28,8 @@ data class Ajustes(
     /** Lugar do botão flutuante, de 0 a 1 da largura e da altura da tela. */
     val bolhaX: Float = 1f,
     val bolhaY: Float = 0.4f,
+    /** Tamanho do botão flutuante; 1 é o normal, que já é pequeno. */
+    val botao: Float = 1f,
     val boasVindasVistas: Boolean = false,
 )
 
