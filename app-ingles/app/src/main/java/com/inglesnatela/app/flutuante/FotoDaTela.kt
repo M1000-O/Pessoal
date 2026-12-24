@@ -45,14 +45,13 @@ class FotoDaTela(private val imagem: Bitmap) {
         val base = area.cruzada(dentro)
         if (base.tamanho == 0L) return area
         val fundo = fundo(area)
-        fun livre(p: IntArray) = p.count { diferenca(it, fundo) > OUTRA_COR } <= p.size / 50
         // Um passo de dois em dois pontos: uma borda de um ponto só ainda aparece na conta da faixa.
         fun andar(de: Int, ate: Int, faixa: (Int, Int) -> Area): Int {
             var x = de
             val passo = if (ate > de) PASSO else -PASSO
             while (x != ate) {
                 val y = if (passo > 0) min(x + passo, ate) else max(x + passo, ate)
-                if (!livre(inteira(faixa(min(x, y), max(x, y))))) break
+                if (!livre(faixa(min(x, y), max(x, y)), fundo)) break
                 x = y
             }
             return x
@@ -63,6 +62,16 @@ class FotoDaTela(private val imagem: Bitmap) {
         val emcima = andar(base.topo, dentro.topo) { a, b -> Area(base.esquerda, a, base.direita, b) }
         return Area(esquerda, emcima, direita, embaixo).com(area)
     }
+
+    /** Até onde uma caixa do tamanho de [area] pode descer dentro de [limite] sem cobrir nada. */
+    fun descida(area: Area, limite: Area): Int {
+        val fundo = fundo(area)
+        var y = area.base
+        while (y < limite.base && livre(Area(area.esquerda, y, area.direita, min(y + PASSO, limite.base)).cruzada(tudo), fundo)) y += PASSO
+        return min(y, max(limite.base, area.base))
+    }
+
+    private fun livre(faixa: Area, fundo: Int): Boolean = inteira(faixa).let { p -> p.count { diferenca(it, fundo) > OUTRA_COR } <= p.size / 50 }
 
     /** A cor mais comum em volta das letras; no meio delas o próprio texto poderia ganhar. */
     private fun fundo(area: Area): Int {

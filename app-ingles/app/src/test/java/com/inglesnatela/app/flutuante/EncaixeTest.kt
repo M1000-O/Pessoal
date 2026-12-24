@@ -71,4 +71,34 @@ class EncaixeTest {
         assertTrue("${e.area}", e.area.base <= 260)
         assertTrue("letra ${e.letra}", e.letra >= 16f)
     }
+
+    // --- O tamanho da letra pelo que a imagem mostra ---
+
+    private fun lido(vararg linhas: Pair<String, Area>) =
+        TextoNaTela(linhas.joinToString(" ") { it.first }, linhas.map { it.second }.reduce(Area::com), OrigemDoTexto.IMAGEM, linhas.mapIndexed { n, (t, a) -> PedacoLido(t, a, n) })
+
+    @Test fun `a altura das letras diz o tamanho, com ou sem perna para baixo`() {
+        // Tudo escrito com letra de tamanho 40, com a base das letras em y = 100.
+        assertEquals(40f, linhasDoTexto(lido("Reload" to Area(0, 71, 100, 100))).letra, 2f)
+        assertEquals(40f, linhasDoTexto(lido("Loading" to Area(0, 70, 100, 108))).letra, 2f)
+        assertEquals(40f, linhasDoTexto(lido("summer" to Area(0, 79, 100, 100))).letra, 2f)
+        assertEquals(40f, linhasDoTexto(lido("pages" to Area(0, 79, 100, 108))).letra, 2f)
+    }
+
+    @Test fun `a caixa vai do alto da primeira linha ao pe da ultima, com ou sem letra comprida`() {
+        for (t in listOf("Reload" to Area(0, 71, 100, 100), "Loading" to Area(0, 70, 100, 108), "summer" to Area(0, 79, 100, 100))) {
+            val area = linhasDoTexto(lido(t)).area
+            assertEquals("${t.first}: $area", 63f, area.topo.toFloat(), 3f)
+            assertEquals("${t.first}: $area", 110f, area.base.toFloat(), 3f)
+        }
+        val duas = linhasDoTexto(lido("Reload" to Area(0, 71, 100, 100), "loading" to Area(0, 122, 100, 160)))
+        assertEquals(40f, duas.letra, 2f)
+        assertTrue("${duas.area}", duas.area.topo in 60..66 && duas.area.base in 159..165)
+    }
+
+    @Test fun `quando o app informa o tamanho vale o dele`() {
+        val t = lido("Reload" to Area(0, 60, 100, 110)).copy(letra = 33f)
+        assertEquals(33f, linhasDoTexto(t).letra)
+        assertEquals(Area(0, 60, 100, 110), linhasDoTexto(t).area)
+    }
 }
