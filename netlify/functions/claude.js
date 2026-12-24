@@ -1,8 +1,12 @@
 /* Proxy da API da Anthropic. A chave fica na variável de ambiente
-   ANTHROPIC_API_KEY, configurada no painel da Netlify — nunca no código. */
+   ANTHROPIC_API_KEY, configurada no painel da Netlify — nunca no código.
+   Só quem manda o token certo (derivado da senha do site) passa daqui:
+   sem isso, qualquer um com o endereço gastaria os créditos da chave. */
+import { autorizado, json } from "./_shared.js";
 
 export default async (req) => {
   if (req.method !== "POST") return new Response("método não permitido", { status: 405 });
+  if (!autorizado(req)) return json({ erro: "senha incorreta ou ausente" }, 401);
 
   const chave = process.env.ANTHROPIC_API_KEY;
   if (!chave) return new Response(JSON.stringify({ erro: "chave ausente" }), { status: 500 });

@@ -35,7 +35,7 @@ export function sair() {
   window.location.reload();
 }
 
-function tokenAtual() {
+export function tokenAtual() {
   try { return localStorage.getItem(CHAVE_TOKEN); } catch { return null; }
 }
 
