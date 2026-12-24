@@ -6,4 +6,7 @@ import com.inglesnatela.app.nucleo.Lingua
 interface Motor {
     /** Devolve uma tradução para cada texto, na mesma ordem. [de] é EN ou PT. */
     fun traduzir(textos: List<String>, de: Lingua): List<String>
+
+    /** Traduz uma frase e diz de que palavra veio cada parte. Nulo se o motor não souber. */
+    fun alinhar(frase: String, de: Lingua): Alinhada? = null
 }

@@ -43,6 +43,30 @@ class MotorFirefoxTest {
         assertThrows(IllegalArgumentException::class.java) { motor.traduzir(listOf("hola"), Lingua.OUTRA) }
     }
 
+    /** Que palavras da tradução vieram de [palavra]. */
+    private fun ligadas(frase: String, palavra: String, de: Lingua = Lingua.EN): String {
+        val a = motor.alinhar(frase, de)!!
+        val i = frase.indexOf(palavra)
+        return a.traducaoDe(i, i + palavra.length).orEmpty()
+    }
+
+    @Test fun `diz de que palavra veio cada parte da traducao`() {
+        assertEquals("O caminhão quebrou na rodovia.", motor.alinhar("The truck broke down on the highway.", Lingua.EN)!!.traducao)
+        assertEquals("caminhão", ligadas("The truck broke down on the highway.", "truck"))
+        assertEquals("quebrou", ligadas("The truck broke down on the highway.", "broke down"))
+        assertEquals("rodovia", ligadas("The truck broke down on the highway.", "highway"))
+        assertEquals("direita", ligadas("Turn right at the corner.", "right"))
+        assertEquals("vi", ligadas("I saw him yesterday.", "saw"))
+        assertEquals("o", ligadas("I saw him yesterday.", "him"))
+        assertEquals("maçãs", ligadas("Yesterday I bought ten apples 😀 at the market.", "apples"))
+        assertEquals("game", ligadas("Que horas começa o jogo?", "jogo", Lingua.PT))
+    }
+
+    @Test fun `alinhar texto vazio ou de varias linhas nao quebra`() {
+        assertEquals(null, motor.alinhar("", Lingua.EN))
+        assertEquals("motorista", ligadas("The driver\nis late.", "driver"))
+    }
+
     /** Com a lista de palavras candidatas do Firefox, saía "Não apandei o teu nome" e "Troucei". */
     @Test
     fun `nao inventa palavras`() {

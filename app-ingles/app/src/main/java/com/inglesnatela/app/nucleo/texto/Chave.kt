@@ -22,3 +22,6 @@ fun chave(texto: String): String {
     }
     return saida.trimEnd().toString()
 }
+
+/** A chave de uma frase inteira, sem pontuação: "Yes, I do." e "yes i do" são a mesma. Igual à de dados/chave.py. */
+fun chaveDeFrase(texto: String): String = chave(chave(texto).map { if (it in ".,!?;:…\"()") ' ' else it }.joinToString(""))

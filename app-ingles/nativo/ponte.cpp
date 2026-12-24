@@ -51,6 +51,7 @@ mini-batch-words: 384
 workspace: 32
 max-length-factor: 3.0
 ssplit-mode: sentence
+alignment: soft
 vocabs: [vocabulario.spm, vocabulario.spm]
 )";
 
@@ -66,7 +67,7 @@ struct Motor {
   std::mutex trava;
 };
 
-std::vector<std::string> traduzir(Motor &motor, int sentido, std::vector<std::string> &&textos) {
+std::vector<Response> traduzir(Motor &motor, int sentido, std::vector<std::string> &&textos, ResponseOptions opcoes) {
   std::lock_guard<std::mutex> guarda(motor.trava);
   auto &modelo = motor.modelos[sentido];
   if (!modelo) throw std::runtime_error("modelo não carregado");
@@ -76,7 +77,7 @@ std::vector<std::string> traduzir(Motor &motor, int sentido, std::vector<std::st
   std::vector<RequestSentence> frases;
   for (size_t i = 0; i < textos.size(); ++i) {
     auto aoTerminar = [i, &respostas](Response &&r) { respostas[i] = std::move(r); };
-    auto pedido = modelo->makeRequest(motor.pedidos++, std::move(textos[i]), aoTerminar, ResponseOptions{}, semMemoria);
+    auto pedido = modelo->makeRequest(motor.pedidos++, std::move(textos[i]), aoTerminar, opcoes, semMemoria);
     for (size_t frase = 0; frase < pedido->numSegments(); ++frase) frases.emplace_back(frase, pedido);
   }
 
@@ -109,9 +110,31 @@ std::vector<std::string> traduzir(Motor &motor, int sentido, std::vector<std::st
   for (auto &ajudante : ajudantes) ajudante.join();
   if (erro) std::rethrow_exception(erro);
 
-  std::vector<std::string> saida;
-  saida.reserve(respostas.size());
-  for (auto &r : respostas) saida.push_back(std::move(r.target.text));
+  return respostas;
+}
+
+std::string lerTexto(JNIEnv *env, jbyteArray bytes) {
+  std::string texto(static_cast<size_t>(env->GetArrayLength(bytes)), '\0');
+  env->GetByteArrayRegion(bytes, 0, static_cast<jsize>(texto.size()), reinterpret_cast<jbyte *>(&texto[0]));
+  return texto;
+}
+
+jbyteArray escreverTexto(JNIEnv *env, const std::string &texto) {
+  jbyteArray bytes = env->NewByteArray(static_cast<jsize>(texto.size()));
+  if (bytes) env->SetByteArrayRegion(bytes, 0, static_cast<jsize>(texto.size()), reinterpret_cast<const jbyte *>(texto.data()));
+  return bytes;
+}
+
+// Início e fim, em bytes, de cada pedaço de palavra da primeira frase.
+jintArray escreverPedacos(JNIEnv *env, const AnnotatedText &texto) {
+  std::vector<jint> posicoes;
+  for (size_t i = 0; i < texto.numWords(0); ++i) {
+    const ByteRange r = texto.wordAsByteRange(0, i);
+    posicoes.push_back(static_cast<jint>(r.begin));
+    posicoes.push_back(static_cast<jint>(r.end));
+  }
+  jintArray saida = env->NewIntArray(static_cast<jsize>(posicoes.size()));
+  if (saida) env->SetIntArrayRegion(saida, 0, static_cast<jsize>(posicoes.size()), posicoes.data());
   return saida;
 }
 
@@ -165,26 +188,44 @@ void PONTE(carregar)(JNIEnv *env, jobject, jlong motor, jint sentido, jobject mo
 jobjectArray PONTE(traduzir)(JNIEnv *env, jobject, jlong motor, jint sentido, jobjectArray textos) {
   return protegido(env, [&]() -> jobjectArray {
     const jsize quantos = env->GetArrayLength(textos);
-    std::vector<std::string> entrada(static_cast<size_t>(quantos));
+    std::vector<std::string> entrada;
     for (jsize i = 0; i < quantos; ++i) {
       auto bytes = static_cast<jbyteArray>(env->GetObjectArrayElement(textos, i));
-      const jsize n = env->GetArrayLength(bytes);
-      entrada[i].resize(static_cast<size_t>(n));
-      env->GetByteArrayRegion(bytes, 0, n, reinterpret_cast<jbyte *>(&entrada[i][0]));
+      entrada.push_back(lerTexto(env, bytes));
       env->DeleteLocalRef(bytes);
     }
-    const auto saida = traduzir(*reinterpret_cast<Motor *>(motor), sentido, std::move(entrada));
+    const auto respostas = traduzir(*reinterpret_cast<Motor *>(motor), sentido, std::move(entrada), ResponseOptions{});
     jobjectArray resultado = env->NewObjectArray(quantos, env->FindClass("[B"), nullptr);
     for (jsize i = 0; i < quantos && resultado; ++i) {
-      const auto &texto = saida[static_cast<size_t>(i)];
-      jbyteArray bytes = env->NewByteArray(static_cast<jsize>(texto.size()));
+      jbyteArray bytes = escreverTexto(env, respostas[static_cast<size_t>(i)].target.text);
       if (!bytes) return nullptr;
-      env->SetByteArrayRegion(bytes, 0, static_cast<jsize>(texto.size()),
-                              reinterpret_cast<const jbyte *>(texto.data()));
       env->SetObjectArrayElement(resultado, i, bytes);
       env->DeleteLocalRef(bytes);
     }
     return resultado;
+  });
+}
+
+// Traduz uma frase e conta de onde veio cada pedaço: {tradução, pedaços do original,
+// pedaços da tradução, chance de cada pedaço da tradução ter vindo de cada um do original}.
+jobjectArray PONTE(alinhar)(JNIEnv *env, jobject, jlong motor, jint sentido, jbyteArray texto) {
+  return protegido(env, [&]() -> jobjectArray {
+    ResponseOptions opcoes;
+    opcoes.alignment = true;
+    const auto respostas = traduzir(*reinterpret_cast<Motor *>(motor), sentido, {lerTexto(env, texto)}, opcoes);
+    const Response &r = respostas.front();
+    if (r.size() != 1 || r.alignments.size() != 1) return nullptr;
+    std::vector<jfloat> chances;
+    for (const auto &linha : r.alignments[0]) chances.insert(chances.end(), linha.begin(), linha.end());
+    jfloatArray tabela = env->NewFloatArray(static_cast<jsize>(chances.size()));
+    jobjectArray saida = env->NewObjectArray(4, env->FindClass("java/lang/Object"), nullptr);
+    if (!tabela || !saida) return nullptr;
+    env->SetFloatArrayRegion(tabela, 0, static_cast<jsize>(chances.size()), chances.data());
+    env->SetObjectArrayElement(saida, 0, escreverTexto(env, r.target.text));
+    env->SetObjectArrayElement(saida, 1, escreverPedacos(env, r.source));
+    env->SetObjectArrayElement(saida, 2, escreverPedacos(env, r.target));
+    env->SetObjectArrayElement(saida, 3, tabela);
+    return saida;
   });
 }
 

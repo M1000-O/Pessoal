@@ -3,8 +3,12 @@ package com.inglesnatela.app.nucleo.traducao
 import com.inglesnatela.app.nucleo.texto.TipoDeToken
 import com.inglesnatela.app.nucleo.texto.tokenizar
 
-/** Uma expressão encontrada: como estava no [texto], o [nome] dela no dicionário, o [sentido] na outra língua e uma frase de [exemplo]. */
-data class ExpressaoAchada(val texto: String, val nome: String, val sentido: String, val exemplo: String? = null)
+/**
+ * Uma expressão encontrada: como estava no [texto], o [nome] dela no dicionário, o [sentido] na outra
+ * língua e uma frase de [exemplo]. [palavras] diz onde estão, na frase, as palavras que são só dela.
+ * [certa] é falso para as que também podem ser lidas ao pé da letra, como "turn down".
+ */
+data class ExpressaoAchada(val texto: String, val nome: String, val sentido: String, val exemplo: String? = null, val palavras: List<IntRange> = emptyList(), val certa: Boolean = true)
 
 /**
  * Troca expressões pelo sentido antes de traduzir. Ao pé da letra, "raining cats and dogs"
@@ -31,7 +35,7 @@ class Expressoes(lista: String, private val verbos: Verbos) {
     }
 
     /** O que cada lacuna do padrão pegou na frase. */
-    private data class Achado(val fim: Int = 0, val livres: List<IntRange> = emptyList(), val posse: Int = -1, val verbo: Int = -1, val lemas: Map<Int, String> = emptyMap(), val grupos: List<IntRange> = emptyList(), val reflexivo: Int = -1, val fixas: Int = 0, val meio: Int = -1)
+    private data class Achado(val fim: Int = 0, val livres: List<IntRange> = emptyList(), val posse: Int = -1, val verbo: Int = -1, val lemas: Map<Int, String> = emptyMap(), val grupos: List<IntRange> = emptyList(), val reflexivo: Int = -1, val fixas: List<Int> = emptyList(), val meio: Int = -1)
     private class Casamento(val padrao: Padrao, val inicio: Int, val achado: Achado)
 
     private val porInicio = HashMap<String, MutableList<Padrao>>()
@@ -52,7 +56,7 @@ class Expressoes(lista: String, private val verbos: Verbos) {
         if (todos.isEmpty()) return Simplificada(frase, emptyList())
         // A expressão com mais palavras certas vence; depois, a mais comprida.
         val usadas = BooleanArray(palavras.size)
-        val escolhidos = todos.sortedWith(compareByDescending<Casamento> { it.achado.fixas }.thenByDescending { it.achado.fim - it.inicio }).filter { c ->
+        val escolhidos = todos.sortedWith(compareByDescending<Casamento> { it.achado.fixas.size }.thenByDescending { it.achado.fim - it.inicio }).filter { c ->
             val livre = (c.inicio until c.achado.fim).none { usadas[it] }
             if (livre) for (i in c.inicio until c.achado.fim) usadas[i] = true
             livre
@@ -72,7 +76,8 @@ class Expressoes(lista: String, private val verbos: Verbos) {
         }
         saida.append(frase, ate, frase.length)
         return Simplificada(saida.toString(), escolhidos.map { c ->
-            ExpressaoAchada(frase.substring(palavras[c.inicio].inicio, palavras[c.achado.fim - 1].fim).trimStart('\''), nome(c, palavras), c.padrao.sentido, c.padrao.exemplo)
+            ExpressaoAchada(frase.substring(palavras[c.inicio].inicio, palavras[c.achado.fim - 1].fim).trimStart('\''), nome(c, palavras), c.padrao.sentido, c.padrao.exemplo,
+                c.achado.fixas.map { palavras[it].inicio until palavras[it].fim }, certa = c.padrao.simples != null)
         })
     }
 
@@ -121,14 +126,14 @@ class Expressoes(lista: String, private val verbos: Verbos) {
             Fim -> if (atual == null || atual.sinal || atual.chave in DEPOIS_DA_IDEIA) seguir(em, a) else null
             is Grupo -> p.alternativas.sortedByDescending { it.size }.firstNotNullOfOrNull { alternativa ->
                 if (alternativa.indices.all { frase.getOrNull(em + it)?.chave == alternativa[it] })
-                    seguir(em + alternativa.size, a.copy(grupos = a.grupos + listOf(em until em + alternativa.size), fixas = a.fixas + alternativa.size))
+                    seguir(em + alternativa.size, a.copy(grupos = a.grupos + listOf(em until em + alternativa.size), fixas = a.fixas + (em until em + alternativa.size)))
                 else null
             } ?: if (p.opcional) seguir(em, a.copy(grupos = a.grupos + listOf(IntRange.EMPTY))) else null
             else -> if (atual == null || atual.sinal) null else when (p) {
-                is Fixa -> if (atual.chave == p.palavra) seguir(em + 1, a.copy(fixas = a.fixas + 1)) else null
+                is Fixa -> if (atual.chave == p.palavra) seguir(em + 1, a.copy(fixas = a.fixas + em)) else null
                 is DeVerbo -> {
                     if (atual.chave !in p.formas) return null
-                    val novo = a.copy(verbo = if (a.verbo < 0) em else a.verbo, lemas = a.lemas + (em to p.verbo), fixas = a.fixas + 1)
+                    val novo = a.copy(verbo = if (a.verbo < 0) em else a.verbo, lemas = a.lemas + (em to p.verbo), fixas = a.fixas + em)
                     // "You're really on the ball", "it isn't my cup of tea": o advérbio fica depois do verbo.
                     seguir(em + 1, novo) ?: if (i == 0 && p.verbo in ACEITAM_ADVERBIO && frase.getOrNull(em + 1)?.chave in ADVERBIOS_NO_MEIO) seguir(em + 2, novo.copy(meio = em + 1)) else null
                 }
@@ -139,7 +144,6 @@ class Expressoes(lista: String, private val verbos: Verbos) {
                     val cabe = (em until em + n).all { frase.getOrNull(it)?.sinal == false }
                     if (cabe) seguir(em + n, a.copy(livres = a.livres + listOf(em until em + n))) else null
                 }
-                else -> null
             }
         }
     }
@@ -191,7 +195,7 @@ class Expressoes(lista: String, private val verbos: Verbos) {
                 Reflexivo -> "se"
                 Fim -> null
             }
-        }.joinToString(" ").replace(" '", "'").replace(" n't", "n't")
+        }.joinToString(" ").removeSuffix(" ...").replace(" '", "'").replace(" n't", "n't")
     }
 
     private companion object {

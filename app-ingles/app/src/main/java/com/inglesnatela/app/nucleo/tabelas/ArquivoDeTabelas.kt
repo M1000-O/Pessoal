@@ -71,8 +71,8 @@ class Tabela internal constructor(
         return null
     }
 
-    /** Até [limite] registros cuja chave começa com [prefixo], em ordem. */
-    fun aPartirDe(prefixo: String, limite: Int): List<Pair<String, ByteArray>> {
+    /** Até [limite] registros cuja chave começa com [prefixo], em ordem. De cada valor vêm só os primeiros [bytes]. */
+    fun aPartirDe(prefixo: String, limite: Int, bytes: Int = Int.MAX_VALUE): List<Pair<String, ByteArray>> {
         val procurado = prefixo.toByteArray()
         val achados = ArrayList<Pair<String, ByteArray>>()
         if (blocos == 0) return achados
@@ -80,7 +80,7 @@ class Tabela internal constructor(
             var continua = true
             percorrer(bloco) { d, inicio, fim, fimDoValor ->
                 if (comecaCom(d, inicio, fim, procurado)) {
-                    if (achados.size < limite) achados += String(d, inicio, fim - inicio) to d.copyOfRange(fim + 4, fimDoValor)
+                    if (achados.size < limite) achados += String(d, inicio, fim - inicio) to d.copyOfRange(fim + 4, fim + 4 + minOf(bytes, fimDoValor - fim - 4))
                     continua = achados.size < limite
                 } else {
                     continua = comparar(d, inicio, fim, procurado) < 0
