@@ -43,6 +43,21 @@ class MotorFirefoxTest {
         assertThrows(IllegalArgumentException::class.java) { motor.traduzir(listOf("hola"), Lingua.OUTRA) }
     }
 
+    @Test fun `dois motores abertos ao mesmo tempo nao se atrapalham`() {
+        MotorDeTeste.novo().use { outro ->
+            assertEquals(listOf("Bom dia."), outro.traduzir(listOf("Good morning."), Lingua.EN))
+        }
+        assertEquals(listOf("Bom dia."), motor.traduzir(listOf("Good morning."), Lingua.EN))
+    }
+
+    @Test fun `depois de fechado abre de novo sozinho`() {
+        MotorDeTeste.novo().use { outro ->
+            outro.traduzir(listOf("Good morning."), Lingua.EN)
+            outro.close()
+            assertEquals(listOf("Bom dia."), outro.traduzir(listOf("Good morning."), Lingua.EN))
+        }
+    }
+
     /** Que palavras da tradução vieram de [palavra]. */
     private fun ligadas(frase: String, palavra: String, de: Lingua = Lingua.EN): String {
         val a = motor.alinhar(frase, de)!!

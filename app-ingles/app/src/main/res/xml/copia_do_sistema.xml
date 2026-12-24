@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nada vai para a nuvem. Na troca de aparelho por cabo ou Wi-Fi, os salvos e os ajustes vão junto. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="root" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="treino.db" />
+        <include domain="sharedpref" path="ajustes.xml" />
+    </device-transfer>
+</data-extraction-rules>

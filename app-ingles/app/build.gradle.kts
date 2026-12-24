@@ -51,8 +51,11 @@ android {
             isIncludeAndroidResources = true
             all {
                 it.maxHeapSize = "2g"
+                // Cada processo carrega o tradutor inteiro; mais que isto não cabe na memória.
+                it.maxParallelForks = (Runtime.getRuntime().availableProcessors() - 1).coerceIn(1, 3)
                 it.systemProperty("robolectric.graphicsMode", "NATIVE")
                 it.systemProperty("pasta.do.app", projectDir.absolutePath)
+                if (project.hasProperty("imagens")) it.systemProperty("imagens", "sim")
             }
         }
     }

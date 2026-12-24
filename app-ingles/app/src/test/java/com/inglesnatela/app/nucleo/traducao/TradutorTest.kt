@@ -106,6 +106,21 @@ class TradutorTest {
         for ((i, t) in chegaram) assertTrue(t.traduzido, "${i + 100}" in t.traduzido)
     }
 
+    @Test fun `texto longo sai de cima para baixo com as linhas no lugar`() {
+        val linha = "The driver is tired. The truck is on the road. The road is very long. "
+        val texto = "  The load is late.\n\n" + linha.repeat(24).trim() + "\n- The end\n"
+        val avancos = ArrayList<String>()
+        val t = tradutor.inteiro(texto, EN) { avancos += it.traduzido }
+        assertEquals(texto, t.original)
+        assertTrue(t.traduzido, t.traduzido.startsWith("  A carga está atrasada.\n\nO motorista está cansado.") && t.traduzido.endsWith("\n- O fim\n"))
+        assertEquals(24, Regex("estrada é muito longa").findAll(t.traduzido).count())
+        assertTrue("vai aparecendo aos poucos", avancos.size > 1 && avancos.zipWithNext().all { (a, b) -> b.startsWith(a.trimEnd()) })
+    }
+
+    @Test fun `texto curto continua usando as frases prontas`() {
+        assertEquals("Como você está?" to Origem.FRASE_PRONTA, tradutor.inteiro("How are you?", EN).let { it.traduzido to it.origem })
+    }
+
     @Test fun `texto repetido nao e traduzido de novo`() {
         var chamadas = 0
         val contador = object : Motor {

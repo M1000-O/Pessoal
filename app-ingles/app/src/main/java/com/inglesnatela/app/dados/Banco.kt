@@ -52,11 +52,11 @@ class Banco(contexto: Context, private val agora: () -> Long = System::currentTi
         estado.value = estado.value.filter { it.id != id }
     }
 
-    /** Desfaz um [tirar], com a agenda como estava. */
-    fun devolver(s: Salvo) = gravar(s)
+    /** Grava uma palavra já com a agenda dela: uma nova do treino, ou uma que a pessoa quis de volta depois de [tirar]. */
+    fun guardar(s: Salvo) = gravar(s)
 
-    /** O que já está na hora de rever. */
-    fun devidos(): List<Salvo> = agora().let { t -> salvos.value.filter { it.proximo <= t } }
+    /** O que é para rever hoje, a qualquer hora: quem treinou ontem à noite pode treinar hoje cedo. */
+    fun devidos(): List<Salvo> = diaDe(agora()).let { hoje -> salvos.value.filter { diaDe(it.proximo) <= hoje } }
 
     /** Guarda a nova data de uma palavra treinada e soma no dia de hoje. */
     @Synchronized

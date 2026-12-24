@@ -58,9 +58,12 @@ vocabs: [vocabulario.spm, vocabulario.spm]
 constexpr size_t PEDACOS_POR_LOTE = 256;
 
 struct Motor {
-  explicit Motor(size_t f) : registro(marian::bergamot::Logger::Config{}), fios(f) {}
+  explicit Motor(size_t f) : fios(f) {
+    // O Marian escreve em registros de nome fixo. Se outro motor já os criou, valem os mesmos.
+    if (!spdlog::get("general")) registro.reset(new marian::bergamot::Logger(marian::bergamot::Logger::Config{}));
+  }
 
-  marian::bergamot::Logger registro;  // precisa existir antes de qualquer modelo
+  std::unique_ptr<marian::bergamot::Logger> registro;  // precisa existir antes de qualquer modelo
   std::shared_ptr<TranslationModel> modelos[2];
   const size_t fios;
   size_t pedidos = 0;

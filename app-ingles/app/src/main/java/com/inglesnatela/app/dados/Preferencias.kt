@@ -17,6 +17,8 @@ data class Ajustes(
     val sotaque: Sotaque = Sotaque.AMERICANO,
     /** 1 é a velocidade normal da voz. */
     val velocidade: Float = 1f,
+    /** Tamanho da letra do app em relação à do celular; 1 é igual. */
+    val letra: Float = 1f,
     /** De A1 a C2: de onde saem as palavras novas do treino. */
     val nivel: String = "A2",
     val novasPorDia: Int = 5,

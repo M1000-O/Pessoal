@@ -41,7 +41,7 @@ class BancoTest {
         assertEquals(s, banco.achar("LOAD", "Carga"))
         banco.tirar(s.id)
         assertNull(banco.achar("load", "carga"))
-        banco.devolver(s)
+        banco.guardar(s)
         assertEquals(listOf(s), reaberto().use { it.salvos.value })
     }
 

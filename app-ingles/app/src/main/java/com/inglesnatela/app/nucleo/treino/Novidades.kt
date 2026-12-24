@@ -24,6 +24,8 @@ class Novidades(private val dicionario: Dicionario, private val expressoes: List
     private fun palavra(p: String): Novidade? {
         val v = dicionario.verbete(p, Lingua.EN).firstOrNull { it.palavra == p } ?: return null
         val melhor = v.traducoes.firstOrNull() ?: return null
+        // "The", "to" e "he" se aprendem nas frases, não soltos.
+        if (p.length <= 3 && !melhor.classe.temConteudo) return null
         val traducoes = v.traducoes.filter { it.classe == melhor.classe && it.votos * 2 >= melhor.votos }.take(3).joinToString(", ") { it.texto }
         return Novidade(p, traducoes, dicionario.exemplos(v).firstOrNull()?.en, "nivel")
     }

@@ -13,9 +13,15 @@ object MotorDeTeste {
     private val modelos = File(app, "src/main/assets/modelos")
 
     val motor: MotorFirefox by lazy {
-        System.load(ponte.absolutePath)
-        MotorFirefox(fios = 2, abrir = ::abrir)
+        // O Java só carrega o mesmo arquivo uma vez, e os testes de tela rodam separados dos outros: cada um usa a sua cópia.
+        val copia = File.createTempFile("libingles", ".so").apply { deleteOnExit() }
+        ponte.copyTo(copia, overwrite = true)
+        System.load(copia.absolutePath)
+        novo()
     }
+
+    /** Outro motor, além do que os testes dividem. */
+    fun novo() = MotorFirefox(fios = 2, abrir = ::abrir)
 
     /** Pula o teste quando a ponte ou os modelos ainda não foram preparados nesta máquina. */
     fun exigir(): MotorFirefox {

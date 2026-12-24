@@ -13,7 +13,8 @@ class NovidadesTest {
     private val novidades = Novidades(DicionarioDeTeste.dicionario, Expressoes(ListasDeTeste.ler("curadoria/expressoes_en.txt"), VerbosIngleses).paraEstudar)
 
     @Test fun `palavras do nivel e uma expressao`() {
-        val n = novidades.escolher("A1", jaVistas = setOf("the", "to", "i"), quantas = 5, dia = 1)
+        val n = novidades.escolher("A1", jaVistas = emptySet(), quantas = 5, dia = 1)
+        // "the", "to" e "I" são as mais usadas, mas ninguém precisa treiná-las.
         assertEquals(listOf("go", "good", "right", "see"), n.filter { it.origem == "nivel" }.map { it.en }.sorted())
         val expressao = n.single { it.origem == "expressao" }
         assertTrue(expressao.frase!!.isNotBlank())

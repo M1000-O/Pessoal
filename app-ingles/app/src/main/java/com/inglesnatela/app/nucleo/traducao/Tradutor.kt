@@ -54,6 +54,43 @@ class Tradutor(private val motor: Motor, private val camadas: Camadas, private v
         }
     }
 
+    /** Traduz um texto de qualquer tamanho. Os longos vão em blocos, e [aoAvancar] recebe o que já ficou pronto. */
+    fun inteiro(texto: String, de: Lingua, continuar: () -> Boolean = { true }, aoAvancar: (Traducao) -> Unit = {}): Traducao {
+        val blocos = emBlocos(texto)
+        if (blocos.size <= 1) return traduzir(listOf(texto), de).single()
+        val prontas = ArrayList<Traducao>()
+        fun juntar() = Traducao(
+            texto, prontas.withIndex().joinToString("") { (i, t) -> blocos[i].antes + t.traduzido + if (i == blocos.lastIndex) texto.substring(blocos[i].fim) else "" },
+            de, de.oposta, Origem.MOTOR, prontas.flatMap { it.expressoes }.distinctBy { it.nome },
+        )
+        emPartes(blocos.map { it.texto }, de, PARTE, continuar) { i, t ->
+            prontas += t
+            if (i % PARTE == PARTE - 1) aoAvancar(juntar())
+        }
+        return juntar()
+    }
+
+    /** Um pedaço de um texto longo e o que há entre ele e o anterior. */
+    private class Bloco(val antes: String, val texto: String, val fim: Int)
+
+    /** Cada linha é um bloco; as muito compridas são divididas entre uma frase e outra. */
+    private fun emBlocos(texto: String): List<Bloco> {
+        if (texto.length <= BLOCO) return listOf(Bloco("", texto, texto.length))
+        val blocos = ArrayList<Bloco>()
+        var ate = 0
+        var frases = separarFrases(texto)
+        while (frases.isNotEmpty()) {
+            val inicio = frases.first().inicio
+            var n = 1
+            while (n < frases.size && frases[n].fim - inicio <= BLOCO && '\n' !in texto.substring(frases[n - 1].fim, frases[n].inicio)) n++
+            val fim = frases[n - 1].fim
+            blocos += Bloco(texto.substring(ate, inicio), texto.substring(inicio, fim), fim)
+            ate = fim
+            frases = frases.drop(n)
+        }
+        return blocos
+    }
+
     /** Um pedaço da resposta: ou já está [pronto], ou [paraOMotor] ainda precisa ser traduzido. */
     private class Trecho(val antes: String, val depois: String, var pronto: String?, val paraOMotor: String = "", val caixaAlta: Boolean = false)
 
@@ -172,6 +209,8 @@ class Tradutor(private val motor: Motor, private val camadas: Camadas, private v
 
     private companion object {
         const val LEMBRADAS = 4000
+        const val BLOCO = 300
+        const val PARTE = 3
         const val PONTUACAO = ".!?…,;:()[]\"'“”‘’«»%$€£¢°&/-–—+"
         val INTOCAVEIS = setOf(TipoDeToken.LINK, TipoDeToken.MENCAO, TipoDeToken.EMOJI)
         val ASPAS = mapOf("\"" to "\"", "“" to "”", "'" to "'", "‘" to "’", "«" to "»", "(" to ")", "[" to "]")

@@ -14,5 +14,25 @@
         <intent><action android:name="android.speech.RecognitionService" /></intent>
     </queries>
 
-    <application android:label="Inglês na Tela" />
+    <application
+        android:name=".Aplicativo"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/copia_do_sistema"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/icone"
+        android:label="@string/app_name"
+        android:supportsRtl="false"
+        android:theme="@style/Tema">
+
+        <activity
+            android:name=".AtividadePrincipal"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
 </manifest>
