@@ -1,0 +1,190 @@
+# Verbos irregulares do inglês: base | passado | particípio
+# Mais de uma forma: a mais usada nos Estados Unidos primeiro.
+# Os derivados (undergo, rewrite, overtake...) saem sozinhos destes.
+be | was were | been
+have | had | had
+do | did | done
+go | went | gone
+say | said | said
+get | got | gotten got
+make | made | made
+know | knew | known
+think | thought | thought
+take | took | taken
+see | saw | seen
+come | came | come
+give | gave | given
+find | found | found
+tell | told | told
+become | became | become
+leave | left | left
+feel | felt | felt
+put | put | put
+bring | brought | brought
+begin | began | begun
+keep | kept | kept
+hold | held | held
+write | wrote | written
+stand | stood | stood
+hear | heard | heard
+let | let | let
+mean | meant | meant
+set | set | set
+meet | met | met
+run | ran | run
+pay | paid | paid
+sit | sat | sat
+speak | spoke | spoken
+lie | lay lied | lain lied
+lead | led | led
+read | read | read
+grow | grew | grown
+lose | lost | lost
+fall | fell | fallen
+send | sent | sent
+build | built | built
+understand | understood | understood
+draw | drew | drawn
+break | broke | broken
+spend | spent | spent
+cut | cut | cut
+rise | rose | risen
+drive | drove | driven
+buy | bought | bought
+wear | wore | worn
+choose | chose | chosen
+seek | sought | sought
+throw | threw | thrown
+catch | caught | caught
+deal | dealt | dealt
+win | won | won
+forget | forgot | forgotten
+lay | laid | laid
+sell | sold | sold
+fight | fought | fought
+bear | bore | borne born
+teach | taught | taught
+eat | ate | eaten
+sing | sang | sung
+strike | struck | struck stricken
+hang | hung hanged | hung hanged
+shake | shook | shaken
+ride | rode | ridden
+feed | fed | fed
+shoot | shot | shot
+drink | drank | drunk
+hit | hit | hit
+arise | arose | arisen
+fly | flew | flown
+spread | spread | spread
+sleep | slept | slept
+cost | cost | cost
+beat | beat | beaten beat
+light | lit lighted | lit lighted
+bind | bound | bound
+cast | cast | cast
+hide | hid | hidden
+swing | swung | swung
+sweep | swept | swept
+blow | blew | blown
+swim | swam | swum
+bend | bent | bent
+wake | woke | woken
+stick | stuck | stuck
+sink | sank | sunk
+steal | stole | stolen
+tear | tore | torn
+lend | lent | lent
+shut | shut | shut
+hurt | hurt | hurt
+quit | quit | quit
+split | split | split
+bite | bit | bitten
+burst | burst | burst
+bet | bet | bet
+bid | bid bade | bid bidden
+bleed | bled | bled
+breed | bred | bred
+broadcast | broadcast | broadcast
+burn | burned burnt | burned burnt
+cling | clung | clung
+creep | crept | crept
+dig | dug | dug
+dive | dove dived | dived
+dream | dreamed dreamt | dreamed dreamt
+dwell | dwelt dwelled | dwelt dwelled
+flee | fled | fled
+fling | flung | flung
+forbid | forbade forbid | forbidden
+forgive | forgave | forgiven
+freeze | froze | frozen
+grind | ground | ground
+kneel | knelt kneeled | knelt kneeled
+knit | knitted knit | knitted knit
+lean | leaned leant | leaned leant
+leap | leaped leapt | leaped leapt
+learn | learned learnt | learned learnt
+mow | mowed | mown mowed
+prove | proved | proven proved
+rid | rid | rid
+ring | rang | rung
+saw | sawed | sawn sawed
+sew | sewed | sewn sewed
+shed | shed | shed
+shine | shone shined | shone shined
+show | showed | shown showed
+shrink | shrank | shrunk
+slay | slew slayed | slain
+slide | slid | slid
+sling | slung | slung
+slit | slit | slit
+smell | smelled smelt | smelled smelt
+sow | sowed | sown sowed
+speed | sped speeded | sped speeded
+spell | spelled spelt | spelled spelt
+spill | spilled spilt | spilled spilt
+spin | spun | spun
+spit | spit spat | spit spat
+spoil | spoiled spoilt | spoiled spoilt
+spring | sprang | sprung
+sting | stung | stung
+stink | stank | stunk
+stride | strode | stridden
+string | strung | strung
+strive | strove strived | striven strived
+swear | swore | sworn
+swell | swelled | swollen swelled
+thrust | thrust | thrust
+tread | trod | trodden trod
+upset | upset | upset
+weave | wove | woven
+wed | wed wedded | wed wedded
+weep | wept | wept
+wet | wet wetted | wet wetted
+wind | wound | wound
+wring | wrung | wrung
+withdraw | withdrew | withdrawn
+sneak | snuck sneaked | snuck sneaked
+plead | pleaded pled | pleaded pled
+shear | sheared | shorn sheared
+hew | hewed | hewn hewed
+strew | strewed | strewn strewed
+input | input | input
+fit | fit fitted | fit fitted
+behold | beheld | beheld
+beseech | besought beseeched | besought beseeched
+bust | busted bust | busted bust
+shave | shaved | shaved shaven
+melt | melted | melted molten
+abide | abided abode | abided
+clothe | clothed clad | clothed clad
+forsake | forsook | forsaken
+gnaw | gnawed | gnawed gnawn
+heave | heaved hove | heaved
+lade | laded | laden
+rend | rent | rent
+shoe | shod | shod
+slink | slunk | slunk
+smite | smote | smitten
+stave | staved stove | staved
+thrive | thrived throve | thrived thriven

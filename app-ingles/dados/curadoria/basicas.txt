@@ -1,0 +1,503 @@
+# Palavras de ligação e verbos muito usados, com a tradução escolhida à mão.
+# As bases abertas quase não trazem estas palavras, ou trazem em ordem ruim.
+#
+# inglês | classe | traduções, a melhor primeiro
+#
+# classes: s substantivo, v verbo, a adjetivo, r advérbio, p pronome, e preposição, c conjunção,
+#          d artigo, n número, i interjeição, x expressão, o outra
+#
+# Artigos
+the | d | o; a; os; as
+a | d | um; uma
+an | d | um; uma
+# Pronomes
+i | p | eu
+you | p | você; vocês
+he | p | ele
+she | p | ela
+it | p | ele; ela; isso
+we | p | nós; a gente
+they | p | eles; elas
+me | p | me; mim; eu
+him | p | ele; o; lhe
+her | p | ela; a; dela; sua
+us | p | nós; nos; a gente
+them | p | eles; elas; os; as
+my | p | meu; minha; meus; minhas
+your | p | seu; sua; seus; suas; de vocês
+his | p | dele; seu; sua
+its | p | seu; sua; dele; dela
+our | p | nosso; nossa; nossos; nossas
+their | p | deles; delas; seu; sua
+mine | p | meu; minha; meus; minhas
+yours | p | seu; sua; seus; suas; de vocês
+hers | p | dela; seu; sua
+ours | p | nosso; nossa; nossos; nossas
+theirs | p | deles; delas
+myself | p | eu mesmo; eu mesma; me; mim mesmo
+yourself | p | você mesmo; você mesma; se
+himself | p | ele mesmo; se; si mesmo
+herself | p | ela mesma; se; si mesma
+itself | p | ele mesmo; ela mesma; si mesmo; se
+ourselves | p | nós mesmos; nós mesmas; nos
+yourselves | p | vocês mesmos; vocês mesmas; se
+themselves | p | eles mesmos; elas mesmas; se; si mesmos
+oneself | p | si mesmo; se
+this | p | este; esta; isto; esse; essa; isso
+that | p | esse; essa; isso; aquele; aquela; aquilo
+that | c | que
+that | r | tão; tanto
+these | p | estes; estas; esses; essas
+those | p | aqueles; aquelas; esses; essas
+who | p | quem; que
+whom | p | quem; que
+whose | p | de quem; cujo; cuja
+which | p | qual; quais; que; o qual
+what | p | o que; que; qual
+whoever | p | quem quer que; quem
+whatever | p | o que quer que; qualquer; tanto faz
+whichever | p | qualquer um que; o que
+someone | p | alguém
+somebody | p | alguém
+something | p | algo; alguma coisa
+anyone | p | alguém; qualquer um; ninguém
+anybody | p | alguém; qualquer um; ninguém
+anything | p | qualquer coisa; algo; nada
+everyone | p | todos; todo mundo
+everybody | p | todo mundo; todos
+everything | p | tudo
+no one | p | ninguém
+nobody | p | ninguém
+nothing | p | nada
+none | p | nenhum; nenhuma; ninguém
+some | p | algum; alguma; alguns; algumas; um pouco de
+any | p | qualquer; algum; alguma; nenhum
+all | p | todo; todos; toda; tudo
+every | p | todo; cada
+each | p | cada; cada um
+both | p | ambos; os dois; as duas
+either | p | qualquer um dos dois; um ou outro
+either | r | também não
+either | c | ou
+neither | p | nenhum dos dois
+neither | r | também não
+neither | c | nem
+other | p | outro; outra
+others | p | outros; outras
+another | p | outro; outra; mais um
+such | p | tal; tão; esse tipo de
+same | p | mesmo; mesma
+several | p | vários; várias
+many | p | muitos; muitas
+much | r | muito
+much | p | muito; muita
+more | r | mais
+most | r | mais
+most | p | a maioria; a maior parte
+few | p | poucos; poucas
+fewer | p | menos
+less | r | menos
+least | r | menos
+least | p | o mínimo; o menor
+little | a | pequeno; pouco
+little | r | pouco
+own | a | próprio
+own | v | possuir; ter
+one | n | um; uma
+one | p | a gente; se; aquele
+one another | p | um ao outro; uns aos outros
+each other | p | um ao outro; uns aos outros
+# Preposições
+of | e | de
+in | e | em; dentro de; daqui a
+in | r | dentro; para dentro
+on | e | em; sobre; em cima de
+on | r | ligado; em diante
+at | e | em; a
+to | e | para; a; até
+for | e | para; por; durante; há
+for | c | pois
+from | e | de; desde
+by | e | por; de; até; perto de
+with | e | com
+without | e | sem
+about | e | sobre; a respeito de
+about | r | cerca de; por volta de; quase
+into | e | para dentro de; em
+onto | e | para cima de; em
+out of | e | fora de; para fora de; sem
+off | e | fora de; de
+off | r | desligado; embora; fora
+over | e | sobre; por cima de; acima de; mais de
+over | r | acabado; de novo
+under | e | embaixo de; sob; menos de
+above | e | acima de
+above | r | acima
+below | e | abaixo de
+below | r | abaixo
+beneath | e | embaixo de; sob
+between | e | entre
+among | e | entre
+amongst | e | entre
+against | e | contra
+through | e | através de; por; durante
+throughout | e | durante todo; por todo
+during | e | durante
+before | e | antes de
+before | c | antes que
+before | r | antes
+after | e | depois de; após
+after | c | depois que
+after | r | depois
+until | e | até
+until | c | até que
+till | e | até
+since | e | desde
+since | c | desde que; já que
+since | r | desde então
+behind | e | atrás de
+behind | r | atrás; atrasado
+beside | e | ao lado de
+besides | r | além disso
+besides | e | além de
+beyond | e | além de
+near | e | perto de
+near | a | próximo
+near | r | perto
+next to | e | ao lado de
+toward | e | em direção a; para
+towards | e | em direção a; para
+along | e | ao longo de
+along | r | junto
+across | e | através de; do outro lado de
+across | r | de um lado a outro; do outro lado
+around | e | em volta de; ao redor de
+around | r | por aí; por volta de
+inside | e | dentro de
+inside | r | dentro
+outside | e | fora de
+outside | r | fora; lá fora
+within | e | dentro de
+despite | e | apesar de
+except | e | exceto; menos
+per | e | por
+via | e | por; através de
+upon | e | sobre; em
+as | c | como; enquanto; conforme
+as | r | tão
+like | e | como
+than | c | que; do que
+because of | e | por causa de
+according to | e | de acordo com; segundo
+instead of | e | em vez de
+due to | e | devido a
+# Conjunções
+and | c | e
+or | c | ou
+but | c | mas
+but | e | exceto
+nor | c | nem
+if | c | se
+because | c | porque
+although | c | embora; apesar de
+though | c | embora
+though | r | no entanto; mas
+even though | c | mesmo que; embora
+unless | c | a menos que; a não ser que
+whether | c | se
+while | c | enquanto
+whereas | c | enquanto que; ao passo que
+when | c | quando
+when | r | quando
+whenever | c | sempre que; quando quer que
+where | r | onde; aonde
+wherever | c | onde quer que
+why | r | por que
+how | r | como; quão
+however | r | no entanto; porém
+once | r | uma vez; antigamente
+once | c | assim que; depois que
+so | r | tão; então; assim
+so | c | então; por isso
+therefore | r | portanto; por isso
+thus | r | assim; portanto
+yet | r | ainda; já
+yet | c | mas; no entanto
+as well | r | também
+as well as | c | assim como; bem como
+# Advérbios que as bases misturam
+not | r | não
+no | r | não
+no | p | nenhum; nenhuma
+yes | r | sim
+too | r | também; demais; muito
+also | r | também
+very | r | muito
+quite | r | bastante; completamente
+rather | r | bastante; em vez de; de preferência
+just | r | só; apenas; acabar de; exatamente
+just | a | justo
+only | r | só; somente; apenas
+only | a | único
+even | r | até; até mesmo; ainda
+even | a | par; plano; uniforme
+still | r | ainda; mesmo assim
+still | a | parado; imóvel
+already | r | já
+always | r | sempre
+never | r | nunca; jamais
+ever | r | já; alguma vez; sempre
+often | r | muitas vezes; com frequência
+sometimes | r | às vezes
+usually | r | geralmente; normalmente
+now | r | agora
+then | r | então; depois; naquela época
+here | r | aqui
+there | r | lá; ali; aí
+again | r | de novo; novamente
+ago | r | atrás
+away | r | embora; longe
+back | r | de volta
+back | s | costas; parte de trás; fundo
+maybe | r | talvez
+perhaps | r | talvez
+almost | r | quase
+enough | r | o suficiente
+enough | a | suficiente; bastante
+else | r | mais; outro; senão
+soon | r | logo; em breve
+later | r | mais tarde; depois
+today | r | hoje
+tomorrow | r | amanhã
+yesterday | r | ontem
+tonight | r | hoje à noite; esta noite
+up | r | para cima; acima
+up | e | acima; por
+down | r | para baixo; abaixo
+down | a | desanimado; fora do ar
+down | e | por; abaixo
+out | r | fora; para fora
+together | r | juntos; junto
+well | r | bem
+well | i | bom; bem
+well | s | poço
+right | a | certo; direito
+right | r | bem; exatamente; à direita
+right | s | direito; direita
+left | a | esquerdo
+left | s | esquerda
+left | r | à esquerda
+# Verbos auxiliares e de muitos sentidos
+be | v | ser; estar; ficar
+am | v | sou; estou
+is | v | é; está
+are | v | são; estão; é; está
+was | v | era; estava; foi
+were | v | eram; estavam; foram
+been | v | sido; estado
+being | v | sendo; estando
+being | s | ser
+have | v | ter; possuir; tomar; comer
+do | v | fazer
+can | v | poder; conseguir; saber
+can | s | lata
+could | v | poderia; podia; conseguia
+will | v | vai (futuro)
+will | s | vontade; testamento
+would | v | iria (condicional)
+shall | v | deve; vai (futuro)
+should | v | deveria
+may | v | poder; é possível que
+might | v | poderia; talvez
+might | s | poder; força
+must | v | dever; ter que
+ought | v | deveria
+get | v | conseguir; obter; receber; ficar; pegar; chegar; entender
+go | v | ir; sair; andar; funcionar
+come | v | vir; chegar
+make | v | fazer; criar; ganhar (dinheiro); obrigar
+make | s | marca
+take | v | pegar; levar; tomar; tirar; demorar
+give | v | dar; entregar
+put | v | colocar; pôr
+let | v | deixar; permitir
+keep | v | manter; guardar; ficar com; continuar
+set | v | definir; colocar; ajustar; marcar
+set | s | conjunto; jogo; cenário
+run | v | correr; administrar; funcionar; executar
+run | s | corrida
+turn | v | virar; girar; tornar-se
+turn | s | vez; curva; volta
+look | v | olhar; parecer; procurar
+look | s | olhar; aparência; visual
+say | v | dizer; falar
+tell | v | contar; dizer; falar para
+know | v | saber; conhecer
+think | v | pensar; achar
+see | v | ver; enxergar; entender
+want | v | querer
+need | v | precisar; necessitar
+need | s | necessidade
+like | v | gostar de; gostar
+use | v | usar; utilizar
+use | s | uso
+find | v | encontrar; achar; descobrir
+leave | v | sair; deixar; partir; ir embora
+leave | s | licença
+call | v | ligar; chamar; telefonar
+call | s | ligação; chamada
+try | v | tentar; experimentar; provar
+try | s | tentativa
+work | v | trabalhar; funcionar; dar certo
+work | s | trabalho; obra; emprego
+feel | v | sentir; sentir-se; achar
+mean | v | significar; querer dizer
+mean | a | mau; malvado; médio
+mean | s | média
+show | v | mostrar; aparecer
+show | s | show; programa; espetáculo
+hold | v | segurar; aguentar; realizar; conter
+bring | v | trazer
+break | v | quebrar; romper
+break | s | pausa; intervalo; folga
+miss | v | sentir falta de; perder; errar
+miss | s | senhorita
+play | v | jogar; brincar; tocar
+play | s | peça de teatro; jogada
+move | v | mover; mudar; mudar-se
+move | s | movimento; mudança; jogada
+stand | v | ficar de pé; suportar; aguentar
+stand | s | barraca; posição; suporte
+wear | v | usar; vestir
+check | v | verificar; conferir; marcar
+check | s | cheque; conta; verificação
+drive | v | dirigir; levar de carro
+drive | s | passeio de carro; unidade de disco; motivação
+sorry | i | desculpa; sinto muito
+sorry | a | arrependido
+please | i | por favor
+please | v | agradar
+thank | v | agradecer
+thanks | i | obrigado; obrigada; valeu
+thank you | i | obrigado; obrigada
+hello | i | olá; oi; alô
+hi | i | oi; olá
+hey | i | ei; oi
+bye | i | tchau
+goodbye | i | adeus; tchau
+okay | i | tudo bem; certo; beleza
+ok | i | tudo bem; certo; beleza
+welcome | i | bem-vindo
+welcome | v | receber bem; dar as boas-vindas
+oh | i | ah; oh
+wow | i | uau; nossa
+yeah | i | sim; é
+yep | i | sim
+nope | i | não
+mr. | s | senhor; sr.
+mrs. | s | senhora; sra.
+ms. | s | senhora; senhorita
+sir | s | senhor
+# Contrações
+i'm | x | eu sou; eu estou
+you're | x | você é; você está; vocês são
+he's | x | ele é; ele está; ele tem
+she's | x | ela é; ela está; ela tem
+it's | x | é; está; isso é
+we're | x | nós somos; nós estamos
+they're | x | eles são; eles estão
+i've | x | eu tenho; eu já
+you've | x | você tem; você já
+we've | x | nós temos; nós já
+they've | x | eles têm; eles já
+i'll | x | eu vou
+you'll | x | você vai; vocês vão
+he'll | x | ele vai
+she'll | x | ela vai
+it'll | x | vai; isso vai
+we'll | x | nós vamos
+they'll | x | eles vão
+i'd | x | eu gostaria; eu iria; eu tinha
+you'd | x | você iria; você tinha
+he'd | x | ele iria; ele tinha
+she'd | x | ela iria; ela tinha
+we'd | x | nós iríamos; nós tínhamos
+they'd | x | eles iriam; eles tinham
+that's | x | isso é; é isso
+there's | x | há; tem; existe
+here's | x | aqui está; aqui vai
+what's | x | o que é; qual é; o que está
+who's | x | quem é; quem está
+where's | x | onde está; onde é
+how's | x | como está; como vai
+let's | x | vamos
+don't | x | não; não faça
+doesn't | x | não
+didn't | x | não (passado)
+isn't | x | não é; não está
+aren't | x | não são; não estão
+wasn't | x | não era; não estava; não foi
+weren't | x | não eram; não estavam; não foram
+haven't | x | não tenho; ainda não
+hasn't | x | não tem; ainda não
+hadn't | x | não tinha
+won't | x | não vai (futuro)
+wouldn't | x | não iria; não queria
+can't | x | não posso; não consigo; não pode
+cannot | x | não poder; não conseguir
+couldn't | x | não podia; não conseguia; não poderia
+shouldn't | x | não deveria
+mustn't | x | não deve; é proibido
+needn't | x | não precisa
+ain't | x | não é; não está; não tem
+y'all | p | vocês
+gonna | x | vai; vou (informal)
+wanna | x | quer; quero (informal)
+gotta | x | tem que; tenho que (informal)
+gimme | x | me dá; me dê (informal)
+lemme | x | deixa eu; me deixa (informal)
+kinda | r | meio; mais ou menos
+dunno | x | não sei
+o'clock | r | horas; em ponto
+# Números
+zero | n | zero
+two | n | dois; duas
+three | n | três
+four | n | quatro
+five | n | cinco
+six | n | seis
+seven | n | sete
+eight | n | oito
+nine | n | nove
+ten | n | dez
+eleven | n | onze
+twelve | n | doze
+thirteen | n | treze
+fourteen | n | catorze; quatorze
+fifteen | n | quinze
+sixteen | n | dezesseis
+seventeen | n | dezessete
+eighteen | n | dezoito
+nineteen | n | dezenove
+twenty | n | vinte
+thirty | n | trinta
+forty | n | quarenta
+fifty | n | cinquenta
+sixty | n | sessenta
+seventy | n | setenta
+eighty | n | oitenta
+ninety | n | noventa
+hundred | n | cem; cento
+thousand | n | mil
+million | n | milhão
+billion | n | bilhão
+trillion | n | trilhão
+half | s | metade
+half | a | meio
+first | a | primeiro
+second | a | segundo
+second | s | segundo
+third | a | terceiro
+third | s | terço
+dozen | s | dúzia
+twice | r | duas vezes

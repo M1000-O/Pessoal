@@ -1,0 +1,211 @@
+# Palavras em que as bases costumam pôr na frente a tradução errada, escolhidas à mão.
+#
+# inglês | classe | traduções, a melhor primeiro
+#
+# Falsos amigos: parecem uma palavra do português e querem dizer outra coisa
+actually | r | na verdade; de fato; realmente
+eventually | r | no fim das contas; por fim; mais cedo ou mais tarde
+currently | r | atualmente; no momento
+ultimately | r | no fim das contas; em última análise
+virtually | r | praticamente; quase; virtualmente
+excited | a | animado; empolgado; entusiasmado; ansioso
+exciting | a | emocionante; empolgante
+pretend | v | fingir; fazer de conta
+intend | v | pretender; ter a intenção de
+realize | v | perceber; dar-se conta de; realizar
+assist | v | ajudar; auxiliar
+attend | v | comparecer a; frequentar; participar de; assistir a
+push | v | empurrar; apertar
+push | s | empurrão
+pull | v | puxar
+parent | s | pai ou mãe
+parents | s | pais
+relative | s | parente
+relative | a | relativo
+library | s | biblioteca
+bookstore | s | livraria
+college | s | faculdade
+fabric | s | tecido
+factory | s | fábrica
+lunch | s | almoço
+costume | s | fantasia; traje
+novel | s | romance
+novel | a | inédito; novo
+exquisite | a | requintado; refinado; primoroso
+legend | s | lenda; legenda
+support | v | apoiar; sustentar; dar suporte a
+support | s | apoio; suporte
+resume | v | retomar; continuar
+resume | s | currículo
+sensible | a | sensato
+sensitive | a | sensível
+sympathetic | a | solidário; compreensivo
+prejudice | s | preconceito
+notice | v | notar; perceber
+notice | s | aviso
+large | a | grande
+journal | s | diário; revista científica
+injury | s | ferimento; lesão
+hazard | s | perigo; risco
+exit | s | saída
+exit | v | sair
+date | s | data; encontro
+cigar | s | charuto
+casualty | s | vítima; baixa
+balcony | s | sacada; varanda
+audience | s | público; plateia
+appointment | s | compromisso; consulta; hora marcada
+application | s | aplicativo; inscrição; candidatura; aplicação
+apply | v | candidatar-se; aplicar; inscrever-se
+apology | s | pedido de desculpas; desculpa
+apologize | v | pedir desculpas; desculpar-se
+anthem | s | hino
+agenda | s | pauta; agenda
+comprehensive | a | abrangente; completo
+confident | a | confiante
+convict | s | condenado; presidiário
+deception | s | engano; enganação
+diversion | s | desvio
+effective | a | eficaz; eficiente
+enroll | v | matricular-se; inscrever-se
+idiom | s | expressão idiomática
+inhabitable | a | habitável
+lecture | s | palestra; aula
+magazine | s | revista
+mayor | s | prefeito
+notorious | a | de má fama; famoso
+ordinary | a | comum; normal
+physician | s | médico
+policy | s | política; apólice
+politics | s | política
+procure | v | obter; adquirir
+range | s | variedade; alcance; faixa
+recipient | s | destinatário
+container | s | recipiente; contêiner
+requirement | s | requisito; exigência
+retire | v | aposentar-se; retirar-se
+retired | a | aposentado
+scholar | s | estudioso; acadêmico
+scholarship | s | bolsa de estudos
+senior | a | sênior; mais velho
+senior | s | idoso; aluno do último ano
+service | s | serviço; atendimento
+stranger | s | estranho; desconhecido
+tenant | s | inquilino
+vegetable | s | legume; verdura; vegetal
+disgusting | a | nojento
+advice | s | conselho
+argument | s | discussão; argumento
+argue | v | discutir; argumentar
+brave | a | corajoso
+collar | s | gola; coleira
+commodity | s | mercadoria; produto
+compromise | s | acordo; meio-termo
+contest | s | concurso; competição
+educated | a | instruído; culto
+fate | s | destino
+gratuity | s | gorjeta
+grip | s | aderência; pegada; firmeza
+guitar | s | violão; guitarra
+ingenious | a | engenhoso
+jar | s | pote; jarra
+lamp | s | luminária; abajur; lâmpada
+location | s | local; localização
+luxury | s | luxo
+mascara | s | rímel
+medicine | s | remédio; medicina
+moisture | s | umidade
+office | s | escritório
+officer | s | policial; oficial; agente
+official | a | oficial
+official | s | autoridade; funcionário
+pasta | s | massa; macarrão
+patron | s | cliente; patrocinador
+phrase | s | expressão; frase
+sentence | s | frase; sentença
+preservative | s | conservante
+private | a | particular; privado
+prospect | s | perspectiva; possível cliente
+question | s | pergunta; questão
+quote | s | citação; orçamento; cotação
+rate | s | taxa; tarifa; índice
+rent | s | aluguel
+rent | v | alugar
+spectacles | s | óculos
+store | s | loja
+store | v | guardar; armazenar
+tax | s | imposto
+terrific | a | ótimo; fantástico
+fire | v | demitir; atirar; disparar
+fire | s | fogo; incêndio
+save | v | salvar; economizar; guardar
+spend | v | gastar; passar
+wonder | v | perguntar-se; querer saber
+wonder | s | maravilha; admiração
+matter | v | importar; ter importância
+matter | s | assunto; questão; matéria
+issue | s | problema; questão; edição
+figure | s | número; figura
+figure out | v | descobrir; entender
+hang out | v | passar o tempo; sair com amigos
+crush | s | paquera; paixão passageira
+awesome | a | incrível; demais; impressionante
+weird | a | estranho; esquisito
+cool | a | legal; fresco
+sick | a | doente
+fancy | a | chique; sofisticado
+nice | a | legal; agradável; bom; simpático
+kid | s | criança; garoto
+kid | v | brincar; estar brincando
+guy | s | cara; sujeito; rapaz
+guys | s | pessoal; galera; caras
+dude | s | cara; mano
+stuff | s | coisas; negócio
+mess | s | bagunça; confusão
+god | s | Deus; deus
+christmas | s | Natal
+easter | s | Páscoa
+# Trabalho, carga e estrada
+load | s | carga; carregamento
+load | v | carregar
+unload | v | descarregar
+pickup | s | coleta; retirada; picape
+pick up | v | pegar; buscar; coletar; atender
+drop-off | s | entrega; ponto de entrega
+drop off | v | deixar; entregar
+freight | s | frete; carga
+shipment | s | remessa; carga; envio
+ship | v | enviar; despachar
+ship | s | navio
+shipping | s | envio; frete; transporte
+carrier | s | transportadora; operadora
+broker | s | corretor; intermediário
+dispatcher | s | despachante; quem programa as viagens
+trailer | s | carreta; reboque; trailer
+layover | s | parada; escala; espera entre viagens
+bill of lading | s | conhecimento de embarque
+weigh station | s | balança; posto de pesagem
+truck stop | s | posto de caminhoneiros; parada de caminhões
+dock | s | doca; cais
+warehouse | s | armazém; depósito; galpão
+forklift | s | empilhadeira
+tow truck | s | guincho
+toll | s | pedágio
+lane | s | faixa; pista
+shift | s | turno; mudança
+schedule | s | horário; programação; cronograma
+schedule | v | agendar; programar; marcar
+delivery | s | entrega; parto
+deadline | s | prazo
+invoice | s | fatura; nota fiscal
+fee | s | taxa; tarifa
+fuel | s | combustível
+gas station | s | posto de gasolina
+highway | s | rodovia; estrada
+freeway | s | rodovia; autoestrada
+driver's license | s | carteira de motorista
+flat tire | s | pneu furado
+tire | s | pneu
+wheel | s | roda; volante
+brake | s | freio
+brake | v | frear

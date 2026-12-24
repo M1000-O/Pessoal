@@ -1,0 +1,326 @@
+# Palavras de ligação do português e como se dizem em inglês.
+#
+# português | classe | traduções, a melhor primeiro
+#
+o | d | the
+a | d | the
+os | d | the
+as | d | the
+um | d | a; an; one
+uma | d | a; an; one
+uns | d | some
+umas | d | some
+eu | p | I
+tu | p | you
+você | p | you
+vocês | p | you; you guys
+ele | p | he; it
+ela | p | she; it
+nós | p | we; us
+a gente | p | we; us
+eles | p | they
+elas | p | they
+me | p | me; myself
+mim | p | me
+te | p | you
+ti | p | you
+se | c | if
+se | p | himself; herself; themselves; each other
+nos | p | us; ourselves
+lhe | p | him; her; you
+lhes | p | them; you
+comigo | p | with me
+contigo | p | with you
+consigo | p | with him; with her
+conosco | p | with us
+meu | p | my; mine
+minha | p | my; mine
+meus | p | my; mine
+minhas | p | my; mine
+teu | p | your; yours
+tua | p | your; yours
+teus | p | your; yours
+tuas | p | your; yours
+seu | p | your; his; her; their; its
+sua | p | your; his; her; their; its
+seus | p | your; his; her; their; its
+suas | p | your; his; her; their; its
+nosso | p | our; ours
+nossa | p | our; ours
+nossos | p | our; ours
+nossas | p | our; ours
+nossa | i | wow; my goodness
+dele | p | his
+dela | p | her; hers
+deles | p | their; theirs
+delas | p | their; theirs
+este | p | this
+esta | p | this
+isto | p | this
+estes | p | these
+estas | p | these
+esse | p | that; this
+essa | p | that; this
+isso | p | that; this; it
+esses | p | those; these
+essas | p | those; these
+aquele | p | that
+aquela | p | that
+aquilo | p | that
+aqueles | p | those
+aquelas | p | those
+quem | p | who; whom
+que | p | that; which; who; what
+que | c | that; than
+o que | p | what
+qual | p | which; what
+quais | p | which; what
+cujo | p | whose
+cuja | p | whose
+quanto | p | how much; how long
+quanta | p | how much
+quantos | p | how many
+quantas | p | how many
+alguém | p | someone; somebody; anyone
+ninguém | p | nobody; no one
+algo | p | something; anything
+nada | p | nothing; anything
+tudo | p | everything; all
+todo | p | every; all; whole
+toda | p | every; all; whole
+todos | p | everyone; everybody; all
+todas | p | all; every
+todo mundo | p | everybody; everyone
+algum | p | some; any
+alguma | p | some; any
+alguns | p | some; a few
+algumas | p | some; a few
+nenhum | p | none; no; any
+nenhuma | p | none; no; any
+cada | p | each; every
+outro | p | other; another
+outra | p | other; another
+outros | p | others; other
+outras | p | others; other
+mesmo | a | same
+mesmo | r | even; really
+mesma | a | same
+qualquer | p | any
+qualquer coisa | p | anything
+muito | r | very; a lot; too
+muito | p | much; a lot of
+muita | p | much; a lot of
+muitos | p | many; a lot of
+muitas | p | many; a lot of
+pouco | r | little; not much
+pouco | p | little; few
+poucos | p | few
+poucas | p | few
+vários | p | several; various; many
+várias | p | several; various; many
+ambos | p | both
+de | e | of; from; by
+do | e | of the; from the
+da | e | of the; from the
+dos | e | of the; from the
+das | e | of the; from the
+em | e | in; on; at
+no | e | in the; on the; at the
+na | e | in the; on the; at the
+nos | e | in the; on the; at the
+nas | e | in the; on the; at the
+num | e | in a; on a
+numa | e | in a; on a
+ao | e | to the; at the
+à | e | to the; at the
+aos | e | to the; at the
+às | e | to the; at
+por | e | by; for; through; per
+pelo | e | by the; for the; through the
+pela | e | by the; for the; through the
+pelos | e | by the; for the
+pelas | e | by the; for the
+para | e | for; to
+pra | e | for; to
+pro | e | for the; to the
+com | e | with
+sem | e | without
+sob | e | under
+sobre | e | about; on; over
+entre | e | between; among
+até | e | until; to; up to
+até | r | even
+desde | e | since; from
+contra | e | against
+durante | e | during; for
+após | e | after
+ante | e | before
+perante | e | before
+conforme | c | as; according to
+segundo | e | according to
+através de | e | through
+antes de | e | before
+depois de | e | after
+perto de | e | near; close to
+longe de | e | far from
+dentro de | e | inside; within; in
+fora de | e | outside; out of
+embaixo de | e | under; below
+em cima de | e | on top of; on
+ao lado de | e | next to; beside
+em frente de | e | in front of
+atrás de | e | behind
+por causa de | e | because of
+apesar de | e | despite; in spite of
+em vez de | e | instead of
+e | c | and
+ou | c | or
+mas | c | but
+porém | c | but; however
+porque | c | because
+por que | r | why
+por quê | r | why
+porquê | s | reason
+pois | c | because; since; for
+portanto | c | therefore; so
+então | r | then; so
+embora | c | although; though
+embora | r | away
+enquanto | c | while
+quando | c | when
+quando | r | when
+como | c | how; as; like
+como | r | how
+onde | r | where
+aonde | r | where
+não | r | no; not; don't
+sim | r | yes
+também | r | also; too; as well
+só | r | only; just
+só | a | alone
+apenas | r | only; just
+já | r | already; now
+ainda | r | still; yet
+sempre | r | always
+nunca | r | never
+jamais | r | never; ever
+agora | r | now
+hoje | r | today
+ontem | r | yesterday
+amanhã | r | tomorrow
+aqui | r | here
+ali | r | there
+aí | r | there
+lá | r | there
+cá | r | here
+mais | r | more; most; plus
+menos | r | less; minus; fewer
+bem | r | well; very
+bem | s | good
+mal | r | badly; hardly
+mal | s | evil; harm
+talvez | r | maybe; perhaps
+quase | r | almost; nearly
+demais | r | too much; too
+assim | r | like this; so; thus
+logo | r | soon; right away
+cedo | r | early
+tarde | r | late
+tarde | s | afternoon
+dentro | r | inside
+fora | r | outside; out
+atrás | r | behind; ago
+antes | r | before
+depois | r | after; later; then
+perto | r | near; close
+longe | r | far; far away
+junto | r | together
+tão | r | so; as
+tanto | r | so much; as much
+tal | p | such
+ser | v | be
+estar | v | be
+ter | v | have
+haver | v | there be; have; exist
+ir | v | go
+vir | v | come
+fazer | v | do; make
+poder | v | can; may; be able to
+poder | s | power
+dever | v | should; must; owe
+dever | s | duty
+querer | v | want
+saber | v | know
+dar | v | give
+ficar | v | stay; get; become; be; keep
+pôr | v | put; set
+dizer | v | say; tell
+falar | v | speak; talk; say
+ver | v | see; watch
+achar | v | think; find
+pegar | v | take; get; catch; pick up
+levar | v | take; carry; lead
+trazer | v | bring
+deixar | v | let; leave
+passar | v | pass; spend; go by; iron
+tomar | v | take; drink
+oi | i | hi; hey
+olá | i | hello; hi
+alô | i | hello
+tchau | i | bye; goodbye
+obrigado | i | thank you; thanks
+obrigada | i | thank you; thanks
+valeu | i | thanks
+desculpa | i | sorry
+desculpa | s | excuse; apology
+por favor | i | please
+bom dia | i | good morning
+boa tarde | i | good afternoon
+boa noite | i | good night; good evening
+zero | n | zero
+um | n | one
+dois | n | two
+duas | n | two
+três | n | three
+quatro | n | four
+cinco | n | five
+seis | n | six
+sete | n | seven
+oito | n | eight
+nove | n | nine
+dez | n | ten
+onze | n | eleven
+doze | n | twelve
+treze | n | thirteen
+catorze | n | fourteen
+quatorze | n | fourteen
+quinze | n | fifteen
+dezesseis | n | sixteen
+dezessete | n | seventeen
+dezoito | n | eighteen
+dezenove | n | nineteen
+vinte | n | twenty
+trinta | n | thirty
+quarenta | n | forty
+cinquenta | n | fifty
+sessenta | n | sixty
+setenta | n | seventy
+oitenta | n | eighty
+noventa | n | ninety
+cem | n | hundred; a hundred
+cento | n | hundred
+duzentos | n | two hundred
+trezentos | n | three hundred
+quinhentos | n | five hundred
+mil | n | thousand; a thousand
+milhão | n | million
+bilhão | n | billion
+trilhão | n | trillion
+primeiro | a | first
+segundo | a | second
+segundo | s | second
+terceiro | a | third
+meio | a | half
+meio | s | middle; means; way
+meio | r | kind of; a bit
+metade | s | half
