@@ -16,7 +16,7 @@ data class ExpressaoAchada(val texto: String, val nome: String, val sentido: Str
  *
  * O formato dos padrões está explicado no começo de assets/curadoria/expressoes_en.txt.
  */
-class Expressoes(lista: String, private val verbos: Verbos) {
+class Expressoes(private val lista: String, private val verbos: Verbos) {
     class Simplificada(val texto: String, val expressoes: List<ExpressaoAchada>)
 
     private sealed interface Peca
@@ -46,6 +46,11 @@ class Expressoes(lista: String, private val verbos: Verbos) {
             val padrao = Padrao(compilar(molde), simples.takeIf { it != "=" }, sentido, campos.getOrNull(3))
             for (palavra in inicios(padrao.pecas)) porInicio.getOrPut(palavra) { ArrayList() } += padrao
         }
+    }
+
+    /** Todas as expressões da lista que têm frase de exemplo, com o nome de dicionário. */
+    val paraEstudar: List<ExpressaoAchada> by lazy {
+        lerLista(lista).mapNotNull { it.getOrNull(3) }.mapNotNull { exemplo -> simplificar(exemplo).expressoes.firstOrNull { it.exemplo == exemplo } }
     }
 
     fun simplificar(frase: String): Simplificada {

@@ -5,6 +5,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ExpressoesTest {
+    @Test fun `toda expressao da lista serve para estudar`() {
+        val todas = Expressoes(ListasDeTeste.ler("curadoria/expressoes_en.txt"), VerbosIngleses).paraEstudar
+        assertTrue("${todas.size}", todas.size > 450)
+        val gatos = todas.single { it.nome == "rain cats and dogs" }
+        assertEquals("chover muito, chover canivete" to "It's raining cats and dogs.", gatos.sentido to gatos.exemplo)
+        assertEquals(emptyList<String>(), todas.filter { it.nome.isBlank() || it.exemplo.isNullOrBlank() }.map { it.sentido })
+    }
+
     private val ingles = Expressoes(ListasDeTeste.ler("curadoria/expressoes_en.txt"), VerbosIngleses)
     private val portugues = Expressoes(ListasDeTeste.ler("curadoria/expressoes_pt.txt"), VerbosPortugueses(ListasDeTeste.ler("portugues/conjugacoes.tsv")))
 

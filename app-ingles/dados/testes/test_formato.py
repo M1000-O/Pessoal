@@ -16,7 +16,7 @@ class FormatoTest(unittest.TestCase):
         caminho = os.path.join(cls.pasta.name, "d.bin")
         gravar_dicionario(caminho, {"en": amostra.EN, "pt": amostra.PT}, amostra.FRASES, amostra.uso)
         leitor = Leitor(caminho)
-        cls.t = {nome: dict(leitor.percorrer(nome)) for nome in ("en", "pt", "expr_en", "sugestoes", "frases", "memoria_en")}
+        cls.t = {nome: dict(leitor.percorrer(nome)) for nome in ("en", "pt", "expr_en", "sugestoes", "niveis", "frases", "memoria_en")}
         cls.addClassCleanup(cls.pasta.cleanup)
 
     def test_verbetes_de_mesma_chave_ficam_juntos_e_na_ordem(self):
@@ -33,6 +33,10 @@ class FormatoTest(unittest.TestCase):
     def test_sugestoes_mais_usadas_primeiro(self):
         self.assertEqual(json.loads(self.t["sugestoes"]["w"])[:3], [["went", "en"], ["water", "en"], ["well-known", "en"]])
         self.assertEqual(json.loads(self.t["sugestoes"]["vo"]), [["você", "pt"]])
+
+    def test_palavras_por_nivel_mais_usadas_primeiro(self):
+        self.assertEqual(json.loads(self.t["niveis"]["A1"])[:4], ["the", "to", "i", "go"])
+        self.assertEqual(json.loads(self.t["niveis"]["B2"]), ["saw", "polish"])
 
     def test_frases_e_memoria(self):
         self.assertEqual(self.t["frases"]["1"].decode(), "I saw him yesterday.\tEu o vi ontem.")

@@ -2,6 +2,7 @@
 
     en, pt                 chave(palavra) → frequência em dois algarismos (00 a 80) + JSON com os verbetes
     expr_en, expr_pt       primeira palavra → as expressões que começam com ela
+    niveis                 A1 a C2 → as palavras em inglês do nível, as mais usadas primeiro
     sugestoes              começo de palavra (1 a 3 letras) → [["word","en"], ...], as mais usadas primeiro
     frases                 número → "inglês<tab>português"
     memoria_en, memoria_pt chave_de_frase → números das frases com esse texto, separados por espaço
@@ -41,6 +42,7 @@ def gravar_dicionario(caminho: str, verbetes: dict[str, Iterable[dict]], frases:
     """
     tabelas: dict[str, dict[str, bytes]] = {}
     comecos: dict[str, list[tuple[float, str, str]]] = {}
+    niveis: dict[str, list[tuple[float, str]]] = {}
     for lingua in LINGUAS:
         grupos: dict[str, list[dict]] = {}
         expressoes: dict[str, list[str]] = {}
@@ -57,11 +59,16 @@ def gravar_dicionario(caminho: str, verbetes: dict[str, Iterable[dict]], frases:
         for c, grupo in grupos.items():
             usada = max(0.0, min(8.0, max(frequencia(v["p"], lingua) for v in grupo)))
             tabela[c] = f"{round(usada * 10):02d}".encode() + _json(grupo)
+            if lingua == "en":
+                for v in grupo:
+                    if v.get("n") and v.get("t"):
+                        niveis.setdefault(v["n"], []).append((-frequencia(v["p"], lingua), v["p"]))
             for n in range(1, min(3, len(c)) + 1):
                 comecos.setdefault(c[:n], []).append((-usada, grupo[0]["p"], lingua))
         tabelas[lingua] = tabela
         tabelas[f"expr_{lingua}"] = {k: _json(x) for k, x in expressoes.items()}
     tabelas["sugestoes"] = {k: _json([[p, lingua] for _, p, lingua in sorted(x)[:SUGESTOES]]) for k, x in comecos.items()}
+    tabelas["niveis"] = {n: _json([p for _, p in sorted(x)]) for n, x in niveis.items()}
     tabelas["frases"] = {str(i): f"{en}\t{pt}".encode("utf-8") for i, (en, pt) in enumerate(frases)}
     for coluna, lingua in enumerate(LINGUAS):
         memoria: dict[str, list[str]] = {}

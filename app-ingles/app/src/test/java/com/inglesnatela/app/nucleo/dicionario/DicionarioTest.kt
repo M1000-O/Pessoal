@@ -102,6 +102,11 @@ class DicionarioTest {
         assertEquals(emptyList<String>(), d.procurar("The driver is late.", EN))
     }
 
+    @Test fun `palavras de um nivel`() {
+        assertEquals(listOf("saw", "polish"), d.doNivel("B2"))
+        assertEquals(emptyList<String>(), d.doNivel("Z9"))
+    }
+
     @Test fun `bases de uma palavra`() {
         assertEquals(setOf("saw", "see"), d.bases("saw", EN))
         assertEquals(setOf("vi", "ver"), d.bases("Vi", PT))

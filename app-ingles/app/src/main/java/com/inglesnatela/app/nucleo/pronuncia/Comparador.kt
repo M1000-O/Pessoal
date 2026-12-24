@@ -22,6 +22,9 @@ fun compararFala(alvo: String, hipoteses: List<String>, somDe: (String) -> Strin
         ?: palavras.map { PalavraFalada(it.texto, false, null) }
 }
 
+/** O texto em palavras de um jeito só: "I'm" vira "i am", "2" e "two" viram "2", "colour" vira "color". */
+internal fun palavrasPorExtenso(texto: String): List<String> = unidades(palavrasFaladas(texto)).map { grafia(it.som) }
+
 private class Palavra(val texto: String, val partes: List<String>)
 
 /** Um pedaço do som, com as palavras do texto que ele cobre: "twenty five" é uma unidade só, "25". */

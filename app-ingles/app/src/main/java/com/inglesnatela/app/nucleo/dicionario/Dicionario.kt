@@ -34,6 +34,7 @@ class Dicionario(arquivo: ArquivoDeTabelas) : FrasesProntas {
     private val lados = mapOf(Lingua.EN to Lado(arquivo, "en"), Lingua.PT to Lado(arquivo, "pt"))
     private val sugestoes = arquivo.tabela("sugestoes")
     private val frases = arquivo.tabela("frases")
+    private val niveis = arquivo.tabela("niveis")
 
     /**
      * Os verbetes de uma palavra ou expressão, escrita de qualquer jeito: sem acento, no
@@ -69,6 +70,9 @@ class Dicionario(arquivo: ArquivoDeTabelas) : FrasesProntas {
             if (p != null) Sugestao(p.palavra, lingua, "${p.tipo} de ${v.palavra}") else Sugestao(v.palavra, lingua, v.traducoes.firstOrNull()?.texto ?: v.sentidos.firstOrNull()?.definicao.orEmpty())
         }
     }
+
+    /** As palavras em inglês de um nível, de A1 a C2, das mais usadas para as menos usadas. */
+    fun doNivel(nivel: String): List<String> = niveis.buscar(nivel)?.let(::lerLinhas).orEmpty()
 
     fun exemplos(v: Verbete): List<Exemplo> = v.frases.mapNotNull(::frase)
 
