@@ -86,6 +86,30 @@ class ControleDaTelaTest {
         for (i in caixas.indices) for (j in 0 until i) assertEquals("${caixas[i]} e ${caixas[j]}", 0L, caixas[i].cruzada(caixas[j]).tamanho)
     }
 
+    @Test fun `a traducao nao cresce para baixo dos botoes`() {
+        // "Dirija com segurança neste inverno" é bem mais comprido que o original.
+        val titulo = texto("Drive safely this winter.", 100)
+        fun direita(coluna: Area?): Int {
+            val c = ControleDaTela(pecas, escopo, { coluna }) { fotografei -> fotografei(); Leitura(tela, listOf(titulo)) }
+            c.tocouNoBotao()
+            return c.mostrando.caixas.single().encaixe.area.direita
+        }
+        val solta = direita(null)
+        assertTrue("sem botões por perto ela cresce: $solta", solta > titulo.area.direita + 40)
+        val coluna = Area(solta - 30, 60, solta + 70, 400)
+        assertTrue("para antes da coluna", direita(coluna) < coluna.esquerda)
+        assertEquals("a coluna está em outra altura", solta, direita(coluna.copy(topo = 300)))
+        assertEquals("o original já estava embaixo dela", titulo.area.direita, direita(Area(titulo.area.direita - 60, 60, titulo.area.direita + 40, 400)))
+    }
+
+    @Test fun `a coluna dos botoes tem lugar para trocar de lingua quando a tela tem as duas`() {
+        val pedidas = ArrayList<Int>()
+        for (textos in listOf(listOf(chegou), listOf(chegou, portugues))) {
+            ControleDaTela(pecas, escopo, { pedidas += it; null }) { fotografei -> fotografei(); Leitura(tela, textos) }.tocouNoBotao()
+        }
+        assertEquals("quantos ícones há embaixo do ✕", listOf(2, 3), pedidas)
+    }
+
     @Test fun `um texto que passa da borda da tela nao estraga os outros`() {
         val foto = FotoDaTela(android.graphics.Bitmap.createBitmap(1000, 2000, android.graphics.Bitmap.Config.ARGB_8888))
         for (f in listOf(null, foto)) {

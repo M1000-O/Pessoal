@@ -69,6 +69,7 @@ import com.inglesnatela.app.telas.nome
 import kotlinx.coroutines.delay
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 /**
  * O que aparece por cima dos outros apps depois do toque no botão. A tela fica parada na foto, para a tradução
@@ -171,7 +172,26 @@ private fun DrawScope.traco(a: Area, cor: Color) {
     drawLine(cor, Offset(a.esquerda.toFloat(), y), Offset(a.direita.toFloat(), y), grosso)
 }
 
-/** Toda a sobreposição cabe na coluna do botão: o resto da tela fica para o app de baixo. */
+/**
+ * O ✕ no lugar do botão e, colados nele, os ícones dos modos: embaixo ou, sem lugar, em cima. Fora o cartão,
+ * toda a sobreposição cabe aqui, e o resto da tela fica para o app de baixo.
+ */
+class ColunaDoBotao(livre: Area, bolha: Area, icones: Int, densidade: Float) {
+    val modos: Area
+    val inteira: Area
+
+    init {
+        val vao = (4 * densidade).roundToInt()
+        val pedida = bolha.altura * icones * 9 / 10
+        val abaixo = livre.base - bolha.base - vao
+        val acima = bolha.topo - livre.topo - vao
+        val altura = min(pedida, max(abaixo, acima))
+        val topo = if (abaixo >= pedida || abaixo >= acima) bolha.base + vao else bolha.topo - vao - altura
+        modos = bolha.copy(topo = topo, base = topo + altura)
+        inteira = modos.com(bolha)
+    }
+}
+
 private fun Area.semColuna(bolha: Area) = if (bolha.meioX > meioX) copy(direita = bolha.esquerda) else copy(esquerda = bolha.direita)
 
 /** Quanto do botão o desenho dentro dele ocupa. */
@@ -200,17 +220,12 @@ private fun Recado(texto: String, livre: Area) = Box(Modifier.em(livre).padding(
     }
 }
 
-/** Traduzir a tela inteira ou uma palavra por vez, e para que lado: ícones colados no ✕, embaixo ou em cima dele. */
+/** Traduzir a tela inteira ou uma palavra por vez, e para que lado. */
 @Composable
 private fun Modos(e: Mostrando, livre: Area, bolha: Area, controle: ControleDaTela) {
     val vira = e.podeInverter && e.modo == ModoDoBotao.TELA_INTEIRA
-    val vao = with(LocalDensity.current) { 4.dp.roundToPx() }
-    val pedida = bolha.altura * (if (vira) 27 else 18) / 10
-    val abaixo = livre.base - bolha.base - vao
-    val acima = bolha.topo - livre.topo - vao
-    val altura = min(pedida, max(abaixo, acima))
-    val topo = if (abaixo >= pedida || abaixo >= acima) bolha.base + vao else bolha.topo - vao - altura
-    Surface(Modifier.em(bolha.copy(topo = topo, base = topo + altura)).testTag("modos"), shape = CircleShape, color = Cores.Superficie, contentColor = Cores.Texto, border = BorderStroke(1.dp, Cores.Linha), shadowElevation = 4.dp) {
+    val lugar = ColunaDoBotao(livre, bolha, if (vira) 3 else 2, LocalDensity.current.density).modos
+    Surface(Modifier.em(lugar).testTag("modos"), shape = CircleShape, color = Cores.Superficie, contentColor = Cores.Texto, border = BorderStroke(1.dp, Cores.Linha), shadowElevation = 4.dp) {
         Column(Modifier.padding(2.dp)) {
             Modo("Traduzir a tela toda", R.drawable.ic_tela, e.modo == ModoDoBotao.TELA_INTEIRA, bolha.miolo()) { controle.trocarModo(ModoDoBotao.TELA_INTEIRA) }
             Modo("Traduzir uma palavra por vez", R.drawable.ic_palavra, e.modo == ModoDoBotao.PALAVRA, bolha.miolo()) { controle.trocarModo(ModoDoBotao.PALAVRA) }

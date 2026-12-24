@@ -72,8 +72,12 @@ sealed interface Cartao {
  * O cérebro do botão flutuante: o que cada toque faz e o que aparece por cima da tela. Não desenha nada.
  *
  * [ler] fotografa e lê a tela; ela avisa assim que a foto está tirada, para o app poder desenhar de novo.
+ * [coluna] é onde ficam o ✕ e os ícones dos modos, que tampam o que estiver embaixo deles.
  */
-class ControleDaTela(private val pecas: Pecas, private val escopo: CoroutineScope, private val ler: suspend (fotografei: () -> Unit) -> Leitura) {
+class ControleDaTela(
+    private val pecas: Pecas, private val escopo: CoroutineScope, private val coluna: (icones: Int) -> Area? = { null },
+    private val ler: suspend (fotografei: () -> Unit) -> Leitura,
+) {
     private val atual = MutableStateFlow<EstadoDaTela>(Parado)
     val estado: StateFlow<EstadoDaTela> = atual.asStateFlow()
     private var leituraEmCurso: Job? = null
@@ -137,11 +141,12 @@ class ControleDaTela(private val pecas: Pecas, private val escopo: CoroutineScop
             if (e is Mostrando && e.leitura === m.leitura) e.copy(prontas = e.prontas + (m.de to caixas), traduzindo = !acabou) else e
         }
         publicar(emptyList(), textos.isEmpty())
+        val botoes = coluna(if (m.podeInverter) 3 else 2)
         traducaoEmCurso = escopo.launch {
             try {
                 val tradutor = pecas.cerebro().tradutor
                 withContext(pecas.fundo) {
-                    val montador = Montador(m.leitura)
+                    val montador = Montador(m.leitura, botoes)
                     val caixas = ArrayList<CaixaTraduzida>()
                     tradutor.emPartes(textos.map { it.texto }, m.de, PARTE, { isActive }) { i, t ->
                         if (t.origem != Origem.IGUAL && chave(t.traduzido) != chave(t.original)) caixas += montador.montar(textos[i], t)
@@ -229,7 +234,7 @@ class ControleDaTela(private val pecas: Pecas, private val escopo: CoroutineScop
 }
 
 /** Monta as caixas de uma tela, de cima para baixo, sem deixar uma cobrir a outra. */
-private class Montador(private val leitura: Leitura) {
+private class Montador(private val leitura: Leitura, private val botoes: Area?) {
     private val postas = ArrayList<Area>()
     /** Texto encostado na borda da tela fica feio e ruim de ler. */
     private val semBeirada = leitura.tela.let { val beirada = it.largura / 50; it.copy(esquerda = it.esquerda + beirada, direita = it.direita - beirada) }
@@ -244,7 +249,7 @@ private class Montador(private val leitura: Leitura) {
         val rente = (original.letra / 4).toInt()
         val semNada = foto?.folga(t.area, semBeirada, rente)
         val vazio = semNada?.let { it.copy(esquerda = it.esquerda + respiro, direita = it.direita - respiro) } ?: t.espaco.com(t.area).cruzada(leitura.tela)
-        val livre = aosLados(vazio, linhas, outros, respiro)
+        val livre = aosLados(vazio, linhas, outros + listOfNotNull(botoes), respiro)
         val texto = TextoMontado(traducao.traduzido, negrito = foto?.negrito(t, original.letra) == true)
         val encaixe = encaixar(linhas, original.letra, t.espaco, livre, texto) { larga ->
             val base = foto?.descida(larga, leitura.tela) ?: max(t.espaco.base, larga.base)

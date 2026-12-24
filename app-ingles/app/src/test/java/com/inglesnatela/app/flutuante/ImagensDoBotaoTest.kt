@@ -63,9 +63,9 @@ abstract class ImagensDoBotao(private val nome: String, aparelho: String, letra:
         fun dp(v: Int) = (v * m.density).toInt()
         deBaixo = montar(app, m.widthPixels, m.heightPixels)
         pecas.preferencias.mudar { it.copy(modo = modo) }
-        val controle = ControleDaTela(pecas, CoroutineScope(Dispatchers.Main.immediate)) { fotografei -> fotografei(); deBaixo.ler(comFoto) }
         val livre = deBaixo.area.copy(topo = dp(24), base = deBaixo.altura - dp(24))
         val bolha = LugarDaBolha(livre, dp(40), dp(4)).em(1f, 0.4f)
+        val controle = ControleDaTela(pecas, CoroutineScope(Dispatchers.Main.immediate), { ColunaDoBotao(livre, bolha, it, m.density).inteira }) { fotografei -> fotografei(); deBaixo.ler(comFoto) }
         tela.setContent { CompositionLocalProvider(LocalPecas provides pecas) { Tema { CamadaDeTraducao(controle, livre, bolha, { _, _ -> }) } } }
         tela.runOnUiThread { controle.tocouNoBotao() }
         tela.waitForIdle()

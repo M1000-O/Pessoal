@@ -1,0 +1,4 @@
+# O que o Android deve preparar logo depois da instalação. Sem isto ele vai aprendendo
+# com o uso, e os primeiros toques no botão flutuante saem lentos.
+HSPLcom/inglesnatela/app/**->**(**)**
+Lcom/inglesnatela/app/**;

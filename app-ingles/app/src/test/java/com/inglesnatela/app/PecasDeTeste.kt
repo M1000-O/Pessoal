@@ -14,8 +14,13 @@ import kotlinx.coroutines.Dispatchers
 object PecasDeTeste {
     private val cerebro by lazy { Cerebro(Camadas(ListasDeTeste::ler), MotorDeTeste.exigir(), DicionarioDeTeste.dicionario, DetectorDeIdioma(FrequenciasDeTeste.exigir())) }
 
+    /** Verdade quando alguém já abriu o cérebro das últimas peças montadas. */
+    var abriu = false
+        private set
+
     fun montar(): Pecas {
         val app = ApplicationProvider.getApplicationContext<Application>() as Aplicativo
-        return Pecas(app, Dispatchers.Main.immediate) { cerebro }.also { app.pecas = it }
+        abriu = false
+        return Pecas(app, Dispatchers.Main.immediate) { cerebro.also { abriu = true } }.also { app.pecas = it }
     }
 }

@@ -27,6 +27,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.inglesnatela.app.AtividadePrincipal
 import com.inglesnatela.app.R
+import com.inglesnatela.app.dados.Ajustes
 import com.inglesnatela.app.nucleo.Lingua
 import com.inglesnatela.app.pecas
 import com.inglesnatela.app.telas.LocalPecas
@@ -57,6 +58,8 @@ class ServicoDeTela : AccessibilityService() {
     public override fun onServiceConnected() {
         desligar()
         ligado = BotaoNaTela(this).also { pecas.botaoNaTela = it }
+        // O serviço fica ligado o tempo todo; assim quem espera as listas abrirem é o celular, e não a pessoa.
+        pecas.aquecer()
     }
 
     override fun onAccessibilityEvent(evento: AccessibilityEvent) { ligado?.aconteceu(evento) }
@@ -101,7 +104,9 @@ class BotaoNaTela(private val servico: AccessibilityService) {
     var escutando = 0
         private set
 
-    private val controle = ControleDaTela(pecas, escopo) { fotografei -> captura.ler(medidas.tela, ::sairDaFrente, fotografei) }
+    private val controle: ControleDaTela = ControleDaTela(pecas, escopo, { ColunaDoBotao(medidas.livre, lugarDaBolha(), it, contexto.resources.displayMetrics.density).inteira }) { fotografei ->
+        captura.ler(medidas.tela, ::sairDaFrente, fotografei)
+    }
     private val camada = JanelaPorCima(contexto, janelas, controle::voltar) { Conteudo() }
     private val bolha = Bolha(contexto, janelas, object : Bolha.AoUsar {
         override fun tocar() = controle.tocouNoBotao()
@@ -140,6 +145,8 @@ class BotaoNaTela(private val servico: AccessibilityService) {
         }
     }
 
+    private fun lugarDaBolha(a: Ajustes = pecas.preferencias.ajustes.value) = bolha.lugar(medidas.livre, a.bolhaX, a.bolhaY, a.botao)
+
     private fun porNaFrente(nova: Frente) {
         frente = nova
         val a = pecas.preferencias.ajustes.value
@@ -172,7 +179,7 @@ class BotaoNaTela(private val servico: AccessibilityService) {
         val ajustes by pecas.preferencias.ajustes.collectAsStateWithLifecycle()
         Tema {
             CamadaDeTraducao(
-                controle, medidas.livre, bolha.lugar(medidas.livre, ajustes.bolhaX, ajustes.bolhaY, ajustes.botao), ::abrirNoDicionario,
+                controle, medidas.livre, lugarDaBolha(ajustes), ::abrirNoDicionario,
                 // As posições contam a partir do canto da tela, e a janela pode começar depois dos botões do Android.
                 Modifier.layout { peca, limites ->
                     val p = peca.measure(Constraints.fixed(medidas.tela.largura, medidas.tela.altura))

@@ -58,7 +58,7 @@ class CamadaDeTraducaoTest {
     private fun mostrar(app: (android.content.Context, Int, Int) -> TelaDeMentira = TelaDeMentira::cargas, ler: (suspend (() -> Unit) -> Leitura)? = null) {
         val medida = RuntimeEnvironment.getApplication().resources.displayMetrics
         deBaixo = app(RuntimeEnvironment.getApplication(), medida.widthPixels, medida.heightPixels)
-        controle = ControleDaTela(pecas, escopo, ler ?: { fotografei -> fotografei(); deBaixo.ler() })
+        controle = ControleDaTela(pecas, escopo, ler = ler ?: { fotografei -> fotografei(); deBaixo.ler() })
         val livre = deBaixo.area.copy(topo = 60, base = deBaixo.altura - 60)
         tela.setContent { CompositionLocalProvider(LocalPecas provides pecas) { Tema { CamadaDeTraducao(controle, livre, bolha, { p, l -> noDicionario = p to l }) } } }
         tela.runOnUiThread { controle.tocouNoBotao() }

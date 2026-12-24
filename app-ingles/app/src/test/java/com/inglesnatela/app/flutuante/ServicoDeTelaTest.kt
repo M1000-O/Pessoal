@@ -101,6 +101,24 @@ class ServicoDeTelaTest {
         assertNotNull(botao)
     }
 
+    @Test fun `as listas e o dicionario abrem com o botao, para o primeiro toque nao esperar`() {
+        assertTrue(PecasDeTeste.abriu)
+    }
+
+    @Test fun `a traducao nao cresce para baixo dos botoes`() {
+        val inteira = Area(0, 0, 1080, 2340)
+        val b = (botao!!.layoutParams as WindowManager.LayoutParams)
+        // Um texto que termina antes do botão, dentro de um cartão que vai até a borda da tela.
+        val titulo = noDoAndroid(Area(b.x - 400, b.y + 20, b.x - 60, b.y + 80), "Drive safely this winter.")
+        val cartao = noDoAndroid(Area(40, b.y, 1080, b.y + 100), filhos = listOf(titulo)) { isClickable = true }
+        shadowOf(servico).setWindows(listOf(janelaDoAndroid(AccessibilityWindowInfo.TYPE_APPLICATION, inteira, noDoAndroid(inteira, filhos = listOf(cartao)))))
+        botao!!.performClick()
+        tela.esperar("Dirija com segurança neste inverno.")
+        val traducao = tela.onNodeWithText("Dirija com segurança neste inverno.").fetchSemanticsNode().boundsInRoot
+        val fechar = tela.onNodeWithContentDescription("Fechar a tradução").fetchSemanticsNode().boundsInRoot
+        assertTrue("$traducao embaixo de $fechar", traducao.right <= fechar.left)
+    }
+
     @Test fun `o botao some quando so atrapalha`() {
         pecas.semBotao.value = true
         esperar()
