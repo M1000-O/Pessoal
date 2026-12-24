@@ -1,0 +1,11 @@
+# dependências e site compilado: voltam com npm install e npm run build
+node_modules/
+dist/
+
+# pasta de trabalho da CLI da Netlify (npx netlify dev)
+.netlify/
+
+# senhas e chaves nunca vão para o GitHub; só o modelo, sem valores, vai
+.env
+.env.*
+!.env.example
