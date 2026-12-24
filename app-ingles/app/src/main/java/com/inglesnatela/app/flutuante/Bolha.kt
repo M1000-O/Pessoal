@@ -65,6 +65,9 @@ class Bolha(private val contexto: Context, private val janelas: WindowManager, p
     var lixo: Area? = null
         private set
 
+    /** Onde o botão fica quando está à vista. */
+    fun lugar(livre: Area, x: Float, y: Float): Area = LugarDaBolha(livre, lado, recuo).em(x, y)
+
     fun mostrar(livre: Area, x: Float, y: Float) {
         this.livre = livre
         lugar = LugarDaBolha(livre, lado, recuo)

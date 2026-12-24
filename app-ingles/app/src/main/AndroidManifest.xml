@@ -18,6 +18,7 @@
         android:name=".Aplicativo"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/copia_do_sistema"
+        android:enableOnBackInvokedCallback="true"
         android:fullBackupContent="false"
         android:icon="@mipmap/icone"
         android:label="@string/app_name"
@@ -34,6 +35,23 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".flutuante.ServicoDeTela"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/servico_de_tela" />
+        </service>
+        <activity
+            android:name=".flutuante.AtividadeDoMicrofone"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Invisivel" />
 
         <!-- A parte da mesma biblioteca que guardaria e mandaria as estatísticas. -->
         <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" tools:node="remove" />

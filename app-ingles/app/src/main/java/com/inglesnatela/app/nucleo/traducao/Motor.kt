@@ -9,4 +9,7 @@ interface Motor {
 
     /** Traduz uma frase e diz de que palavra veio cada parte. Nulo se o motor não souber. */
     fun alinhar(frase: String, de: Lingua): Alinhada? = null
+
+    /** Deixa um sentido pronto antes da primeira tradução. */
+    fun preparar(de: Lingua) = Unit
 }

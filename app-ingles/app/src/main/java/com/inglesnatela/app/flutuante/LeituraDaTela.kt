@@ -18,6 +18,7 @@ class No(
     val senha: Boolean = false,
     val clicavel: Boolean = false,
     val filhos: Sequence<No> = emptySequence(),
+    val app: String? = null,
     /** Custa caro: só é pedido quando não há foto da tela. */
     val detalhes: () -> DetalhesDoTexto? = { null },
 )
@@ -30,10 +31,10 @@ class Janela(val tipo: TipoDeJanela, val area: Area, val raiz: () -> No?)
 class TextoDoApp(val texto: TextoNaTela, val janela: Int, val detalhes: () -> DetalhesDoTexto?)
 
 /** Tudo o que os apps informam. [janelas] vai da que está na frente para a de trás. */
-class LidoDosApps(val textos: List<TextoDoApp>, val proibidas: List<Area>, val janelas: List<Area>, val tecladoAberto: Boolean)
+class LidoDosApps(val textos: List<TextoDoApp>, val proibidas: List<Area>, val janelas: List<Area>, val tecladoAberto: Boolean, val apps: Set<String> = emptySet())
 
-/** O que havia na tela na hora do toque. */
-class Leitura(val tela: Area, val textos: List<TextoNaTela>, val foto: FotoDaTela? = null, val protegidas: List<Area> = emptyList(), val tecladoAberto: Boolean = false) {
+/** O que havia na tela na hora do toque, e de quais [apps]. */
+class Leitura(val tela: Area, val textos: List<TextoNaTela>, val foto: FotoDaTela? = null, val protegidas: List<Area> = emptyList(), val tecladoAberto: Boolean = false, val apps: Set<String> = emptySet()) {
     /** Falso onde o app não deixa fotografar: ali a foto é toda preta e as cores dela não servem. */
     fun temFoto(area: Area) = foto != null && protegidas.none { it.contem(area.meioX, area.meioY) }
 }
@@ -41,12 +42,13 @@ class Leitura(val tela: Area, val textos: List<TextoNaTela>, val foto: FotoDaTel
 /** Percorre as janelas, da frente para trás, e junta os textos que estão à vista. Para quando [continuar] diz não. */
 fun lerJanelas(janelas: List<Janela>, tela: Area, continuar: () -> Boolean = { true }): LidoDosApps {
     val lendo = Caminhada(continuar)
+    val apps = LinkedHashSet<String>()
     val lidas = janelas.filter { it.tipo != TipoDeJanela.OUTRA }
     for ((i, janela) in lidas.withIndex()) when {
         janela.tipo == TipoDeJanela.TECLADO || janela.tipo == TipoDeJanela.SISTEMA && janela.area.fina(tela) -> lendo.proibidas += janela.area
-        else -> janela.raiz()?.let { lendo.andar(it, i, null, false) }
+        else -> janela.raiz()?.let { raiz -> raiz.app?.let(apps::add); lendo.andar(raiz, i, null, false) }
     }
-    return LidoDosApps(lendo.prontos(), lendo.proibidas, lidas.map { it.area }, lidas.any { it.tipo == TipoDeJanela.TECLADO })
+    return LidoDosApps(lendo.prontos(), lendo.proibidas, lidas.map { it.area }, lidas.any { it.tipo == TipoDeJanela.TECLADO }, apps)
 }
 
 /** As barras do relógio e dos botões do Android; um aviso que desce ou a cortina são maiores. */
@@ -225,7 +227,7 @@ fun montarLeitura(lido: LidoDosApps, foto: FotoDaTela?, imagem: List<TextoNaTela
     val comLugar = juntarTextos(doApp.map { it.texto }, null, lido.proibidas).map { porTexto.getValue(it).comLugarInformado() }
     // Do que passa da borda vale a parte que aparece.
     val todos = (daFoto + comLugar).filter { it.area.cruzada(tela).tamanho > 0 }.sortedWith(compareBy({ it.area.topo }, { it.area.esquerda }))
-    return Leitura(tela, todos, foto, semFoto.map { lido.janelas[it] }, lido.tecladoAberto)
+    return Leitura(tela, todos, foto, semFoto.map { lido.janelas[it] }, lido.tecladoAberto, lido.apps)
 }
 
 /** Um app como o do banco sai todo preto na foto, mas ainda informa os textos. */

@@ -30,8 +30,11 @@ data class Area(val esquerda: Int, val topo: Int, val direita: Int, val base: In
 
 enum class OrigemDoTexto { APP, IMAGEM }
 
-/** Uma palavra com o lugar dela na tela. [posicao] é onde ela começa no texto, ou -1 quando ainda não se sabe. */
-data class PedacoLido(val texto: String, val area: Area, val linha: Int, val posicao: Int = -1)
+/**
+ * Uma palavra com o lugar dela na tela. [posicao] é onde ela começa no texto, ou -1 quando ainda não se sabe.
+ * [certeza] vai de 0 a 1: é o quanto a leitura da imagem acredita no que leu.
+ */
+data class PedacoLido(val texto: String, val area: Area, val linha: Int, val posicao: Int = -1, val certeza: Float = 1f)
 
 /** Um texto que está na tela. */
 data class TextoNaTela(
@@ -160,8 +163,11 @@ private fun soDaImagem(bloco: List<Lida>): List<TextoNaTela> {
             }
         }
         TextoNaTela(texto.toString(), pedacos.map { it.area }.reduce(Area::com), OrigemDoTexto.IMAGEM, pedacos)
-    }.filter { t -> t.texto.count(Char::isLetter) >= 2 }
+    }.filter { t -> t.texto.count(Char::isLetter) >= 2 && t.pedacos.sumOf { it.certeza.toDouble() } / t.pedacos.size >= CERTEZA_MINIMA }
 }
+
+/** Abaixo disso o mais comum é um desenho lido como se fosse letra. */
+private const val CERTEZA_MINIMA = 0.5
 
 /** A palavra sem acento, maiúscula nem as letras que a leitura de imagem costuma trocar: "lllinois" e "Illinois" dão o mesmo. */
 private fun forma(palavra: String): String = buildString {

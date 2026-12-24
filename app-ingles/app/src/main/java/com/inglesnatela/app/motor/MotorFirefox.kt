@@ -57,9 +57,8 @@ class MotorFirefox(private val fios: Int, private val abrir: (nome: String) -> B
         return bytes.toList().chunked(2).map { (inicio, fim) -> letras[inicio] until letras[fim] }
     }
 
-    /** Deixa um sentido pronto antes da primeira tradução. */
     @Synchronized
-    fun preparar(de: Lingua) {
+    override fun preparar(de: Lingua) {
         val sentido = sentido(de)
         if (carregado[sentido]) return
         if (motor == 0L) motor = PonteNativa.criar(fios)

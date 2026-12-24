@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sem tipos de evento: o app só pede avisos ao Android enquanto a tradução está na tela. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRetrieveInteractiveWindows|flagIncludeNotImportantViews"
+    android:canRetrieveWindowContent="true"
+    android:canTakeScreenshot="true"
+    android:description="@string/servico_descricao"
+    android:notificationTimeout="100"
+    android:settingsActivity="com.inglesnatela.app.AtividadePrincipal"
+    android:summary="@string/servico_resumo"
+    tools:ignore="UnusedAttribute" />

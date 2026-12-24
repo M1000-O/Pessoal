@@ -83,6 +83,8 @@ class ControleDaTela(private val pecas: Pecas, private val escopo: CoroutineScop
     fun comecar() {
         parar()
         atual.value = Fotografando
+        // Enquanto a tela é lida o tradutor já vai abrindo.
+        escopo.launch(pecas.fundo) { pecas.cerebro().preparar(Lingua.EN) }
         leituraEmCurso = escopo.launch {
             try {
                 val leitura = withTimeout(PACIENCIA) { ler { atual.compareAndSet(Fotografando, Lendo) } }

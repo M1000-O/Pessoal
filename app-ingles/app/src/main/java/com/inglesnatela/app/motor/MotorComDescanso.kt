@@ -12,6 +12,7 @@ class MotorComDescanso(private val motor: MotorFirefox, private val minutos: Lon
     private var descanso: ScheduledFuture<*>? = null
 
     override fun traduzir(textos: List<String>, de: Lingua) = motor.traduzir(textos, de).also { adiar() }
+    override fun preparar(de: Lingua) = motor.preparar(de).also { adiar() }
     override fun alinhar(frase: String, de: Lingua) = motor.alinhar(frase, de).also { adiar() }
 
     @Synchronized

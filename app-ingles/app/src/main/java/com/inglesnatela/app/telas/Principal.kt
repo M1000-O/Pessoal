@@ -44,6 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.inglesnatela.app.Pecas
 import com.inglesnatela.app.R
@@ -78,6 +79,12 @@ class ModeloDoApp(val pecas: Pecas, val escopo: CoroutineScope, abaInicial: Aba 
     /** Durante o treino o menu some, para sobrar espaço e não haver toque errado. */
     val treinando get() = aba == Aba.TREINAR && treino.atual != null
 
+    fun abrirPalavra(palavra: String, lingua: Lingua) {
+        folha = null
+        dicionario.abrir(palavra, lingua)
+        aba = Aba.DICIONARIO
+    }
+
     fun abrirSalvo(s: Salvo) {
         folha = if (' ' in s.en.trim()) Folha.Frase(FraseTraduzida(s.en, s.pt, Lingua.EN, Origem.MOTOR, emptyList(), emptyList())) else Folha.Palavra(Toque(s.en, 0, Lingua.EN))
     }
@@ -94,6 +101,12 @@ fun AppInteiro(modelo: ModeloDoApp) = CompositionLocalProvider(LocalPecas provid
     Tema {
         val ajustes by modelo.pecas.preferencias.ajustes.collectAsStateWithLifecycle()
         LaunchedEffect(Unit) { modelo.pecas.aquecer() }
+        // O botão flutuante é para os outros apps; aqui ele só aparece onde a pessoa liga e ajusta o botão.
+        val ajustando = !ajustes.boasVindasVistas || modelo.aba == Aba.AJUSTES
+        LifecycleResumeEffect(ajustando) {
+            modelo.pecas.semBotao.value = !ajustando
+            onPauseOrDispose { modelo.pecas.semBotao.value = false }
+        }
         if (!ajustes.boasVindasVistas) Scaffold(containerColor = Cores.Fundo) { margem -> TelaBoasVindas({ modelo.pecas.preferencias.mudar { it.copy(boasVindasVistas = true) } }, Modifier.padding(margem)) }
         else BoxWithConstraints(Modifier.fillMaxSize()) {
             // Com o celular deitado falta altura: o menu vai para o lado.
@@ -157,13 +170,8 @@ private fun MenuDoLado(modelo: ModeloDoApp) = NavigationRail(containerColor = Co
 @Composable
 private fun FolhaAberta(modelo: ModeloDoApp, folha: Folha) = ModalBottomSheet({ modelo.folha = null }, sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)), containerColor = Cores.Superficie, contentWindowInsets = { WindowInsets(0) }) {
     ComLetraDoApp { Box(Modifier.verticalScroll(rememberScrollState()).windowInsetsPadding(WindowInsets.safeDrawing).padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
-        val abrir: (String, Lingua) -> Unit = { palavra, lingua ->
-            modelo.folha = null
-            modelo.dicionario.abrir(palavra, lingua)
-            modelo.aba = Aba.DICIONARIO
-        }
         when (folha) {
-            is Folha.Palavra -> CartaoDePalavra(folha.toque, abrir)
+            is Folha.Palavra -> CartaoDePalavra(folha.toque, modelo::abrirPalavra)
             is Folha.Frase -> CartaoDeFrase(folha.frase, { modelo.folha = Folha.Palavra(it) })
         }
     } }
