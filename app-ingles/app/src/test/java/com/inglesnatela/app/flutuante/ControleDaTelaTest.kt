@@ -86,6 +86,16 @@ class ControleDaTelaTest {
         for (i in caixas.indices) for (j in 0 until i) assertEquals("${caixas[i]} e ${caixas[j]}", 0L, caixas[i].cruzada(caixas[j]).tamanho)
     }
 
+    @Test fun `um texto que passa da borda da tela nao estraga os outros`() {
+        val foto = FotoDaTela(android.graphics.Bitmap.createBitmap(1000, 2000, android.graphics.Bitmap.Config.ARGB_8888))
+        for (f in listOf(null, foto)) {
+            val c = ControleDaTela(pecas, escopo) { fotografei -> fotografei(); Leitura(tela, listOf(chegou, texto("Dark mode", 1985), texto("Turn it on at night", 2100), texto("Sign out", 700, x = 950), texto("Settings", 900, x = -60)), f) }
+            c.tocouNoBotao()
+            assertEquals(listOf("O motorista chegou tarde.", "Sair", "Configurações", "Modo escuro"), c.traduzidos)
+            assertEquals("cortado pela borda, como o original", 1985, c.mostrando.caixas.last().encaixe.area.topo)
+        }
+    }
+
     @Test fun `explica quando nao ha o que traduzir`() {
         assertEquals(Aviso("Não achei texto nesta tela."), controle().also { it.tocouNoBotao() }.estado.value)
         assertEquals(Aviso("Não achei inglês nem português nesta tela."), controle(texto("Netflix", 100), texto("El conductor llegó tarde al almacén", 200)).also { it.tocouNoBotao() }.estado.value)

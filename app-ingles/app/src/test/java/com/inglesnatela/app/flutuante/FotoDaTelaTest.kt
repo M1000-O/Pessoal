@@ -7,6 +7,7 @@ import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.Shader
+import android.graphics.Typeface
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -20,6 +21,7 @@ class FotoDaTelaTest {
     private val imagem = Bitmap.createBitmap(1000, 600, Bitmap.Config.ARGB_8888)
     private val pincel = Canvas(imagem)
     private val foto = FotoDaTela(imagem)
+    private val tudo = Area(0, 0, 1000, 600)
 
     /** Escreve e devolve onde as letras ficaram. */
     private fun escrever(texto: String, x: Int, y: Int, tamanho: Float, cor: Int): Area {
@@ -95,5 +97,37 @@ class FotoDaTelaTest {
         val direita = escrever("Delivered", 600, 300, 40f, Color.BLACK)
         assertTrue("${foto.folga(esquerda, Area(0, 0, 1000, 600))} $direita", foto.folga(esquerda, Area(0, 0, 1000, 600)).direita in direita.esquerda - 12..direita.esquerda)
         assertEquals("não passa do limite", 400, foto.folga(esquerda, Area(0, 0, 400, 600)).direita)
+    }
+
+    @Test fun `nao passa da beirada de um cartao branco em fundo quase branco`() {
+        pincel.drawColor(Color.rgb(246, 247, 250))
+        pincel.drawRoundRect(20f, 20f, 700f, 200f, 24f, 24f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE })
+        val livre = foto.folga(escrever("Chicago", 40, 100, 36f, Color.BLACK), tudo)
+        assertTrue("$livre", livre.direita in 690..701 && livre.base in 190..201 && livre.esquerda in 19..30)
+        assertTrue(foto.descida(Area(40, 70, 400, 110), tudo) in 190..201)
+    }
+
+    @Test fun `um degrade suave continua sendo espaco livre`() {
+        pincel.drawPaint(Paint().apply { shader = LinearGradient(0f, 0f, 1000f, 0f, Color.rgb(40, 60, 160), Color.rgb(70, 90, 190), Shader.TileMode.CLAMP) })
+        val livre = foto.folga(escrever("Summer sale", 40, 100, 36f, Color.WHITE), tudo)
+        assertTrue("$livre", livre.direita > 600)
+    }
+
+    @Test fun `percebe quando o texto esta em negrito`() {
+        val errados = ArrayList<String>()
+        val cores = listOf(Color.WHITE to Color.rgb(20, 20, 30), Color.rgb(18, 18, 18) to Color.rgb(230, 230, 230), Color.rgb(0, 90, 200) to Color.WHITE, Color.WHITE to Color.rgb(110, 118, 130))
+        for (letra in listOf(22f, 28f, 36f, 48f, 70f)) for ((fundo, cor) in cores) for (texto in listOf("Available loads", "Chicago, IL to Dallas, TX", "Decline", "All", "Pick up by 8:00 AM tomorrow")) for (negrito in listOf(false, true)) {
+            pincel.drawColor(fundo)
+            val tinta = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = letra; color = cor; typeface = if (negrito) Typeface.DEFAULT_BOLD else Typeface.DEFAULT }
+            var x = 40f
+            val pedacos = texto.split(" ").mapIndexed { n, p ->
+                pincel.drawText(p, x, 200f, tinta)
+                val r = Rect().also { tinta.getTextBounds(p, 0, p.length, it) }
+                PedacoLido(p, Area((x + r.left).toInt(), 200 + r.top, (x + r.right).toInt() + 1, 200 + r.bottom), 0, n).also { x += tinta.measureText("$p ") }
+            }
+            val t = TextoNaTela(texto, pedacos.map { it.area }.reduce(Area::com), OrigemDoTexto.IMAGEM, pedacos)
+            if (foto.negrito(t, linhasDoTexto(t).letra) != negrito) errados += "$texto $letra negrito=$negrito"
+        }
+        assertTrue("${errados.size} de 200: $errados", errados.size <= 4)
     }
 }

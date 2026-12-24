@@ -33,7 +33,7 @@ class TextoDoApp(val texto: TextoNaTela, val janela: Int, val detalhes: () -> De
 class LidoDosApps(val textos: List<TextoDoApp>, val proibidas: List<Area>, val janelas: List<Area>, val tecladoAberto: Boolean)
 
 /** O que havia na tela na hora do toque. */
-class Leitura(val tela: Area, val textos: List<TextoNaTela>, val foto: FotoDaTela? = null, private val protegidas: List<Area> = emptyList(), val tecladoAberto: Boolean = false) {
+class Leitura(val tela: Area, val textos: List<TextoNaTela>, val foto: FotoDaTela? = null, val protegidas: List<Area> = emptyList(), val tecladoAberto: Boolean = false) {
     /** Falso onde o app não deixa fotografar: ali a foto é toda preta e as cores dela não servem. */
     fun temFoto(area: Area) = foto != null && protegidas.none { it.contem(area.meioX, area.meioY) }
 }
@@ -223,7 +223,8 @@ fun montarLeitura(lido: LidoDosApps, foto: FotoDaTela?, imagem: List<TextoNaTela
     // O lugar das letras custa caro: só é pedido para o que vai aparecer.
     val porTexto = doApp.associateBy { it.texto }
     val comLugar = juntarTextos(doApp.map { it.texto }, null, lido.proibidas).map { porTexto.getValue(it).comLugarInformado() }
-    val todos = (daFoto + comLugar).sortedWith(compareBy({ it.area.topo }, { it.area.esquerda }))
+    // Do que passa da borda vale a parte que aparece.
+    val todos = (daFoto + comLugar).filter { it.area.cruzada(tela).tamanho > 0 }.sortedWith(compareBy({ it.area.topo }, { it.area.esquerda }))
     return Leitura(tela, todos, foto, semFoto.map { lido.janelas[it] }, lido.tecladoAberto)
 }
 

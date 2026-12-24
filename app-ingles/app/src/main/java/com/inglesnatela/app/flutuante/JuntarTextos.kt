@@ -234,14 +234,17 @@ data class PalavraNaTela(val texto: String, val area: Area, val frase: String, v
 
 fun palavrasDaTela(textos: List<TextoNaTela>): List<PalavraNaTela> = textos.flatMap { t ->
     val palavras = tokenizar(t.texto).filter { it.tipo == TipoDeToken.PALAVRA }
+    // Todas as palavras de uma linha têm a mesma altura, tenham ou não letra comprida.
+    val linhas = t.pedacos.groupBy({ it.linha }, { it.area }).mapValues { (_, areas) -> areas.reduce(Area::com) }
     var ate = 0
     t.pedacos.flatMap { p ->
+        val linha = linhas.getValue(p.linha)
         val inicio = if (p.posicao >= 0) p.posicao else t.texto.indexOf(p.texto, ate).coerceAtLeast(ate)
         ate = min(inicio + p.texto.length, t.texto.length)
         val daqui = palavras.filter { it.inicio < ate && it.fim > inicio }
         // "and/or" foi lido como um pedaço só: cada palavra fica com a sua parte da largura.
         fun x(posicao: Int) = p.area.esquerda + p.area.largura * (posicao.coerceIn(inicio, ate) - inicio) / (ate - inicio).coerceAtLeast(1)
-        daqui.map { PalavraNaTela(it.texto, Area(x(it.inicio), p.area.topo, x(it.fim), p.area.base), t.texto, it.inicio) }
+        daqui.map { PalavraNaTela(it.texto, Area(x(it.inicio), linha.topo, x(it.fim), linha.base), t.texto, it.inicio) }
     }
 }
 

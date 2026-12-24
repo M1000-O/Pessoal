@@ -97,6 +97,13 @@ private data class MedidaDoApp(val doCelular: Density, val letra: Float) : Densi
     override fun Dp.toSp(): TextUnit = with(doCelular) { (this@toSp / letra).toSp() }
 }
 
+/** Para um lugar apertado, como o menu: a letra cresce com a do celular só até [maximo] vezes. */
+@Composable
+fun ComLetraAte(maximo: Float, conteudo: @Composable () -> Unit) {
+    val medida = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(medida.density, minOf(medida.fontScale, maximo)), content = conteudo)
+}
+
 /**
  * Põe o texto no tamanho escolhido em Ajustes. Menus e folhas abrem em janela própria, e ali o Android
  * volta à letra do celular: o conteúdo deles precisa passar por aqui de novo.

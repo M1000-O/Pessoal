@@ -1,5 +1,7 @@
 package com.inglesnatela.app.flutuante
 
+import android.text.StaticLayout
+import android.util.Log
 import com.inglesnatela.app.Pecas
 import com.inglesnatela.app.dados.ModoDoBotao
 import com.inglesnatela.app.nucleo.Lingua
@@ -51,8 +53,8 @@ data class Mostrando(
     val caixas get() = if (modo == ModoDoBotao.TELA_INTEIRA) prontas[de].orEmpty() else emptyList()
 }
 
-/** Uma tradução com o lugar, o tamanho e as cores para cobrir o texto original. */
-class CaixaTraduzida(val original: TextoNaTela, val traducao: Traducao, val encaixe: Encaixe, val cores: CoresDoTexto)
+/** Uma tradução pronta para desenhar, com o lugar, o tamanho e as cores para cobrir o texto original. */
+class CaixaTraduzida(val original: TextoNaTela, val traducao: Traducao, val encaixe: Encaixe, val cores: CoresDoTexto, val letras: StaticLayout)
 
 /** [lingua] é OUTRA quando o texto em volta não é inglês nem português. */
 class PalavraTocavel(val palavra: PalavraNaTela, val lingua: Lingua)
@@ -89,7 +91,8 @@ class ControleDaTela(private val pecas: Pecas, private val escopo: CoroutineScop
                 atual.value = Aviso("Esta tela demorou demais para ser lida. Tente de novo.")
             } catch (e: CancellationException) {
                 throw e
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                Log.w(MARCA, "leitura da tela", e)
                 atual.value = Aviso("Não consegui ler esta tela. Tente de novo.")
             }
         }
@@ -126,7 +129,7 @@ class ControleDaTela(private val pecas: Pecas, private val escopo: CoroutineScop
         val m = atual.value as? Mostrando ?: return
         if (m.de in m.prontas) return
         traducaoEmCurso?.cancel()
-        val textos = m.leitura.textos.filterIndexed { i, _ -> linguas[i] == m.de }.sortedWith(compareBy({ it.area.topo }, { it.area.esquerda }))
+        val textos = m.leitura.textos.filterIndexed { i, t -> linguas[i] == m.de && t.area.cruzada(m.leitura.tela).tamanho > 0 }.sortedWith(compareBy({ it.area.topo }, { it.area.esquerda }))
         fun publicar(caixas: List<CaixaTraduzida>, acabou: Boolean) = atual.update { e ->
             if (e is Mostrando && e.leitura === m.leitura) e.copy(prontas = e.prontas + (m.de to caixas), traduzindo = !acabou) else e
         }
@@ -145,7 +148,8 @@ class ControleDaTela(private val pecas: Pecas, private val escopo: CoroutineScop
                 }
             } catch (e: CancellationException) {
                 throw e
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                Log.w(MARCA, "tradução da tela", e)
                 atual.value = Aviso("Não consegui traduzir esta tela. Tente de novo.")
             }
         }
@@ -193,6 +197,8 @@ class ControleDaTela(private val pecas: Pecas, private val escopo: CoroutineScop
         abrir((cartao as? Cartao.Palavra)?.volta)
     }
 
+    fun fecharCartao() = abrir(null)
+
     private fun abrir(cartao: Cartao?) {
         pecas.leitor.parar()
         mudar { it.copy(cartao = cartao) }
@@ -215,12 +221,15 @@ class ControleDaTela(private val pecas: Pecas, private val escopo: CoroutineScop
         const val PACIENCIA = 15_000L
         /** Quantos textos por vez: poucos para os primeiros aparecerem logo. */
         const val PARTE = 8
+        const val MARCA = "InglesNaTela"
     }
 }
 
 /** Monta as caixas de uma tela, de cima para baixo, sem deixar uma cobrir a outra. */
 private class Montador(private val leitura: Leitura) {
     private val postas = ArrayList<Area>()
+    /** Texto encostado na borda da tela fica feio e ruim de ler. */
+    private val semBeirada = leitura.tela.let { val beirada = it.largura / 50; it.copy(esquerda = it.esquerda + beirada, direita = it.direita - beirada) }
 
     fun montar(t: TextoNaTela, traducao: Traducao): CaixaTraduzida {
         val foto = leitura.foto?.takeIf { leitura.temFoto(t.area) }
@@ -228,26 +237,29 @@ private class Montador(private val leitura: Leitura) {
         val outros = if (foto != null) postas else postas + leitura.textos.filter { it !== t }.map { it.area }
         val original = linhasDoTexto(t)
         val linhas = original.area.let { a -> a.copy(topo = max(a.topo, outros.filter { it.base in a.topo..t.area.topo && it.naColuna(a) }.maxOfOrNull { it.base } ?: a.topo)) }
-        val livre = aosLados(foto?.folga(t.area, leitura.tela) ?: t.espaco.com(t.area), linhas, outros)
-        val encaixe = encaixar(linhas, original.letra, t.espaco, livre, TextoMontado(traducao.traduzido)) { larga ->
+        val respiro = (original.letra / 3).toInt()
+        val vazio = foto?.folga(t.area, semBeirada)?.let { it.copy(esquerda = it.esquerda + respiro, direita = it.direita - respiro) } ?: t.espaco.com(t.area).cruzada(leitura.tela)
+        val livre = aosLados(vazio, linhas, outros, respiro)
+        val texto = TextoMontado(traducao.traduzido, negrito = foto?.negrito(t, original.letra) == true)
+        val encaixe = encaixar(linhas, original.letra, t.espaco, livre, texto) { larga ->
             val base = foto?.descida(larga, leitura.tela) ?: max(t.espaco.base, larga.base)
             min(base, outros.filter { it.topo >= t.area.meioY && it.naColuna(larga) }.minOfOrNull { it.topo } ?: base)
         }
         postas += encaixe.area
-        return CaixaTraduzida(t, traducao, encaixe, foto?.cores(t.area) ?: SEM_FOTO)
+        val cores = foto?.cores(t.area) ?: SEM_FOTO
+        return CaixaTraduzida(t, traducao, encaixe, cores, texto.montar(encaixe, cores.letra))
     }
 
     private fun Area.naColuna(o: Area) = esquerda < o.direita && direita > o.esquerda
 
-    private fun aosLados(livre: Area, area: Area, outros: List<Area>): Area {
+    private fun aosLados(livre: Area, area: Area, outros: List<Area>, vao: Int): Area {
         val naLinha = outros.filter { it.topo < area.base && it.base > area.topo }
-        val direita = naLinha.filter { it.esquerda >= area.meioX }.minOfOrNull { it.esquerda - VAO } ?: livre.direita
-        val esquerda = naLinha.filter { it.direita <= area.meioX }.maxOfOrNull { it.direita + VAO } ?: livre.esquerda
+        val direita = naLinha.filter { it.esquerda >= area.meioX }.minOfOrNull { it.esquerda - vao } ?: livre.direita
+        val esquerda = naLinha.filter { it.direita <= area.meioX }.maxOfOrNull { it.direita + vao } ?: livre.esquerda
         return livre.copy(esquerda = max(livre.esquerda, esquerda), direita = min(livre.direita, direita))
     }
 
     private companion object {
-        const val VAO = 6
         /** As cores do app, para quando não dá para ver as do outro. */
         val SEM_FOTO = CoresDoTexto(0xFF182130.toInt(), 0xFFE8EEF7.toInt())
     }

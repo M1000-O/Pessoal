@@ -9,8 +9,8 @@ import android.text.TextUtils
 import kotlin.math.max
 
 /** Mede e monta um texto com a letra do próprio Android, para a tradução parecer parte da tela. */
-class TextoMontado(private val texto: String) : Medida {
-    private val tinta = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply { typeface = Typeface.DEFAULT }
+class TextoMontado(private val texto: String, negrito: Boolean = false) : Medida {
+    private val tinta = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply { typeface = if (negrito) Typeface.DEFAULT_BOLD else Typeface.DEFAULT }
     private val linhas = texto.lines()
     private val palavras = Regex("[^\\s/-]+[/-]?").findAll(texto).map { it.value }.toList()
 

@@ -42,8 +42,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -133,11 +131,8 @@ private fun Conteudo(modelo: ModeloDoApp, modifier: Modifier, menu: @Composable 
 
 /** Com letra grande no celular o nome cresce só até caber, em vez de aparecer cortado. */
 @Composable
-private fun NomeDaAba(aba: Aba) {
-    val medida = LocalDensity.current
-    CompositionLocalProvider(LocalDensity provides Density(medida.density, minOf(medida.fontScale, 1.25f))) {
-        Text(aba.nome, maxLines = 1, softWrap = false, autoSize = TextAutoSize.StepBased(8.sp, MaterialTheme.typography.labelMedium.fontSize, 0.5.sp))
-    }
+private fun NomeDaAba(aba: Aba) = ComLetraAte(1.25f) {
+    Text(aba.nome, maxLines = 1, softWrap = false, autoSize = TextAutoSize.StepBased(8.sp, MaterialTheme.typography.labelMedium.fontSize, 0.5.sp))
 }
 
 @Composable
