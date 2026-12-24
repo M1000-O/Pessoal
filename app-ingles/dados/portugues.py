@@ -89,7 +89,8 @@ class Portugues:
         return p[:1].isupper() and p[1:] == minuscula[1:] and minuscula not in _FERIADOS and (self._conhece(minuscula) or self.uso(minuscula) >= 3.0 and not self._conhece(p))
 
     def _de_hoje(self, palavra: str) -> str | None:
-        palavra = self._acentos.get(palavra, palavra)
+        if palavra in self._acentos and not self._conhece(palavra):
+            palavra = self._acentos[palavra]
         if not palavra[:1].isalpha() or self.existe(palavra):
             return palavra
         for antiga, nova in _ANTIGAS:

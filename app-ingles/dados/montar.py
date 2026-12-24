@@ -19,13 +19,16 @@ PESOS = {
     "en": {"curadoria-en": 12, "curadoria-pt": 1, "wikcionario": 1.2, "wikcionario-pt": 0.8, "openwordnet-pt": 1.0, "freedict": 0.8, "freedict-pt": 0.5, "motor": 0.7, "motor-frase": 0.8, "motor-pt": 0.4, "motor-pt-frase": 0.4, "motor-igual": 0.3},
     "pt": {"curadoria-pt": 12, "curadoria-en": 1, "wikcionario": 0.8, "wikcionario-pt": 1.2, "openwordnet-pt": 0.7, "freedict": 0.5, "freedict-pt": 0.9, "motor": 0.4, "motor-frase": 0.4, "motor-pt": 0.9, "motor-pt-frase": 0.9, "motor-igual": 0.3},
 }
-USO, OPINIOES, FRASES, CLASSE = 0.5, 0.3, 1.5, 1.0
+USO, OPINIOES, FRASES = 0.5, 0.3, 1.5
+# A tradução de uma classe em que a palavra quase não aparece vale até esta parte a menos: "throw" é antes "lançar" que "lançamento".
+CLASSE = 0.45
 SO_DE_PORTUGAL = 0.5
 MAXIMO_DE_TRADUCOES, MAXIMO_DE_SENTIDOS, MAXIMO_DE_EXPRESSOES, MAXIMO_DE_EXEMPLOS = 12, 8, 30, 4
 # Quanto do uso de uma palavra cai em cada forma: serve para saber se "saw" é antes "viu" ou "serra".
 PARTE_DO_USO = {"passado": 0.35, "particípio": 0.25, "gerúndio": 0.15, "3ª pessoa": 0.15, "presente": 0.3, "plural": 0.3, "comparativo": 0.1, "superlativo": 0.1}
 _TAXONOMIA = re.compile(r"^(genus|family|order|class|suborder|subfamily|superfamily|phylum|division|tribe|subclass|superorder|subphylum|kingdom|subgenus|subkingdom) ")
 _LIGACAO = set("a an the to of in on at by for from with and or as is be it one's someone something somebody one up down out off over away".split())
+_INFINITIVO = re.compile(r"^(não |se |ser |estar )*[^\W\d_]*([aeio]r|ôr)(-(se|lo|la|los|las|lhe))?( |$)")
 _PALAVRA = re.compile(r"[^\W\d_]+(?:['’-][^\W\d_]+)*")
 
 
@@ -121,6 +124,8 @@ class _Montagem:
         sentidos = self.b.sentidos.get(en, ())
         pt = self.b.portugues.limpar(p.pt, p.classe, nome=all(s.nome_proprio for s in sentidos) if sentidos else en[:1].isupper() and en not in self.classes_en)
         if not en or len(en) > 60 or pt is None or _TAXONOMIA.match(en):
+            return
+        if p.classe == "v" and not _INFINITIVO.match(pt) or p.classe and p.fonte.startswith("motor") and p.classe not in self.classes_en.get(en, p.classe):
             return
         pt, trocada = self.b.portugues.brasileira(pt, en)
         par = self.pares.setdefault((en, p.classe or self._classe(en, pt), pt), _Par())
@@ -218,9 +223,8 @@ class _Montagem:
         motor = 0.4 if " " in en else 1.0
         pontos = sum(pesos.get(fonte, 1.0) * peso * (motor if fonte.startswith("motor") else 1.0) for fonte, peso in par.fontes.items())
         pontos += USO * min(uso_de(uso, alvo), 6) / 6 + OPINIOES * len({f.split("-")[0] for f in par.fontes}) + FRASES * self._nas_frases(en, pt)
-        if lingua == "en":
-            classes = self.classes_en.get(en, Counter())
-            pontos += CLASSE * classes[classe] / max(1, sum(classes.values()))
+        if lingua == "en" and (classes := self.classes_en.get(en)) and classe in classes:
+            pontos *= 1 - CLASSE + CLASSE * classes[classe] / max(classes.values())
         return pontos * SO_DE_PORTUGAL if par.portugal else pontos
 
     def _ordenar(self, lingua: str, palavra: str) -> list[tuple[str, str, int, float]]:

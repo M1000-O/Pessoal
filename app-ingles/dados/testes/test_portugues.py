@@ -4,13 +4,13 @@ from dados.portugues import Portugues
 
 USO = {p: 4.0 for p in (
     "carga cargas ideia voo frequente ônibus telefone caminhão caminhões mão mãos pão pães papel papéis fácil fáceis barril barris inglês inglesa ingleses inglesas bom homem homens país países "
-    "novo nova novos novas verde verdes motor motores natal língua lingua camiões londres abrir abriu abre abra abrindo aberto fato carregar carrega carregou carregue carregando carregado virar vira virou mesa segunda-feira de mão que"
+    "novo nova novos novas verde verdes motor motores natal língua lingua secretaria secretária camiões londres abrir abriu abre abra abrindo aberto fato carregar carrega carregou carregue carregando carregado virar vira virou mesa segunda-feira de mão que"
 ).split()}
 
 
 class TestPortugues(unittest.TestCase):
     def setUp(self):
-        self.pt = Portugues(lambda p: USO.get(p, 0.0), lambda p: p in USO and p not in ("camiões", "londres") or p == "Londres", acentos={"lingua": "língua"}, de_portugal="telemóvel/telemóveis | celular/celulares\nfacto/factos | fato/fatos\nfato/fatos | terno/ternos | | suit\n{carregar em} | {tocar em}\n")
+        self.pt = Portugues(lambda p: USO.get(p, 0.0), lambda p: p in USO and p not in ("camiões", "londres", "lingua") or p == "Londres", acentos={"lingua": "língua", "secretaria": "secretária"}, de_portugal="telemóvel/telemóveis | celular/celulares\nfacto/factos | fato/fatos\nfato/fatos | terno/ternos | | suit\n{carregar em} | {tocar em}\n")
 
     def test_limpa_o_que_as_bases_escrevem_em_volta(self):
         self.assertEqual("carga", self.pt.limpar("a carga (peso)", "s"))
@@ -22,6 +22,7 @@ class TestPortugues(unittest.TestCase):
         self.assertEqual("Natal", self.pt.limpar("Natal", "s"), "data comemorativa tem maiúscula")
         self.assertIsNone(self.pt.limpar("conductor", "s"), "não é português")
         self.assertEqual("língua inglesa", self.pt.limpar("Lingua inglesa", "s"), "acento esquecido")
+        self.assertEqual("secretaria", self.pt.limpar("secretaria", "s"), "as duas existem: fica a que veio")
         self.assertEqual("camiões", self.pt.limpar("Camiões", "s"), "o corretor não conhece, mas se usa em Portugal")
         self.assertIsNone(self.pt.limpar("", "s"))
 

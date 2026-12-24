@@ -27,8 +27,9 @@ class TestMontar(unittest.TestCase):
                 p("materials", "s", "materiais", "motor"), p("material", "s", "material", "freedict"), p("light", "s", "luz", "freedict"), p("light", "a", "leve", "freedict", 0.7),
                 p("give up", "v", "desistir", "openwordnet-pt"), p("phone", "s", "telemóvel", "freedict"), p("xyzzy", "s", "conductor", "openwordnet-pt"), p("truck", "s", "caminhão", "freedict"),
                 p("back", "s", "costas", "freedict"), p("coast", "s", "costa", "freedict"),
-                p("throw", "s", "lançamento", "motor"), p("throw", "s", "lançamento", "motor-frase"), p("throw", "s", "lançamento", "freedict"), p("throw", "v", "lançar", "freedict"), p("throw", "v", "lançar", "motor-frase"),
-                p("writing", "s", "escrita", "freedict"), p("write", "s", "escrita", "motor"), p("table saw", "s", "serra de mesa", "freedict"), p("across", "r", "de um lado a outro", "freedict"), p("write", "v", "escrever", "freedict"), p("data", "s", "dado", "freedict"), p("given", "a", "dado", "freedict", 0.5), p("give", "v", "dar", "freedict"), p("data", "s", "dados", "freedict"),
+                p("throw", "s", "lançamento", "motor"), p("throw", "s", "lançamento", "motor-frase"), p("throw", "s", "lançamento", "freedict"), p("throw", "s", "lançamento", "freedict-pt"), p("throw", "v", "lançar", "freedict"), p("throw", "v", "lançar", "motor-frase"),
+                p("truck", "v", "a carga", "motor-frase"), p("truck", "s", "carro de carga", "motor-frase"),
+                p("writing", "s", "escrita", "freedict"), p("write", "s", "escrita", "motor-pt-frase"), p("write", "s", "escrita", "motor-pt"), p("write", "s", "escrita", "motor"), p("table saw", "s", "serra de mesa", "freedict"), p("across", "r", "de um lado a outro", "freedict"), p("write", "v", "escrever", "freedict"), p("data", "s", "dado", "freedict"), p("given", "a", "dado", "freedict", 0.5), p("give", "v", "dar", "freedict"), p("data", "s", "dados", "freedict"),
                 p("Peru", "s", "Peru", "openwordnet-pt"), p("turkey", "s", "Peru", "openwordnet-pt"), p("get around", "v", "chegar ao redor", "motor-frase"), p("new", "a", "nova", "motor", 0.9), p("new", "a", "novo", "freedict"),
             ],
             sentidos={
@@ -133,6 +134,12 @@ class TestMontar(unittest.TestCase):
 
     def test_escrita_traz_writing_e_nao_so_write(self):
         self.assertEqual("writing", self.pt("escrita")[0]["t"][0][1])
+
+    def test_motor_nao_da_classe_que_a_palavra_nao_tem(self):
+        self.assertEqual({"v"}, {c for c, _, _ in self.en("write")[0]["t"]}, "write não é substantivo")
+
+    def test_verbo_se_traduz_por_verbo(self):
+        self.assertEqual(["caminhão"], [t for _, t, _ in self.en("truck")[0]["t"] if t != "carro de carga"])
 
     def test_ordem_das_linhas_da_lista_vale(self):
         self.assertEqual(["através de", "de um lado a outro"], [t for _, t, _ in self.en("across")[0]["t"]])

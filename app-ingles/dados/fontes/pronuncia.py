@@ -16,7 +16,7 @@ def ler(caminho: str) -> dict[str, str]:
             if not variantes:
                 continue
             # A fala rápida engole letras ("tweni"); quem está aprendendo precisa da forma cheia.
-            cheias = [v for v in variantes if "nt" in v] if "nt" in palavra else []
+            cheias = [v for v in variantes if "nt" in v] if "nt" in palavra.replace("'", "") else []
             primeira = (cheias or variantes)[0]
             outra = next((v for v in variantes if _forte(v) != _forte(primeira) and "ˈ" in v and "ˈ" in primeira), None)
             lidas[palavra] = f"{primeira}, {outra}" if outra else primeira

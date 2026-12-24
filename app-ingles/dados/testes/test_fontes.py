@@ -67,11 +67,12 @@ class TestFontes(unittest.TestCase):
         self.assertEqual(("s", True), (rede.sentidos["London"][0].classe, rede.sentidos["London"][0].nome_proprio))
 
     def test_pronuncia_fica_com_a_variante_que_combina_com_a_escrita(self):
-        caminho = self.gravar("en_US.txt", "twenty\t/ˈtwɛni/, /ˈtwɛnti/\nrecord\t/ˈɹɛkɝd/, /ɹɪˈkɔɹd/\nload\t/ˈɫoʊd/\n")
+        caminho = self.gravar("en_US.txt", "twenty\t/ˈtwɛni/, /ˈtwɛnti/\nrecord\t/ˈɹɛkɝd/, /ɹɪˈkɔɹd/\nload\t/ˈɫoʊd/\ndon't\t/ˈdoʊn/, /ˈdoʊnt/\n")
         lidas = pronuncia.ler(caminho)
         self.assertEqual("/ˈtwɛnti/", lidas["twenty"])
         self.assertEqual("/ˈɹɛkɝd/, /ɹɪˈkɔɹd/", lidas["record"], "nome e verbo mudam a sílaba forte: ficam as duas")
         self.assertEqual("/ˈɫoʊd/", lidas["load"])
+        self.assertEqual("/ˈdoʊnt/", lidas["don't"])
 
     def test_textos_de_tela_em_pares(self):
         en = self.gravar("app/res/values/strings.xml", """<?xml version="1.0"?><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
